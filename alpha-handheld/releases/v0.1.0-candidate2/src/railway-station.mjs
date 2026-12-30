@@ -341,7 +341,8 @@ export function railwayStations(d){
   platformX:stop.x,platformY:stop.y+(platformOnly?82:-82),platformLength:1080,platformWidth,floorHeight:10,
   lake:{x:stop.x,y:stop.y-500,rx:100,ry:80},props:platformOnly?[]:stationArrangement(stop.id,x,y,index).filter(p=>stop.id!=='graveyard'||p.kind!=='owl_crate'),
   cats:platformOnly?[]:[{id:stop.id+'-cat-1',x:x-37,y:y+20},{id:stop.id+'-cat-2',x:x+37,y:y-12}],
-  ...(stop.junction?{routeId,platform:stop.platform,platformOnly,assetId:stop.platform==='A'?'Jungle Ruins':'Wilds Junction north platform'}:{}),
+  ...(routeId?{routeId}:{}),
+  ...(stop.junction?{platform:stop.platform,platformOnly,assetId:stop.platform==='A'?'Jungle Ruins':'Wilds Junction north platform'}:{}),
  };
  const world={...d,_stationContext:{x:stop.x,y:stop.y,angle:0,upright:true,routeId},station},entry=stationEntrance(station);
  const samples=platformSamples(world);station.platformLanding=samples.map(p=>p.far).reduce((a,b)=>Math.hypot(a.x-entry.x,a.y-entry.y)<Math.hypot(b.x-entry.x,b.y-entry.y)?a:b);

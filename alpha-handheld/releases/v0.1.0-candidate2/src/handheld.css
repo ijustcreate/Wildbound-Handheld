@@ -495,3 +495,71 @@ html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-di
 html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-choices button small {font:13px/16px sans-serif!important;white-space:normal!important;}
 html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-footer,
 html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-footer {font:12px/15px sans-serif!important;white-space:normal!important;flex:0 0 auto!important;}
+
+/* H700 solo arcade play: keep native game pixels, remove decorative marquee,
+   retain every real control and footer label. Direct selectors and explicit
+   pixel geometry from the owner layout avoid unsupported :has()/cqw. */
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-marquee {display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-shell {
+ display:block!important;border:2px solid #273b40!important;padding:0!important;
+ overflow:visible!important;clip-path:none!important;box-shadow:none!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-race-stage {display:block!important;overflow:visible!important;padding:0!important;max-height:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-primary-board {padding:0!important;border:0!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-bezel {padding:2px!important;border:1px solid #4b5e60!important;clip-path:none!important;box-shadow:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-tube-frame {padding:1px!important;border:0!important;clip-path:none!important;box-shadow:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-crt {aspect-ratio:auto!important;border:0!important;border-radius:0!important;clip-path:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-glass {display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-game-screen {width:100%!important;height:100%!important;object-fit:contain!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-control-deck {
+ display:flex!important;align-items:center!important;justify-content:space-around!important;
+ min-height:0!important;padding:7px 6px 3px!important;gap:6px!important;border-width:1px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-joystick-column,
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-coin-column,
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-face-column {
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;flex-shrink:0!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-face-column[hidden],
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-duel-title-tools[hidden],
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-duel-touch2[hidden],
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-duel-attacks[hidden] {display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-joystick {width:50px!important;height:36px!important;min-height:36px!important;aspect-ratio:auto!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-coin {width:50px!important;height:29px!important;min-height:29px!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-face {width:36px!important;height:36px!important;min-height:36px!important;aspect-ratio:auto!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-control-caption {font-size:10px!important;line-height:11px!important;letter-spacing:0!important;text-align:center!important;white-space:normal!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-face-buttons {display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:auto!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-footer {
+ display:flex!important;flex-wrap:wrap!important;min-height:18px!important;padding:2px 5px!important;gap:4px!important;font-size:10px!important;line-height:12px!important;white-space:normal!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-footer .cab-hint {
+ flex:1 1 180px!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-save-status {font-size:10px!important;}
+/* Seven real attack targets in a single row, plus B/exit. Two-player
+   touch/versus remains in its original two-deck layout. */
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play[data-game="wilds-duel"] .cab-duel-attacks {
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:2px!important;width:auto!important;max-width:none!important;margin:0!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play[data-game="wilds-duel"] .cab-duel-attack {
+ width:30px!important;height:30px!important;min-height:30px!important;max-width:30px!important;flex-shrink:0!important;padding:1px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play[data-game="wilds-duel"] .cab-duel-title-tools {display:none!important;}
+/* Keep the handheld's reversed pinball flipper labels and both targets,
+   without relying on :has() or display:contents for the control order. */
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play[data-game$="-pinball"][data-owner-device^="pad:"] .cab-face-secondary-column {order:0!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play[data-game$="-pinball"][data-owner-device^="pad:"] .cab-face-start-column {order:1!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play[data-game$="-pinball"] .cab-face-exit-column {order:2!important;}
+/* Air Hockey owns its own native horizontal/vertical table. Keep both
+   score plates and all three real actions, drop only the decorative header. */
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-head {display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-shell {
+ padding:2px!important;border:2px solid #273b40!important;gap:2px!important;clip-path:none!important;box-shadow:none!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-frame {padding:1px!important;border:1px solid #4b5e60!important;clip-path:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-stage {aspect-ratio:auto!important;clip-path:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-table {width:100%!important;height:100%!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-small-button {min-height:30px!important;font-size:11px!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-deck {padding:0!important;gap:4px!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play[data-portrait="false"] .ah-scorebar {display:flex!important;gap:4px!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play[data-portrait="false"] .ah-score {flex:1!important;}

@@ -1,3 +1,4 @@
+import {paintHandheldLobbyProp,LOBBY_CACHED_PROP_BOUNDS} from './handheld-lobby-prop-cache.mjs';
 import {handheldTextEnabled,layoutHandheldHint,paintHandheldHint} from './handheld-readability.mjs';
 import {drawWorldSpeech} from './pixel-chat.mjs';
 import {dispatchDialogueInput} from './dialogue-input.mjs';
@@ -1468,6 +1469,7 @@ export class PlayableLobby {
         continue;
       }
       const o=entry.object;
+      const staticProp=(parts,paint)=>paintHandheldLobbyProp(this,c,o.id,o,LOBBY_CACHED_PROP_BOUNDS[o.id],[ambientOcclusionStrength(),...parts],paint);
       if(o.furniture){const seatStart=probe?.start();drawLobbyHopFurniture(c,o.furniture,chairShadows.get(o.id)||[],this.practice.time,LOBBY_PLAYER_SIZE,this.animator);probe?.end('seat',seatStart);continue;}
       if(o.id==='fireplace'){
         const hearth=this.state.fireplaceBall;
@@ -1485,13 +1487,13 @@ export class PlayableLobby {
       }
       if(o.id==='starter-chest')drawLobbyCastShadow(c,o.x,o.y+12,112,22);
       if(o.id==='environment'){
-        drawLobbyMapTable(c,o,this.mapPreviewEnvironment());
+        const value=this.mapPreviewEnvironment();staticProp([value],pen=>drawLobbyMapTable(pen,o,value));
       }else if(o.id==='difficulty'){
-        drawLobbyDifficultyTotem(c,o,document.getElementById('difficulty').value);
+        const value=document.getElementById('difficulty').value;staticProp([value],pen=>drawLobbyDifficultyTotem(pen,o,value));
       }else if(o.id==='chess-table'){
-        drawLobbyChessTable(c,o);
+        staticProp([],pen=>drawLobbyChessTable(pen,o));
       }else if(o.id==='dice-count'){
-        drawLobbyDiceTray(c,o,document.getElementById('dice-count').value);
+        const value=document.getElementById('dice-count').value;staticProp([value],pen=>drawLobbyDiceTray(pen,o,value));
       }else if(o.id==='starter-chest'){
         const art=this.starterChestArt||={lid:0,last:this.practice.time},open=this.getGame().players.some(p=>p.ui?.storage==='starter');
         art.lid+=(Number(open)-art.lid)*(1-Math.exp(-10*Math.max(0,this.practice.time-art.last)));art.last=this.practice.time;
@@ -1501,7 +1503,7 @@ export class PlayableLobby {
       }else if(o.id==='television'){
         drawLobbyTelevision(c,this.television,o);drawLobbyControllers(c,this.television,actors);
       }else if(o.id==='character-station'){
-        drawLobbyExplorerStation(c,o);
+        staticProp([],pen=>drawLobbyExplorerStation(pen,o));
       }else if(o.id==='desk-bell'){
         drawLobbyDeskBell(c,o,this.practice.time-this.state.bellRangAt);
       }else{

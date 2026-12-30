@@ -1,3 +1,4 @@
+import {trainCombatSheltered,trainOutsideCombatBlocked} from './train-combat-shelter.mjs';
 import {paintWildEye} from './night-wildlife.mjs';
 import {damageDebug,traceCircle} from './damage-range-debug.mjs';
 import {charmSlotOccupied,summonedSlotOccupied,ownedWorldPets} from './pet-limits.mjs';
@@ -141,8 +142,8 @@ export function tickGhosts(g,dt){
  for(const a of g.ghosts||[]){if(a.rainwright){if(a.hp<=0)finishRainwright(g,a);else tickRainwright(g,a,dt);continue;}if(a.hp<=0)continue;a.hit=Math.max(0,(a.hit||0)-dt);a.invuln=Math.max(0,(a.invuln||0)-dt);a.life=a.wildTiger||a.crownSkeleton?Infinity:a.life-dt;a.cooldown=Math.max(0,a.cooldown-dt);a.attack=Math.max(0,(a.attack||0)-dt);tickJump(a,dt,g);
  if(a.wildTiger){
   if(a.ritualTiger&&!a.jaguarSkin){a.kind='werewolf';a.jaguarSkin=a.id%2?'nightglass':'sunspot';}
-  const target=g.players.find(p=>p.id===a.targetPlayerId&&p.hp>0&&!p.underBridge&&!p.quicksandUnder&&!(p.swimming&&p.diveDepth>.12)),portal=g.portals.find(d=>d.temple);a.moving=false;
-  if(!target)continue;
+  const target=g.players.find(p=>p.id===a.targetPlayerId&&p.hp>0&&!trainOutsideCombatBlocked(g,a,p)&&!p.underBridge&&!p.quicksandUnder&&!(p.swimming&&p.diveDepth>.12)),portal=g.portals.find(d=>d.temple);a.moving=false;
+  if(!target){a.attack=0;a.animationAction=null;continue;}
   if(target.room==='temple-upper'){
    if(a.room!=='temple-upper'){
     if(a.room){a.room=null;a.x=portal?.x||a.x;a.y=portal?.y||a.y;}
@@ -164,7 +165,7 @@ export function tickGhosts(g,dt){
   if(a.moving)a.step=(a.step||0)+a.speed*dt*.13;
   a.state='hunt';a.timer=a.attack;a.animationAction=a.attack>0?(a.jaguarSkin?'pounce':'bite'):null;continue;
  }
- const owner=g.players.find(p=>p.id===a.owner);if(!owner||owner.hp<=0||owner.room){a.moving=false;continue;}
+ const owner=g.players.find(p=>p.id===a.owner);if(!owner||owner.hp<=0||owner.room||trainCombatSheltered(g,owner)){a.moving=false;a.attack=0;a.animationAction=null;continue;}
  const candidates=g.enemies.filter(e=>e.hp>0&&e.faction!=="ally"&&e.faction!=="neutral"&&Math.hypot(e.x-owner.x,e.y-owner.y)<=(a.pet?180:260));
  const target=candidates.sort((x,y)=>Math.hypot(x.x-a.x,x.y-a.y)-Math.hypot(y.x-a.x,y.y-a.y))[0];
  const siblings=g.ghosts.filter(q=>q.owner===owner.id),index=siblings.indexOf(a),angle=index*Math.PI*2/Math.max(3,siblings.length);

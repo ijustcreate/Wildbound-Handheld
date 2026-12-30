@@ -1,3 +1,4 @@
+import {trainOutsideCombatBlocked} from './train-combat-shelter.mjs';
 import {hostileDamageScene} from './twilight-enemy-damage.mjs';
 import {expeditionSceneFor} from './expedition-player-layers.mjs';
 import {damageDebug,traceCircle,traceCone} from './damage-range-debug.mjs';
@@ -72,7 +73,7 @@ const distance = (a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const active = (g,dt)=>Number.isFinite(dt)&&dt>0&&!g.paused&&(g.phase==null||['play','won'].includes(g.phase));
 const sameRoom = (a,b)=>(a.room||null)===(b.room||null);
 const visible = (g,a,b)=>!!b&&sameRoom(a,b)&&clearShot(g,a,b,3);
-const valid = (e,p)=>p&&p.hp>0&&!p.room&&!isCharmed(p)&&sameRoom(e,p);
+const valid = (g,e,p)=>p&&!trainOutsideCombatBlocked(g,e,p)&&p.hp>0&&!p.room&&!isCharmed(p)&&sameRoom(e,p);
 const state = g=>g.nightEnemies??={shots:[],traps:[],objectives:[]};
 function brain(e) { return e.night??={phase:'idle',timer:0,cooldown:0,trail:[],trailTimer:0,lastHp:e.hp}; }
 function face(e,p) { const d=distance(e,p)||1;e.faceX=(p.x-e.x)/d;e.faceY=(p.y-e.y)/d; }
@@ -84,7 +85,7 @@ function move(g,e,p,dt,speed=e.speed||60) {
   } else { const old=e.speed;e.speed=speed;navigateEnemy(g,e,p,dt);e.speed=old; }
 }
 function damage(g,p,source,amount) {
-  if(!valid(source,p)||p.invuln>0||!visible(g,source,p)||g.shieldBlocks?.(p,source))return false;
+  if(!valid(g,source,p)||p.invuln>0||!visible(g,source,p)||g.shieldBlocks?.(p,source))return false;
   const hp=p.hp;g.hurt(p,amount,source,{shieldChecked:true});return p.hp<hp;
 }
 function release(e) { const n=brain(e);delete n.captiveId;n.phase='recover';n.timer=1.2;n.cooldown=2; }
@@ -115,13 +116,13 @@ function windup(g,e,p,seconds,phase='windup') {
 }
 function melee(g,e,p,dt,{range=42,warning=.6,recovery=1,speed=e.speed||60}={}) {
   const n=brain(e);
-  if(!enabled(e,'melee')){n.phase='idle';if(valid(e,p)&&distance(e,p)>range)move(g,e,p,dt,speed);return;}
+  if(!enabled(e,'melee')){n.phase='idle';if(valid(g,e,p)&&distance(e,p)>range)move(g,e,p,dt,speed);return;}
   if(n.phase==='windup') {
-    if(n.timer<=0){if(damageDebug.enemy)traceCircle(g,'enemy',e.x,e.y,range,'Night creature melee',e);if(valid(e,p)&&p.id===n.targetId&&distance(e,p)<=range&&visible(g,e,p))damage(g,p,e,e.damage||10);n.phase='recover';n.timer=recovery;}
+    if(n.timer<=0){if(damageDebug.enemy)traceCircle(g,'enemy',e.x,e.y,range,'Night creature melee',e);if(valid(g,e,p)&&p.id===n.targetId&&distance(e,p)<=range&&visible(g,e,p))damage(g,p,e,e.damage||10);n.phase='recover';n.timer=recovery;}
     return;
   }
   if(n.phase==='recover'){if(n.timer<=0)n.phase='idle';return;}
-  if(!valid(e,p))return;
+  if(!valid(g,e,p))return;
   if(distance(e,p)<=range&&visible(g,e,p))windup(g,e,p,warning);
   else move(g,e,p,dt,speed);
 }
@@ -184,17 +185,17 @@ function hunter(g,e,p,dt) {
   }
   if(n.phase==='aim'){
     // Same ballistics as the player's rifle; the longer locked aim is the dodge window.
-    if(n.timer<=0){if(valid(e,p))shoot(g,e,n.aim,'rifle',items.ITEMS.rifle.shot.speed,items.ITEMS.rifle.shot.range);n.phase=n.fire>0?'fire':'recover';n.timer=items.ITEMS.rifle.shot.cooldown;}
+    if(n.timer<=0){if(valid(g,e,p))shoot(g,e,n.aim,'rifle',items.ITEMS.rifle.shot.speed,items.ITEMS.rifle.shot.range);n.phase=n.fire>0?'fire':'recover';n.timer=items.ITEMS.rifle.shot.cooldown;}
     return;
   }
   if(n.phase==='dash'){
     if(n.timer>0&&n.retreat){let remaining=300*Math.min(dt,n.timer);while(remaining>0){const step=Math.min(5,remaining),moved=g.moveActor(e,n.retreat.x*step,n.retreat.y*step);remaining-=step;if(moved<step*.3){n.timer=0;break;}e.moving=true;}e.state='dash';return;}
-    if(valid(e,p))shoot(g,e,p,'rifle',items.ITEMS.rifle.shot.speed,items.ITEMS.rifle.shot.range);
+    if(valid(g,e,p))shoot(g,e,p,'rifle',items.ITEMS.rifle.shot.speed,items.ITEMS.rifle.shot.range);
     n.phase=n.fire>0?'fire':'recover';n.timer=items.ITEMS.rifle.shot.cooldown;e.state='recover';return;
   }
   if(n.phase==='fire'){if(n.fire>0)return;n.phase='recover';}
   if(n.phase==='recover'){if(n.timer<=0)n.phase='idle';}
-  if(!valid(e,p))return;
+  if(!valid(g,e,p))return;
   const d=distance(e,p)||1;
   if(n.phase==='idle'&&d<145&&n.retreatCooldown<=0&&enabled(e,'hunt')&&requestEnemyGroupTurn(g,e,p,{flightSpeed:600})){
     face(e,p);n.retreat={x:-e.faceX,y:-e.faceY};n.phase='dash';n.timer=.35;n.retreatCooldown=8;e.state='dash';return;
@@ -230,7 +231,7 @@ function stepNightEnemy(g,e,target,dt,werewolfStrike) {
   if(n.interrupted>0){n.interrupted=Math.max(0,n.interrupted-dt);if(n.interrupted===0)n.phase='idle';return true;}
   if(e.kind==='hunter') {hunter(g,e,target,dt);return true;}
   if(e.hp<=0){if(n.captiveId!=null)release(e);return true;}
-  let p=valid(e,target)?target:null;
+  let p=valid(g,e,target)?target:null;
   if(e.kind==='werewolf'){
     const enraged=e.hp<e.maxHp*.35;
     if(!n.awoke){n.awoke=true;n.phase='howl';n.timer=n.duration=.9;return true;}
@@ -257,7 +258,7 @@ function stepNightEnemy(g,e,target,dt,werewolfStrike) {
       if(!p||p.id!==n.targetId){n.phase='recover';n.timer=1;return true;}
       if(n.timer<=0){
         const sting=n.strike==='sting',point=n.aim||e;
-        for(const q of g.players||[]){if(!valid(e,q)||(q.jumpHeight||0)>16||!visible(g,e,q))continue;
+        for(const q of g.players||[]){if(!valid(g,e,q)||(q.jumpHeight||0)>16||!visible(g,e,q))continue;
           const d=distance(e,q)||1,inside=sting?distance(q,point)<34&&d<150:d<76&&((q.x-e.x)*e.faceX+(q.y-e.y)*e.faceY)/d>.35;
           if(inside&&damage(g,q,e,e.damage||24)&&sting){const resist=Math.max(0,1-stat(q,'poisonResist'));q.poison=Math.max(q.poison||0,(enraged?5:4)*resist);q.poisonDamage=2;q.poisonTick=1;q.poisonEnemyDamageScene=hostileDamageScene(g,e);}
         }
@@ -269,12 +270,12 @@ function stepNightEnemy(g,e,target,dt,werewolfStrike) {
     else if(p)move(g,e,p,dt,enraged?64:46);return true;
   }
   if(e.kind==='carrion_pack') {
-    p=(g.players||[]).filter(q=>!q.room&&sameRoom(e,q)).sort((a,b)=>
+    p=(g.players||[]).filter(q=>!q.room&&!trainOutsideCombatBlocked(g,e,q)&&sameRoom(e,q)).sort((a,b)=>
       (a.hp/Math.max(1,a.maxHp||100))-(b.hp/Math.max(1,b.maxHp||100))||distance(e,a)-distance(e,b))[0];
     n.targetId=p?.id;
     if(p?.hp<=0){
       n.preyId=p.id;
-      const rescuer=(g.players||[]).filter(q=>valid(e,q)&&distance(q,p)<140&&visible(g,e,q)).sort((a,b)=>distance(e,a)-distance(e,b))[0];
+      const rescuer=(g.players||[]).filter(q=>valid(g,e,q)&&distance(q,p)<140&&visible(g,e,q)).sort((a,b)=>distance(e,a)-distance(e,b))[0];
       if(rescuer){p=rescuer;n.targetId=p.id;}
       else {if(distance(e,p)>48)move(g,e,p,dt);return true;}
     }
@@ -286,7 +287,7 @@ function stepNightEnemy(g,e,target,dt,werewolfStrike) {
     if(n.phase==='recover'&&n.cooldown<=0)n.phase='idle';
     if(n.captiveId!=null){
       const captive=(g.players||[]).find(q=>q.id===n.captiveId);
-      if(e.hp<n.lastHp||!valid(e,captive)||!visible(g,e,captive)||captive.invuln>0||n.timer<=0){release(e);}
+      if(e.hp<n.lastHp||!valid(g,e,captive)||!visible(g,e,captive)||captive.invuln>0||n.timer<=0){release(e);}
       else {
         face(e,captive);const pull=Math.min(Math.max(0,distance(e,captive)-24),42*dt);
         g.moveActor(captive,-e.faceX*pull,-e.faceY*pull);
@@ -294,7 +295,7 @@ function stepNightEnemy(g,e,target,dt,werewolfStrike) {
       }
     } else if(n.phase==='grab') {
       if(n.timer<=0){
-        if(valid(e,p)&&p.id===n.targetId&&distance(e,p)<=115&&visible(g,e,p)&&!(p.invuln>0)&&!g.shieldBlocks?.(p,e)){
+        if(valid(g,e,p)&&p.id===n.targetId&&distance(e,p)<=115&&visible(g,e,p)&&!(p.invuln>0)&&!g.shieldBlocks?.(p,e)){
           n.captiveId=p.id;n.phase='holding';n.timer=3;
         }else release(e);
       }
@@ -437,7 +438,7 @@ export function tickNightEnemyHazards(g,dt) {
       if(g.projectileBlocked(x,y,3)){b.life=0;break;}
       b.x=x;b.y=y;b.remaining-=travel/steps;
       if(damageDebug.enemy)traceCircle(g,'enemy',b.x,b.y,14,'Night projectile',b,'sample');
-      for(const p of g.players||[])if(valid(b,p)&&distance(b,p)<14&&visible(g,b,p)){
+      for(const p of g.players||[])if(valid(g,b,p)&&distance(b,p)<14&&visible(g,b,p)){
         if(damage(g,p,b,b.damage)&&b.kind==='barb'){
           const resist=Math.max(0,1-stat(p,'poisonResist'));
           p.poison=Math.max(p.poison||0,4*resist);p.poisonDamage=2;p.poisonTick=1;p.poisonEnemyDamageScene=hostileDamageScene(g,b);
@@ -452,7 +453,7 @@ export function tickNightEnemyHazards(g,dt) {
     if(t.enemyDamageScene&&t.enemyDamageScene!==expeditionSceneFor(g))continue;
     t.life-=dt;t.arm-=dt;if(t.life<=0||t.arm>0)continue;
     if(damageDebug.enemy)traceCircle(g,'enemy',t.x,t.y,20,'Night trap',t,'sample');
-    for(const p of g.players||[])if(valid(t,p)&&distance(t,p)<20&&visible(g,t,p)){
+    for(const p of g.players||[])if(valid(g,t,p)&&distance(t,p)<20&&visible(g,t,p)){
       if(damage(g,p,t,t.damage)){p.stun=Math.max(p.stun||0,.8);t.life=0;break;}
     }
   }

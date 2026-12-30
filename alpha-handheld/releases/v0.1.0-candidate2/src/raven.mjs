@@ -1,3 +1,4 @@
+import {} from './train-combat-shelter.mjs';
 import {ITEMS} from './items.mjs';
 import {enemyCanSeeTarget} from './enemy-sight.mjs';
 import {BOUNDLESS_SAFE_RADIUS} from './boundless-world.mjs';
@@ -343,7 +344,7 @@ export function tickRaven(g,e,dt) {
   if (e.frozen>0 || e.stunned>0) return true;
   if (e.state==='snared') {e.timer=Math.max(0,(e.timer||0)-dt);if (!e.timer)e.hp=0;return true;}
   s.phaseTime+=dt;
-  const visible=(g.players || []).filter(p=>enemyCanSeeTarget(e,p));
+  const visible=(g.players || []).filter(p=>enemyCanSeeTarget(e,p,g));
   manageFlock(g,e,dt,visible);
   const f=s.flock;
   let target=null,best=Infinity;

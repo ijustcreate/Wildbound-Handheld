@@ -1,3 +1,4 @@
+import {trainOutsideCombatBlocked} from './train-combat-shelter.mjs';
 import {enemyStruckAlert} from './enemy-awareness.mjs';
 import {anacondaContact} from './anaconda-body.mjs';
 import {damageDebug,traceContact} from './damage-range-debug.mjs';
@@ -21,6 +22,8 @@ import {angerNorthernSquid} from './northern-rail.mjs';
 import {spawnParticleEffect} from './particles.mjs';
 export const DAMAGE_COLORS={physical:'#fff2cf',magic:'#c6a3ff',fire:'#ff9b57',ice:'#7ee5ff',poison:'#ade96e',spectral:'#7ebaff'};
 export function damageEnemy(target,amount,type='physical',context){
+  const ownerSource=context?.p||context?.g?.players?.find(p=>p.id===context?.shot?.owner);
+  if(!context?.shot&&trainOutsideCombatBlocked(context?.g,ownerSource,target))return 0;
   if(target.kind==='hunter'&&target.night?.phase==='departing')return 0;
   if(target.northernSquid&&amount>0)return angerNorthernSquid(context?.g,target,context?.p||context?.g?.players.find(p=>p.id===context?.shot?.owner));
   if(target.holidayReindeer||target.holidayTurkeyResident)return 0;

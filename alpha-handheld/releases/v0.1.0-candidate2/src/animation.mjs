@@ -1,3 +1,5 @@
+import {handheldPerformanceProfile} from './handheld-profile.mjs';
+import {HANDHELD_POSE_BYTES,trimPoseRasters} from './handheld-pose-budget.mjs';
 import {dreamClearAt} from './iri-dream.mjs';
 import {observeBabblefishCritter,babblefishObserving} from './babblefish-emotes.mjs';
 import {nightWildAnimal} from './night-wildlife.mjs';
@@ -569,13 +571,15 @@ export class Animator {
           (actor.inventory||[]).filter(item=>ITEMS[item?.type]?.relic).slice(0,2).map(item=>item.type),scarf,cape,Math.sin(time*2)>0,actor.liveHeadwearFit,
           actor.witchHatMotion&&witchHatFrame(actor.witchHatMotion),merlinBeardFrame(actor,time)]);
         const halfSpan=tallHat?72:64,drawSize=size*halfSpan/24;
+        const bounded=handheldPerformanceProfile();
         let seat=this.seatedFrames.get(key);
         if(railwayRasterReady(seat))this.seatedFrames.delete(key);
         else{
           if(seat)this.seatedFrames.delete(key);
-          seat=actorRaster(halfSpan*8,halfSpan*8,'actor-seat');
-          const pen=seat.getContext('2d');pen.scale(4,4);pen.translate(halfSpan,halfSpan);
-          rigSubject(nameKey).draw(pen,{...actor,playerFrame:frame},time);
+          const old=bounded?trimPoseRasters(this.seatedFrames,(halfSpan*8)**2*4,HANDHELD_POSE_BYTES.seated,40):null;
+          seat=bounded?healthyActorRaster(old,halfSpan*8,halfSpan*8,'actor-seat'):actorRaster(halfSpan*8,halfSpan*8,'actor-seat');
+          const pen=seat.getContext('2d');if(old)pen.clearRect(0,0,seat.width,seat.height);if(bounded)pen.save();pen.scale(4,4);pen.translate(halfSpan,halfSpan);
+          try{rigSubject(nameKey).draw(pen,{...actor,playerFrame:frame},time);}finally{if(bounded)pen.restore();}
           if(this.seatedFrames.size>=40)this.seatedFrames.delete(this.seatedFrames.keys().next().value);
         }
         this.seatedFrames.set(key,seat);
@@ -714,7 +718,8 @@ export class Animator {
         let surface = resident?(slot?.key===key?slot.surface:null):this.playerFrames.get(key);
         if(surface&&!railwayRasterReady(surface)){if(!resident)this.playerFrames.delete(key);surface=null;}
         // Keep recurring poses hot when other actors stream through the view.
-        if(surface&&!resident&&this.playerFrames.size>=64){
+        const bounded=handheldPerformanceProfile();
+        if(surface&&!resident&&(bounded||this.playerFrames.size>=64)){
           this.playerFrames.delete(key);
           this.playerFrames.set(key,surface);
         }
@@ -723,7 +728,9 @@ export class Animator {
         const evict=!resident&&!surface&&this.playerFrames.size>=64;
         this.onIdleFrame?.(key,!!surface,resident?!slot:!surface&&!evict);
         if (!surface) {
-          if(evict){
+          if(bounded&&!resident){
+            surface=trimPoseRasters(this.playerFrames,(halfSpan*8)**2*4,HANDHELD_POSE_BYTES.player,64);
+          }else if(evict){
             const oldest=this.playerFrames.keys().next().value;
             surface=this.playerFrames.get(oldest);
             this.playerFrames.delete(oldest);
@@ -732,14 +739,18 @@ export class Animator {
           if(surface)this.cutoutIdentities?.delete(surface);
           surface=healthyActorRaster(surface,halfSpan*8,halfSpan*8,'actor-player-frame');
           const cc = surface.getContext('2d');
-          if(slot||evict)cc.clearRect(0,0,surface.width,surface.height);
+          if(slot||evict||bounded)cc.clearRect(0,0,surface.width,surface.height);
           cc.save();
           try{
             cc.scale(4,4);cc.translate(halfSpan,halfSpan);cc.imageSmoothingEnabled=false;
             rigSubject(nameKey).draw(cc, { ...actor, playerFrame: frame }, time);
           }finally{cc.restore();}
           if(resident){
-            if(!slot&&this.residentFrames.size>=12)this.residentFrames.delete(this.residentFrames.keys().next().value);
+            if(bounded){
+              // Replacing a slot must not count its former pixels twice.
+              this.residentFrames.delete(resident);
+              trimPoseRasters(this.residentFrames,surface.width*surface.height*4,HANDHELD_POSE_BYTES.resident,12,v=>v.surface);
+            }else if(!slot&&this.residentFrames.size>=12)this.residentFrames.delete(this.residentFrames.keys().next().value);
             this.residentFrames.set(resident,{key,surface});
           }else{
             this.playerFrames.set(key, surface);

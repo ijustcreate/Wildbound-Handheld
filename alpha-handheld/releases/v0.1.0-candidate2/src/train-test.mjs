@@ -1,3 +1,4 @@
+import {trainCombatSheltered,recordTrainCombatMotion} from './train-combat-shelter.mjs';
 import {HORSE_URGE_HOLD,HORSE_URGE_COAST,HORSE_URGE_CUE} from './horse-urge.mjs';
 import {dispatchDialogueInput} from './dialogue-input.mjs';
 import {tickFelixArcadeResident} from './felix-arcade-resident.mjs';
@@ -126,8 +127,8 @@ import {itemKind} from './items.mjs';
 import {wildLandsInteract,interactShadowGate,nearbyShadowGate,wildLandsBlocked,wildLandsGatePrompt,switchWildLandsLayer,wildLandsGround,wildLandsSurfaceAt} from './wild-lands-world.mjs';
 import {holidayPrompt,interactHoliday,tickHolidayRoom} from './holiday-world.mjs';
 import {holidayRoom,holidayWorldBlocked} from './holiday-layout.mjs';
-import {aquariumInteraction,enterAquariumWater,northernRailPrompt,tickNorthernRail,tickNorthernSwimmer,tryStrikeNorthernSquid} from './northern-rail.mjs';
-import {tryAquariumDive,tryEnterNorthernTunnel,tickNorthernAquariumScene,tunnelEntrancePrompt} from './northern-aquarium-travel.mjs';
+import {aquariumInteraction,disembarkAquariumTrain,northernRailPrompt,tickNorthernRail,tickNorthernSwimmer,tryStrikeNorthernSquid} from './northern-rail.mjs';
+import {aquariumGlassExit,tryAquariumDive,tryEnterNorthernTunnel,tickNorthernAquariumScene,tunnelEntrancePrompt} from './northern-aquarium-travel.mjs';
 import {aquariumPoint,NORTH_RAIL_ROUTE,serviceJunction} from './northern-rail-layout.mjs';
 import {hogwartsExteriorBlocked,wildLandsTop} from './wild-north-geography.mjs';
 import {wildLandsBridgeDeck} from './wild-lands-geography.mjs';
@@ -483,7 +484,7 @@ export function tryBoardTrain(g,p,cs=null,previous=null){
  }
  return false;
 }
-export function leaveTrainCar(g,p,c,r){if(togetherParty(g)){r.y=Math.max(-c.width/2+8,Math.min(c.width/2-8,r.y));p.moving=false;return;}const t=g.trainTest,side=Math.sign(r.y||1);if(enterAquariumWater(g,p,c,side))return;const q=trainWorld(c,r.x,side*Math.max(Math.abs(r.y),c.width/2+8));delete p.trainRide;Object.assign(p,{x:q.x,y:q.y,trainGround:0,trainDeck:false,groundHeight:0,swimming:false,underBridge:false,jumpHeight:20+c.z+(p.jumpHeight||p.groundHeight||0),jumpVelocity:Math.max(0,p.jumpVelocity||0),jumpHeld:!!p.jumpHeld,trainBoardAfter:t.time+.6});cue(g,'door',p);notice(t,'Left the train. Jump onto the raised floor to board again.');}
+export function leaveTrainCar(g,p,c,r){if(togetherParty(g)){r.y=Math.max(-c.width/2+8,Math.min(c.width/2-8,r.y));p.moving=false;return;}const t=g.trainTest,side=Math.sign(r.y||1);if(disembarkAquariumTrain(g,p,c,side))return;const q=trainWorld(c,r.x,side*Math.max(Math.abs(r.y),c.width/2+8));delete p.trainRide;Object.assign(p,{x:q.x,y:q.y,trainGround:0,trainDeck:false,groundHeight:0,swimming:false,underBridge:false,jumpHeight:20+c.z+(p.jumpHeight||p.groundHeight||0),jumpVelocity:Math.max(0,p.jumpVelocity||0),jumpHeld:!!p.jumpHeld,trainBoardAfter:t.time+.6});cue(g,'door',p);notice(t,'Left the train. Jump onto the raised floor to board again.');}
 function stand(t,c,r){
  const seat=trainInterior(t.design,c).find(o=>c.id+':'+o.id===r.seat);
  if(!seat){delete r.seat;return true;}
@@ -676,6 +677,7 @@ function worldTrainPrompt(g,p){
   return /^(ENTER|LEAVE) /.test(pyramid)?key+' · '+pyramid:pyramid;
  const northernRider=r&&t.route?.id===NORTH_RAIL_ROUTE&&aquariumPoint(p);
  const tunnel=tunnelEntrancePrompt(g,p);if(tunnel)return key+' - '+tunnel;
+ if(p.northernTunnel&&aquariumGlassExit(t,p))return 'Attack outward · Break glass and swim';
  const aquarium=(northernRider||p.northernAquarium)&&northernRailPrompt(g,p,northernRider?trainCars(t):[]);if(aquarium)return key+' · '+aquarium;
  if(p.northernAquarium)return jump+' - Swim to surface';
  const pocket=g.onPocketPrompt?.(p);if(pocket)return key+' · '+pocket;
@@ -1072,13 +1074,13 @@ function tickTrainExplorer(g,p,dt,inputs,cs,atriumDropping,dismissedBoardPlayer)
   }
   if(tickHovercarPlayer(g,p,input,use,dt)||tickWildHomesteadVehicle(g,p,input,old,dt,use))return;
   const pick=input.loot&&!old.loot,onRedwood=redwoodCanopyActive(t,p);
-  const picked=!onRedwood&&(pick?collectNearbyWorldLoot(g,p):use&&!campLogPrompt(g,p)&&!atSleepTent(g,p)&&!nearbyCampsite(g,p)&&!hollowCampPrompt(g,p)&&!beachPrompt(g,p)&&!nearbyAlleyTreat(g,p)&&!nearbyStationTreat(t,p)&&collectNearbyWorldLoot(g,p,true));
+  const picked=!trainCombatSheltered(g,p)&&!onRedwood&&(pick?collectNearbyWorldLoot(g,p):use&&!campLogPrompt(g,p)&&!atSleepTent(g,p)&&!nearbyCampsite(g,p)&&!hollowCampPrompt(g,p)&&!beachPrompt(g,p)&&!nearbyAlleyTreat(g,p)&&!nearbyStationTreat(t,p)&&collectNearbyWorldLoot(g,p,true));
   if(input.controlCycle&&!old.controlCycle&&!p.trainRide)cycleFollowerControl(g,p);const controlled=controlledFollower(g,p);
   if(beholderPetFlies(controlled)){p.swimming=false;p.underBridge=false;p.diveDepth=0;}
   updateAimFacing(p,input);p.bowAiming=!!(input.block&&hasAimWeapon(p)&&!p.swimming&&!r?.seat&&!r?.driving);p.holdingPosition=!!input.holdPosition;updateBowAimBlend(p,input,dt);p.blocking=!!input.block&&!hasAimWeapon(p)&&!!equippedShield(p);
   if(input.bait&&!old.bait&&d.wildLands&&!d.activeRoom&&!r&&!p.pirateRide&&!controlled&&!p.room)g.throwBait(p);
   tryStrikeNorthernSquid(g,p,input,old);
-  if(!r?.seat&&!r?.driving){g.tickWeaponInput?.(p,input,old,dt);if(input.potion&&!old.potion)g.usePotion?.(p);if(input.summon&&!old.summon)g.raiseSkeleton?.(p);if(input.trap)g.trap?.(p);}else p.charge=0;
+  if(!r?.seat&&!r?.driving){if(!trainCombatSheltered(g,p)){g.tickWeaponInput?.(p,input,old,dt);if(input.summon&&!old.summon)g.raiseSkeleton?.(p);if(input.trap)g.trap?.(p);}else p.charge=0;if(input.potion&&!old.potion)g.usePotion?.(p);}else p.charge=0;
   // Diving clears weapon charge every frame. A net can still scoop a nearby
   // coastal critter on release without enabling underwater weapon attacks.
   if(p.swimming&&p.diveDepth>.12&&old.attack&&!input.attack&&[p.equipment?.hand1,p.equipment?.hand2].includes('critter_net')&&
@@ -1145,7 +1147,8 @@ function tickTrainExplorer(g,p,dt,inputs,cs,atriumDropping,dismissedBoardPlayer)
       if(outward&&edge&&(doorway||clearsWall)){r.y+=dy;leaveTrainCar(g,p,c,r);r=null;c=null;}else walkInside(t,c,r,dx,dy,p.jumpHeight||p.groundHeight||0);}
     }
    }
-   if(use&&!picked&&p.trainRide&&!p.trainRide.gangway&&!trainInteraction(g,p,cs))collectNearbyWorldLoot(g,p);
+   if(use&&!picked&&p.trainRide&&!p.trainRide.gangway&&!trainInteraction(g,p,cs)&&!trainCombatSheltered(g,p))collectNearbyWorldLoot(g,p);
+   if(p.northernTunnel)return;
    r=p.trainRide;if(r){c=cs[r.car];const q=trainRiderWorld(cs,r);p.x=q.x;p.y=q.y;p.moving=!r.seat&&!r.driving&&Math.hypot(mx,my)>.1;p.moveSpeed=p.moving?105:0;if(r.seat){p.faceX=Math.cos(c.a+r.facing);p.faceY=Math.sin(c.a+r.facing);}else if(p.moving&&!p.swordFacing&&!input.aimX&&!input.aimY){p.faceX=mx/(Math.hypot(mx,my)||1);p.faceY=my/(Math.hypot(mx,my)||1);}}
   }else{
    const previous={x:p.x,y:p.y,jumpHeight:jumpBeforeMovement};
@@ -1191,7 +1194,7 @@ function tickTrainExplorer(g,p,dt,inputs,cs,atriumDropping,dismissedBoardPlayer)
   }
   if(p.courtSeat||p.gardenBench||activeDivinationSeat(g,p)||activeLibrarySeat(g,p)||activeHouseSeat(g,p))return;
   if(!p.trainRide&&!p.pirateRide){p.trainVisualLift=p.trainGround||0;if(tickSwimBreath(g,p,input,dt))return true;if(tryAquariumDive(g,p,input,dt))return;}
-  g.tickMeleeContact?.(p);syncControlledFollower(g,p,dt);if(controlled){tickFollowerAttack(g,controlled,dt);controlled.jumpHeight=p.jumpHeight;controlled.jumpVelocity=p.jumpVelocity;if(controlled.kind==='scooby_doo')controlled.jumpAge=p.jumpAge;}if(!p.ui)g.tickAutomaticLoot?.(p);
+  if(!trainCombatSheltered(g,p))g.tickMeleeContact?.(p);syncControlledFollower(g,p,dt);if(controlled){if(!trainCombatSheltered(g,p))tickFollowerAttack(g,controlled,dt);controlled.jumpHeight=p.jumpHeight;controlled.jumpVelocity=p.jumpVelocity;if(controlled.kind==='scooby_doo')controlled.jumpAge=p.jumpAge;}if(!p.ui&&!trainCombatSheltered(g,p))g.tickAutomaticLoot?.(p);
   if(!aboardShip&&!p.pirateRide){const end=p.trainRide,travel=end?(motionStart.car===end.car?Math.hypot(end.x-motionStart.x,end.y-motionStart.y):0):motionStart.car===undefined?Math.hypot(p.x-motionStart.x,p.y-motionStart.y):0;p.moving=(end?.gangway?Math.hypot(mx,my)>.1:travel>.02)&&!end?.seat&&!end?.driving&&!p.iceCoastingThisTick;if(p.iceCoastingThisTick)p.walking=false;p.step=p.iceCoastingThisTick?locomotionStep:locomotionStep+(end?.gangway||motionStart.gangway?Math.hypot(mx,my)*moveScale*dt:travel)*.13;p.moveSpeed=dt>0?travel/dt:0;p.movementGait=p.moving?(p.walking?'walk':'run'):'idle';p.locomotionTransition=null;delete p.playerFrame;delete p.poseTime;}
 }
 
@@ -1210,6 +1213,7 @@ function advanceTrainService(g,dt){
   t.speed=Math.max(0,t.speed+delta);t.distance+=t.speed*dt;
   if(finishUnattendedStop(g)&&t.railServiceState&&!t.lastStationStop?.requested)t.serviceDepartAt=t.time+12;
  }
+ recordTrainCombatMotion(t);
  if(!t.railServiceState)tickTrainJunction(t,ticketApproach?t.distance-previousDistance:Math.max(0,t.speed*dt));
  tickTrainBridgeWater(g,dt,previousDistance);
  if(ticketApproach)finishRailwayTicket(g);

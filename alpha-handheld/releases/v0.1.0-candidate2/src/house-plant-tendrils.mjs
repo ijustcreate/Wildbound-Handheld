@@ -1,3 +1,4 @@
+import {trainOutsideCombatBlocked} from './train-combat-shelter.mjs';
 import {clearShot,segmentOpen} from './navigation.mjs';
 import {damageDebug,traceCircle,traceContact} from './damage-range-debug.mjs';
 import {isCharmed} from './succubus-charm.mjs';
@@ -19,7 +20,7 @@ const open=(g,e,a,b)=>segmentOpen(a,b,(x,y)=>blocked(g,e,x,y),SAMPLE);
 const planBlocked=(g,e,x,y)=>g.blocked?.(x,y,ROOT_RADIUS+2,false,false,false,0,0,false,e)||false;
 const planOpen=(g,e,a,b)=>segmentOpen(a,b,(x,y)=>planBlocked(g,e,x,y),2);
 const routeLength=path=>path.reduce((n,p,i)=>n+(i?dist(path[i-1],p):0),0);
-const targets=(g,e,eligible)=>(g.players||[]).filter(p=>!eligible||eligible.includes(p)).filter(p=>p.hp>0&&sameRoom(e,p)&&!isCharmed(p)&&!p.room).sort((a,b)=>dist(e,a)-dist(e,b));
+const targets=(g,e,eligible)=>(g.players||[]).filter(p=>!eligible||eligible.includes(p)).filter(p=>p.hp>0&&sameRoom(e,p)&&!isCharmed(p)&&!p.room&&!trainOutsideCombatBlocked(g,e,p)).sort((a,b)=>dist(e,a)-dist(e,b));
 const time=g=>Number(g.time)||0;
 const pathBudgets=new WeakMap();
 function canPlan(g){const now=time(g);if(pathBudgets.get(g)===now)return false;pathBudgets.set(g,now);return true;}
@@ -204,7 +205,7 @@ export function tickHousePlantTendrils(g,e,dt,eligible){
    v.wait-=dt;if(v.wait<=0)retract(v);
   }else if(v.phase==='holding'){
    const p=(g.players||[]).find(a=>a.id===v.targetId),tip=v.path.at(-1),strong=e.wildPlantRole==='giant';
-   if(!p||p.hp<=0||p.dashTime>0||(p.jumpHeight||0)>14||p.swimming||p.vehicleId||p.broomMount||isCharmed(p)||(e.wildPlantRole&&!eligible?.includes(p))||!sameRoom(p,e)||dist(p,tip)>(strong?76:48)||v.hold<=0){retract(v);continue;}
+   if(!p||trainOutsideCombatBlocked(g,e,p)||p.hp<=0||p.dashTime>0||(p.jumpHeight||0)>14||p.swimming||p.vehicleId||p.broomMount||isCharmed(p)||(e.wildPlantRole&&!eligible?.includes(p))||!sameRoom(p,e)||dist(p,tip)>(strong?76:48)||v.hold<=0){retract(v);continue;}
    v.hold-=dt;
    // The tether follows normal input but retracts against it. Subtract the
    // outward movement already performed this tick, then apply the slow pull

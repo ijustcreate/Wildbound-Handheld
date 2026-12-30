@@ -1,3 +1,4 @@
+import {trainOutsideCombatBlocked} from './train-combat-shelter.mjs';
 import {frightenLootScavengers} from './loot-scavengers.mjs';
 import {hitLighthouseRailing} from './wildbound-twilight-lighthouse.mjs';
 import {expeditionRoom} from './expedition-player-layers.mjs';
@@ -1044,6 +1045,7 @@ export class Game {
   hurt(p, amount, source, {charge = false,shieldChecked=false,reportBlock=false,unmitigated=false,damageOrigin} = {}) {
     if(expeditionRoom(this,p)==='felix-arcade')return; // Safe practice room, even when PvP is enabled.
     if(p.fate==='ghost'||source?.fate==='ghost')return;
+    if(source&&!this.players.includes(source)&&trainOutsideCombatBlocked(this,source,p))return;
     if(hogwartsDuelTargetRule(this,source,p)===false)return;
     const realmDamage=twilightEnemyDamageFactor(this,p,source,damageOrigin);
     if(p.lupinWerewolf){
@@ -1943,7 +1945,7 @@ export class Game {
       if(e.kind==='skeleton_boss'&&tickHornedKingPhase(this,e,dt,speciesPhase))continue;
       if(e.kind==='squirrel'&&(e.hp<=0||e.faction==='ally'||e.allyOwner!=null||e.controlledBy!=null))clearSquirrelCanopy(this,e);
       if(launched?.has(e))continue;
-      if(e.kind==='squirrel'&&tickSquirrelTree(this,e,dt,targets))continue;
+      if(e.kind==='squirrel'&&tickSquirrelTree(this,e,dt,targets.filter(p=>!trainOutsideCombatBlocked(this,e,p))))continue;
       if(tickEnemyQuicksand(this,e,dt))continue;
       if(tickEnemyIceWater(this,e,dt))continue;
       if((e.kind==='shore_goblin'||e.kind==='bullywug')&&tickMurlocFireEscape(this,e,dt,true))continue;
@@ -1959,11 +1961,11 @@ export class Game {
       if(e.hp>0&&tickRaven(this,e,dt))continue;
       if(e.kind==='spider_egg'&&e.wildSpawnKey){tickSpider(this,e,dt);continue;}
       // Skunks flee local players and predators before enemy leash/tactics can take control.
-      if(e.kind==='skunk'&&e.hp>0&&!e.frozen&&!e.stun&&tickCreaturePackActor(this,e,dt,targets))continue;
+      if(e.kind==='skunk'&&e.hp>0&&!e.frozen&&!e.stun&&tickCreaturePackActor(this,e,dt,targets.filter(p=>!trainOutsideCombatBlocked(this,e,p))))continue;
       const lupinTarget=lupinTargetForEnemy(lupin,e);
       const eligible=e.duellingClubMatch?targets.filter(p=>hogwartsDuelTargetRule(this,e,p)===true):e.borginReflection?borginReflectionTargets(this,targets,BORGIN_MIRROR_STORE):
         e.shackBoggart?shackBoggartTargets(targets):lupinTarget?[...targets,lupinTarget]:targets;
-      let alive = wildBiomeTargets(this,e,eligible.filter(p=>enemyCanSeeTarget(e,p)&&(e.kind==='succubus'||!isCharmed(p))));
+      let alive = wildBiomeTargets(this,e,eligible.filter(p=>enemyCanSeeTarget(e,p,this)&&(e.kind==='succubus'||!isCharmed(p))));
       alive=overlookGhostTargets(this,e,alive);
       observeEnemyAggro(this,e,alive,creatures[e.kind]?.stats?.detection);
       if(e.trialRole==='shadow'||e.trialRole==='spirit'||e.reedwatchFighter==='ventress'){if(e.hp>0&&e.faction!=='ally')tickVentress(this,e,alive,dt);continue;}
