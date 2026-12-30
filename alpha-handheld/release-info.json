@@ -1,0 +1,22 @@
+{
+  "edition": "handheld-web-alpha",
+  "version": "v0.1.0-candidate2",
+  "status": "candidate-not-published",
+  "storageNamespace": "wildbound-handheld-alpha:",
+  "browserStandardInput": true,
+  "physicalDeviceVerified": false,
+  "targetFpsCeiling": 30,
+  "panelTarget": [
+    720,
+    480
+  ],
+  "path": "alpha-handheld/releases/v0.1.0-candidate2/",
+  "stablePath": "alpha-handheld/",
+  "sourceTreeSha256": "8af0fe7216b56e54df02d610521c9bb546066ad21edf902156fdb50fa68a0815",
+  "buildInput": "verified optimized native game tree, browser-specific safety adapter only",
+  "nativeDownload": {
+    "status": "not-published",
+    "url": null,
+    "note": "Physical port is separate. Use approved release asset after on-device verification."
+  }
+}
