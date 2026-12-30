@@ -1,3 +1,4 @@
+import {mapLabelSpace} from './handheld-map-hud.mjs';
 import {horseUrgeGait} from './horse-urge.mjs';
 import {preserveDiagnosticLighting,markDiagnosticRaster} from './ao-lighting-view.mjs';
 import {iriDreamCandleLights} from './iri-dream.mjs';
@@ -779,7 +780,7 @@ function paintTrainTestMap(renderer,g,w,h){
  if(onCourt(t)){
   const width=court.right-court.left,height=court.bottom-court.top;
   const mw=renderer.webPopupMap?Math.min(w-24,(h-60)*width/height):Math.min(renderer.splitChild?55:100,w*.2);
-  const mh=mw*height/width,{x,y}=placePlayMap(renderer,w,h,mw,mh,{below:FINAL_CLOCK_SPACE+MAP_LABEL_SPACE});
+  const mh=mw*height/width,{x,y}=placePlayMap(renderer,w,h,mw,mh,{below:FINAL_CLOCK_SPACE+mapLabelSpace(renderer,MAP_LABEL_SPACE)});
   registerPlayMap(renderer,{x,y,w:mw,h:mh},{left:court.left,top:court.top,width,height},{room:null});
   ctx.save();
   ctx.fillStyle='#291e28';ctx.fillRect(x-4,y-4,mw+8,mh+8);
@@ -792,7 +793,7 @@ function paintTrainTestMap(renderer,g,w,h){
   ctx.strokeStyle='#c8af74';ctx.lineWidth=1;ctx.strokeRect(x-2,y-2,mw+4,mh+4);
   ctx.restore();
   paintCourtMap(ctx,g,x,y,mw,mh);
-  if(showClock)drawWildHudClock(renderer,g,x+mw+3,y+mh+MAP_LABEL_SPACE+FINAL_CLOCK_SPACE,mw+6,true);
+  if(showClock)drawWildHudClock(renderer,g,x+mw+3,y+mh+mapLabelSpace(renderer,MAP_LABEL_SPACE)+FINAL_CLOCK_SPACE,mw+6,true);
   return;
  }
  if(trialRoom(d.activeRoom)){drawTrialMap(renderer,g,w,h);return;}
@@ -813,7 +814,7 @@ function paintTrainTestMap(renderer,g,w,h){
  const width=area.right-area.left,height=area.bottom-area.top;
  const ratio=height/width;
  const mw=renderer.webPopupMap?Math.min(w-24,(h-60)/ratio):Math.min(renderer.splitChild?55:100,w*.2),mh=mw*ratio;
- const {x:mx,y:my}=placePlayMap(renderer,w,h,mw,mh,{below:finalClock?FINAL_CLOCK_SPACE+MAP_LABEL_SPACE:3});
+ const {x:mx,y:my}=placePlayMap(renderer,w,h,mw,mh,{below:finalClock?FINAL_CLOCK_SPACE+mapLabelSpace(renderer,MAP_LABEL_SPACE):3});
  const mapX=x=>mx+(x-area.left)*mw/width,mapY=y=>my+(y-area.top)*mh/height;
  registerPlayMap(renderer,{x:mx,y:my,w:mw,h:mh},{left:area.left,top:area.top,width,height},
   {room:d.activeRoom||null,contains:organicMap?insideTwilightMap:undefined});
@@ -873,8 +874,8 @@ function paintTrainTestMap(renderer,g,w,h){
  ctx.restore();
  if(organicMap&&!explored)drawTwilightMapBorder(ctx,mapX,mapY,t.time,voidMap);
  else if(twilight&&!explored)drawTwilightMinimapFrame(ctx,mx-3,my-3,mw+6,mh+6,t.time);
- if(finalClock)drawPlayMapLabel(ctx,mx,my+mh,mw);
- if(showClock)drawWildHudClock(renderer,g,mx+mw+3,finalClock?my+mh+MAP_LABEL_SPACE+FINAL_CLOCK_SPACE:my-6,mw+6,!!finalClock);
+ if(finalClock&&mapLabelSpace(renderer,MAP_LABEL_SPACE))drawPlayMapLabel(ctx,mx,my+mh,mw);
+ if(showClock)drawWildHudClock(renderer,g,mx+mw+3,finalClock?my+mh+mapLabelSpace(renderer,MAP_LABEL_SPACE)+FINAL_CLOCK_SPACE:my-6,mw+6,!!finalClock);
 }
 
 // Rooms without an older full-map renderer use their current authored geometry.
@@ -1256,7 +1257,11 @@ function drawTrainScene(renderer,g,dt){
    }
    return counts;
   }:null;
- renderer.drawCombatGround(g,w,h,{omitTelegraphs:true,paintWaterDonors,
+ // The extended ground vine paths must cross ABOVE the physical track. Keep
+ // all other combat ground effects in their existing early pass; overview
+ // rail traces remain map annotations rather than physical surfaces.
+ const deferPlantTendrils=showRailway&&!t.wildLandsOverview;
+ renderer.drawCombatGround(g,w,h,{omitTelegraphs:true,paintWaterDonors,deferPlantTendrils,
   skipReflections:!camera.zoom<.75&&!party.some(p=>p.swimming)});
  if(!t.wildLandsOverview)drawReindeerFrost(ctx,t,bounds);
  const showTideglass=d.wildLands&&!d.activeRoom&&!t.wildLandsOverview&&detailZoom>=.35;
@@ -1440,6 +1445,10 @@ function drawTrainScene(renderer,g,dt){
    ctx.restore();
   }
  }
+ // Rails, sleepers and recessed crossing planks are now below the live
+ // tendrils. Retain the normal ground-contact depth beneath bridge cables,
+ // warnings, trains, characters and all depth-sorted scenery.
+ if(deferPlantTendrils)renderer.drawPlantTendrils(g,w,h);
  if(detailZoom>=.18)drawNorthernBridgeCables(ctx,g,bounds);
  if(!starting&&!t.wildLandsOverview)drawBayouGoblinHutGround(ctx,d,visible);
  // Ground warnings belong on the walkable rail surface, beneath cars and actors.

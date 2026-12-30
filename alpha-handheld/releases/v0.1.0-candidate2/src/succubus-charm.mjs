@@ -4,6 +4,7 @@ import {friendlyIceTarget} from './frost-prison.mjs';
 import {clearShot} from './navigation.mjs';
 import {arenaCanFight,arenaShotPermit,inDiagonArena} from './diagon-arena-layout.mjs';
 import {hogwartsDuelTargetRule} from './hogwarts-duelling-rules.mjs';
+import {backyardCombatBall} from './backyard-ball.mjs';
 export const CHARM_SECONDS=5,CHARM_GRACE=2,CHARM_KISS_LIMIT=16;
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 export const isCharmed=p=>Number.isFinite(p?.succubusCharm?.remaining)&&p.succubusCharm.remaining>0&&p.hp>0&&!p.room;
@@ -47,7 +48,8 @@ export function charmCanTarget(g,source,target){
 export function playerCombatTargets(g,source,enemies=g.enemies){
  if(g.trainTest?.design?.activeRoom==='felix-arcade')return []; // Friendly practice only.
  const owner=source?.owner??source?.id;
-  return [...(enemies||[]),...(g.ghosts||[]).filter(a=>(a.wildTiger||a.rainwright)&&a.faction==='hostile'&&!a.room&&a.hp>0),...(g.players||[]).filter(p=>p.id!==owner&&!p.room&&
+ const ball=backyardCombatBall(g,source);
+  return [...(enemies||[]),...(ball&&!enemies?.includes(ball)?[ball]:[]),...(g.ghosts||[]).filter(a=>(a.wildTiger||a.rainwright)&&a.faction==='hostile'&&!a.room&&a.hp>0),...(g.players||[]).filter(p=>p.id!==owner&&!p.room&&
    (hogwartsDuelTargetRule(g,source,p)??(inDiagonArena(g)?arenaCanFight(g,source,p):friendlyIceTarget(g,source,p)||g.pvp||isCharmed(p)||source?.charmShot||isCharmed(source))))].filter(e=>
     hogwartsDuelTargetRule(g,source,e)!==false&&!((e.wildSlimeRole||e.smokeMonsterRole)&&e.unattackable)&&samePirateCombatFloor(source,e)&&charmCanTarget(g,source,e));
 }

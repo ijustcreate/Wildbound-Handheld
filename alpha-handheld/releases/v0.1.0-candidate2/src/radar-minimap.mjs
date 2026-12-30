@@ -10,6 +10,8 @@ import {wildHomesteadBoardTable} from './wild-homestead-layout.mjs';
 import {boardMarkerEnabled} from './board-marker-setting.mjs';
 import {expeditionRoom,expeditionReality} from './expedition-player-layers.mjs';
 import {onCourt} from './maple-court.mjs';
+import {finalMapDiscovery} from './final-expedition.mjs';
+import {radarHouseScope,houseRadarKnowledge,houseRadarKnown,houseRadarSight,paintHouseRadarCapture,HOUSE_RADAR_RANGE} from './radar-house-interior.mjs';
 import {residents} from './maple-court-people.mjs';
 import {hogwartsCastActors} from './hogwarts-cast.mjs';
 import {HOGWARTS_ORIGIN,hogwartsMap} from './hogwarts-layout.mjs';
@@ -94,26 +96,31 @@ export function fallbackCapture(g,p,canvas,pen){
  }
  return {left,top,width:side,height:side,x:0,y:0,w:size,h:size};
 }
-function staticMap(g,r,p,paint,now){
- const cache=getCache(g),key=keyFor(g,p),entry=cache.get(key);
- const version=[g.explored?.size||0,g.house?.destructionRevision||0,g.trainTest?.design?.wildStops?.length||0,g.trainTest?.finalGame?.opened||false,g.trainTest?.finalGame?.exploration?.size||0].join(':');
- if(entry&&(entry.version===version||now-entry.at<1800)){cache.delete(key);cache.set(key,entry);return entry;}
- const canvas=entry?.canvas||document.createElement('canvas');canvas.width=canvas.height=size;
+function staticMap(g,r,p,paint,now,interior){
+ const cache=getCache(g),key=keyFor(g,p)+(interior?':interior:'+interior.id:''),entry=cache.get(key);
+ const discovery=interior?houseRadarKnowledge(g,interior):finalMapDiscovery(g.trainTest);
+ const version=[g.explored?.size||0,g.house?.destructionRevision||0,g.trainTest?.design?.wildStops?.length||0,g.trainTest?.finalGame?.opened||false,discovery.id,discovery.revision,discovery.topology||''].join(':');
+ // Discovery can change while the player walks across the same cached map.
+ // Retain the existing refresh budget, but never reuse a map from a replaced
+ // discovery dictionary (load/new expedition/reset) with different fog.
+ if(entry&&entry.discoveryId===discovery.id&&(entry.version===version||now-entry.at<(interior?250:1800)&&entry.topology===discovery.topology)){cache.delete(key);cache.set(key,entry);return entry;}
+ const canvas=entry?.canvas||document.createElement('canvas');canvas.width=canvas.height=interior?384:size;
  const pen=canvas.getContext('2d');pen.imageSmoothingEnabled=false;pen.radarCapture=true;pen.radarMarks=[];
  const capture=Object.assign(Object.create(r),{ctx:pen,canvas,webPopupMap:true,splitChild:false,hudAnchor:null,playHudMap:null,playHudBounds:[],minimapTravelTargets:[],camera:{...r.camera,x:p.x,y:p.y},radarCapture:true});
  let target,start=performance.now();
- try{paint(capture,size,size);target=capture.minimapTravelTargets[0];}catch(e){console.warn('Radar terrain fallback:',e?.message);}
+ if(interior)target=paintHouseRadarCapture(g,interior,canvas,pen);
+ else try{paint(capture,size,size);target=capture.minimapTravelTargets[0];}catch(e){console.warn('Radar terrain fallback:',e?.message);}
  const room=g.trainTest?.design.activeRoom;
  // Known rooms with no full map have their own native fallback. A generic
  // surface miniature isn't an interior map.
- if(room==='wardrobe-room'||room==='diagon'||room===ALIEN_CAVE_ROOM||room===FELIX_ARCADE_ROOM||!target){
+ if(!interior&&(room==='wardrobe-room'||room==='diagon'||room===ALIEN_CAVE_ROOM||room===FELIX_ARCADE_ROOM||!target)){
   pen.clearRect(0,0,size,size);pen.radarMarks.length=0;
   const map=fallbackCapture(g,p,canvas,pen);target={x:map.x,y:map.y,w:map.w,h:map.h,world:{left:map.left,top:map.top,width:map.width,height:map.height}};
  }
  const {x,y,w,h,world}=target;
  const markers=pen.radarMarks.map(m=>({x:world.left+(m.x-x)*world.width/w,y:world.top+(m.y-y)*world.height/h,kind:m.kind}));
  pen.radarMarks=null;pen.radarCapture=false;
- const result={canvas,x,y,w,h,world,markers,version,at:now,cost:performance.now()-start,actorAt:-Infinity,dots:[]};
+ const result={canvas,x,y,w,h,world,markers,version,discoveryId:discovery.id,topology:discovery.topology,at:now,cost:performance.now()-start,actorAt:-Infinity,dots:[]};
  cache.delete(key);cache.set(key,result);
  while(cache.size>limit){const oldest=cache.keys().next().value;cache.delete(oldest);}
  return result;
@@ -141,13 +148,13 @@ function localTerrain(g,p,entry,now){
  }
  q={canvas,left,top,span,key,at:now,tiles};entry.local=q;return q;
 }
-function collectDots(g,p,entry,now,r){
+function collectDots(g,p,entry,now,r,interior,interiorSight){
  if(now-entry.actorAt<160&&entry.actorOwner===p.id)return entry.dots;
  entry.actorOwner=p.id;
  const dots=entry.dots;dots.length=0;entry.actorAt=now;
  const seen=new Set(),rad=RADAR_RADIUS+100;
  function add(a,category=null){
-  if(!valid(a)||a===p||!sameScene(g,p,a)||a.hp===0||a.dead||a.defeated||a.hidden||a.controlledBy||a.smokeMonsterRole==='wisp')return;
+  if(!valid(a)||a===p||!sameScene(g,p,a)||a.hp===0||a.dead||a.defeated||a.hidden||a.controlledBy||a.smokeMonsterRole==='wisp'||interiorSight&&!interiorSight(a))return;
   const dx=a.x-p.x,dy=a.y-p.y,d=dx*dx+dy*dy;
   if(d>rad*rad)return;
   const tag=a.id==null?a:a.id;if(seen.has(tag))return;seen.add(tag);
@@ -165,7 +172,7 @@ function collectDots(g,p,entry,now,r){
  const t=g.trainTest,room=t?.design.activeRoom;
  if(room?.startsWith('hogwarts'))for(const a of hogwartsCastActors(g))add(a,'npc');
  if(room==='diagon')for(const a of alleyResidentsFor(g))add(a,'npc');
- if(onCourt(t))for(const a of residents(g))if(!a.indoors)add(a,'npc');
+ if(onCourt(t))for(const a of residents(g))if(interior||!a.indoors)add(a,'npc');
  if(room===ALIEN_CAVE_ROOM)add({...ALIEN_CAVE_ALIEN,id:'frozen-alien',wildLandsRoom:room},'npc');
  if(room==='wardrobe-room'&&t.wardrobeRoom?.lucyRevealed)add({...wardrobeLucyLocation(g),id:'lucy'},'npc');
  if(wardrobeWildsSiteActive(g))add(WARDROBE_TUMNUS,'npc');
@@ -219,23 +226,25 @@ export function titleFor(g){
 export function drawRadarMinimap(r,g,box,paint,now=performance.now()){
  const p=radarPlayer(g,r);if(!valid(p))return false;
  const c=r.ctx,{x,y,diameter}=box,rad=diameter/2,centerX=x+rad,centerY=y+rad,inner=rad-2;
- const entry=staticMap(g,r,p,paint,now),theta=radarHeading(p),range=[FELIX_ARCADE_ROOM,ALIEN_CAVE_ROOM].includes(g.trainTest?.design?.activeRoom)?240:RADAR_RADIUS,zoom=inner/range,scale=diameter/112;
+ const interior=radarHouseScope(g,p);
+ const entry=staticMap(g,r,p,paint,now,interior),theta=radarHeading(p),range=interior?HOUSE_RADAR_RANGE:[FELIX_ARCADE_ROOM,ALIEN_CAVE_ROOM].includes(g.trainTest?.design?.activeRoom)?240:RADAR_RADIUS,zoom=inner/range,scale=diameter/112;
  c.save();c.translate(centerX,centerY);
  c.fillStyle='#10272e';c.beginPath();c.arc(0,0,rad,0,6.283);c.fill();
  c.save();c.beginPath();c.arc(0,0,inner,0,6.283);c.clip();
  c.save();c.imageSmoothingEnabled=false;
- const {world}=entry;const local=localTerrain(g,p,entry,now);
+ const {world}=entry;const local=interior?null:localTerrain(g,p,entry,now);
  c.drawImage(entry.canvas,entry.x,entry.y,entry.w,entry.h,(world.left-p.x)*zoom,(world.top-p.y)*zoom,world.width*zoom,world.height*zoom);
  if(local?.tiles){c.globalAlpha=.7;c.drawImage(local.canvas,(local.left-p.x)*zoom,(local.top-p.y)*zoom,local.span*zoom,local.span*zoom);c.globalAlpha=1;}
  c.restore();
  // Terrain and markers stay fixed north-up.
- const dots=collectDots(g,p,entry,now,r);
+ const interiorSight=interior?houseRadarSight(g,interior,p):null;
+ const collected=collectDots(g,p,entry,now,r,interior,interiorSight),dots=interiorSight?collected.filter(({a})=>interiorSight(a)):collected;
  for(const {a,category} of dots){const q=radarPoint(p,a,range,inner-3);if(!q)continue;
   const dr=Math.max(1.35,2.35*scale);c.fillStyle='#101820';c.beginPath();c.arc(q.x,q.y,dr+.65,0,6.283);c.fill();c.fillStyle=radarDotColors[category];c.beginPath();c.arc(q.x,q.y,dr,0,6.283);c.fill();
  }
  if(!entry.liveTransitions||now-entry.transitionsAt>=160){entry.liveTransitions=transitionPoints(g,p,entry);entry.transitionsAt=now;}
- let marks=0;for(const a of entry.liveTransitions){if(marks>=24)break;if(!valid(a))continue;const q=radarPoint(p,a,range,inner-5);if(q){marker(c,q.x,q.y,a.kind,Math.max(.65,scale));marks++;}}
- const board=boardMarkerEnabled?boardPoint(g):null;if(board&&valid(board)){const q=radarPoint(p,board,range,inner-6,true);if(q)marker(c,q.x,q.y,'board',Math.max(.75,scale));}
+ let marks=0;for(const a of entry.liveTransitions){if(marks>=24)break;if(!valid(a)||interior&&!houseRadarKnown(g,interior,a))continue;const q=radarPoint(p,a,range,inner-5);if(q){marker(c,q.x,q.y,a.kind,Math.max(.65,scale));marks++;}}
+ const board=boardMarkerEnabled?boardPoint(g):null;if(board&&valid(board)&&(!interior||houseRadarKnown(g,interior,board))){const q=radarPoint(p,board,range,inner-6,!interior);if(q)marker(c,q.x,q.y,'board',Math.max(.75,scale));}
  c.restore();
  c.strokeStyle='#f9efda';c.lineWidth=Math.max(1.4,2*scale);c.beginPath();c.arc(0,0,rad-1,0,6.283);c.stroke();
  // North always stays at the top; only the player arrow turns.
@@ -245,6 +254,6 @@ export function drawRadarMinimap(r,g,box,paint,now=performance.now()){
  c.restore();
  const root=r.mapHudRoot||r;const probe=root.radarProbe??={captures:0,frames:0,markers:0};
  if(entry.reported!==true){probe.captures++;probe.lastCaptureMs=entry.cost;entry.reported=true;}
- probe.frames++;probe.markers=dots.length+marks;probe.last={player:p.id,room:g.trainTest?.design.activeRoom||null,heading:theta,mapRotation:0,north:{x:nX,y:nY},diameter,title:titleFor(g),cached:true,localTiles:entry.local?.tiles||0,terrain:entry.world,board:!!board,marks,categories:dots.reduce((out,d)=>{out[d.category]=(out[d.category]||0)+1;return out;},{})};
+ probe.frames++;probe.markers=dots.length+marks;probe.last={player:p.id,room:g.trainTest?.design.activeRoom||null,heading:theta,mapRotation:0,north:{x:nX,y:nY},diameter,title:interior?interior.label+' · Interior':titleFor(g),interior:interior?.id||null,cached:true,localTiles:entry.local?.tiles||0,terrain:entry.world,board:!!board,marks,categories:dots.reduce((out,d)=>{out[d.category]=(out[d.category]||0)+1;return out;},{})};
  return true;
 }

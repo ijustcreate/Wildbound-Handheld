@@ -4,7 +4,7 @@ import {dispatchDialogueInput} from './dialogue-input.mjs';
 import {FELIX_ARCADE_ROOM} from './felix-arcade-layout.mjs';
 import {lootScavengerPresentation,lootScavengerSubjects} from './loot-scavengers.mjs';
 import {drawLootScavengerRat,drawLootScavengerHoles,drawScavengerLootTwinkle} from './loot-scavenger-art.mjs';
-import {mountUniversalDialogue,dialogueFooter,dialogueDimensions,universalDialoguePanel} from './universal-dialogue.mjs';
+import {mountUniversalDialogue,dialogueFooter,dialogueDimensions,universalDialoguePanel,captureDialogueRead,restoreDialogueRead,revealDialogueChoice} from './universal-dialogue.mjs';
 import {drawFlooHearth} from './floo-art.mjs';
 import {LOBBY_VICTORY_CHEST,LOBBY_VICTORY_FOOTPRINT} from './classic-victory-lobby.mjs';
 import {paintVictoryChest} from './victory-chest-art.mjs';
@@ -373,7 +373,7 @@ export class PlayableLobby {
     for(const [id,node] of this.nodes)if(!players.some(p=>p.id===id)){node.remove();this.nodes.delete(id);}
     for(const p of players){
       const {panel}=this.state.members.get(p.id),node=this.nodes.get(p.id);
-      if(panel&&(!node||(panel==='environment'&&(node.wildsLocked!==!wildsUnlocked(this.getGame())||node.classicKey!==partyClassicAreas(this.getGame().players).join(',')))))this.renderPanel(p);
+      if(panel&&(!node||(panel==='choose'&&!!node._idlePreview?.soloPortrait!==(globalThis.wildboundHandheld?.enabled===true&&this.getGame().players.length===1))||(panel==='environment'&&(node.wildsLocked!==!wildsUnlocked(this.getGame())||node.classicKey!==partyClassicAreas(this.getGame().players).join(',')))))this.renderPanel(p);
     }
     if(this.boardReadyMenuOpen&&!this.boardReadyNode)this.renderBoardReadyMenu();
     if(this.boardReadyMenuOpen)this.syncBoardReadyMenu();
@@ -441,7 +441,7 @@ export class PlayableLobby {
         box.x=(bounds.width-box.width)/2;box.y=(bounds.height-box.height)/2;
       }
       if(singleHandheld){
-        box.width=Math.min(bounds.width-16,chooser?420:676);
+        box.width=Math.min(bounds.width-16,676);
         box.height=Math.min(bounds.height-16,464);
         box.x=(bounds.width-box.width)/2;box.y=(bounds.height-box.height)/2;
       }
@@ -694,6 +694,7 @@ export class PlayableLobby {
   available(p){return this.profiles.data.heroes.filter(h=>!this.getGame().players.some(q=>q!==p&&q.profileId===h.id));}
   renderPanel(p){
     const s=this.state.members.get(p.id),previousPanel=this.nodes.get(p.id);
+    const readState=captureDialogueRead(previousPanel);
     const panel=document.createElement('section');panel.className='lobby-player-panel';panel.classList.toggle('board-menu',s.panel==='board');panel.classList.toggle('character-select',s.panel==='choose');panel.classList.toggle('delete-confirmation',s.panel==='confirm-delete');panel.dataset.ownerDevice=p.device;panel.style.setProperty('--player-color',p.color);panel.setAttribute('aria-label',p.name+' lobby controls');
     panel.classList.toggle('map-menu',s.panel==='environment');
     panel.classList.toggle('dice-menu',s.panel==='dice-count');
@@ -707,8 +708,11 @@ export class PlayableLobby {
       const h=heroes[s.choice];
       panel.classList.toggle('empty-chooser',!h);
       const stage=document.createElement('div');stage.className='lobby-character-stage';
-      const preview=document.createElement('canvas'),handheld=globalThis.wildboundHandheld?.enabled===true;preview.width=handheld?300:260;preview.height=handheld?280:208;stage.append(preview);panel.append(stage);
-      panel._idlePreview={canvas:preview,hero:h||blankExplorerPreview(),direction:s.previewDirection||0};
+      const preview=document.createElement('canvas'),handheld=globalThis.wildboundHandheld?.enabled===true;
+      const soloPortrait=handheld&&this.getGame().players.length===1;
+      panel.classList.toggle('handheld-large-portrait',soloPortrait);
+      preview.width=soloPortrait?360:handheld?300:260;preview.height=soloPortrait?400:handheld?280:208;stage.append(preview);panel.append(stage);
+      panel._idlePreview={canvas:preview,hero:h||blankExplorerPreview(),direction:s.previewDirection||0,soloPortrait};
       this.paintIdlePreview(panel);
       const turns=[-1,1].map(rotate=>{
         const control=button(rotate<0?'↶':'↷',()=>this.navigate(p,{rotate}),stage);
@@ -738,14 +742,16 @@ export class PlayableLobby {
         if(heroes.length>1)arrow('›',1);
       }
       if(s.focus===null)s.focus=panel.querySelectorAll('button').length;
+      const actions=soloPortrait?document.createElement('nav'):panel;
+      if(soloPortrait){actions.className='handheld-explorer-actions';actions.setAttribute('aria-label','Explorer actions');panel.append(actions);}
       if(h)button('Choose',()=>{
         if(!this.available(p).some(q=>q.id===h.id)){this.renderPanel(p);return;}
         this.profiles.assign(p,h);s.spawned=true;this.state.invalidate(this.getGame().players);this.close(p);this.refreshChoosers();this.onExplorerSelected(p);
-      }).dataset.confirmExplorer='';
-      button('+ New character',()=>{s.panel='create';s.focus=0;this.renderPanel(p);}).classList.add('choice-new');
-      button(s.spawned?'Close':'Back',()=>this.closeCharacterPicker(p)).classList.add('choice-close');
-      if(h)button('Delete',()=>{s.panel='confirm-delete';s.deleteHeroId=h.id;s.focus=0;this.renderPanel(p);});
-      if(h&&s.spawned)button('Drop from game',()=>this.leave(p));
+      },actions).dataset.confirmExplorer='';
+      button('+ New character',()=>{s.panel='create';s.focus=0;this.renderPanel(p);},actions).classList.add('choice-new');
+      button(s.spawned?'Close':'Back',()=>this.closeCharacterPicker(p),actions).classList.add('choice-close');
+      if(h)button('Delete',()=>{s.panel='confirm-delete';s.deleteHeroId=h.id;s.focus=0;this.renderPanel(p);},actions);
+      if(h&&s.spawned)button('Drop from game',()=>this.leave(p),actions);
     }else if(s.panel==='confirm-delete'){
       const hero=this.profiles.data.heroes.find(h=>h.id===s.deleteHeroId);
       if(!hero||!this.available(p).some(h=>h.id===hero.id)){s.panel='choose';s.focus=null;this.renderPanel(p);return;}
@@ -981,7 +987,7 @@ export class PlayableLobby {
     }else panel.append(error);
     if(previousPanel?.isConnected)previousPanel.replaceWith(panel);
     else this.panels.append(panel);
-    this.nodes.set(p.id,panel);this.panelLayoutKey=null;this.positionPanels();this.highlight(p);
+    this.nodes.set(p.id,panel);this.panelLayoutKey=null;this.positionPanels();restoreDialogueRead(panel,readState);this.highlight(p);
   }
   refreshChoosers(){for(const p of this.getGame().players)if(this.state.members.get(p.id)?.panel==='choose')this.renderPanel(p);}
   mapTooltip(panel,button){
@@ -1003,6 +1009,7 @@ export class PlayableLobby {
     // Reveal the owner's current choice without scrolling or moving another
     // player's panel. Native scrollbar chrome is hidden throughout the UI.
     const selected=buttons[s.focus];
+    if(universalDialoguePanel(panel)){revealDialogueChoice(panel,selected);return;}
     if(s.panel==='environment'&&!panel?.classList.contains('expedition-menu'))this.mapTooltip(panel,selected);
     const scroller=selected?.closest('.ud-content,.map-choices,.hearth-mouse-choices')||panel;
     if(selected&&scroller.scrollHeight>scroller.clientHeight){
@@ -1336,10 +1343,16 @@ export class PlayableLobby {
     const {canvas,hero}=view,c=canvas.getContext('2d');c.clearRect(0,0,canvas.width,canvas.height);c.imageSmoothingEnabled=false;
     const angle=view.direction*Math.PI/4;
     const handheld=globalThis.wildboundHandheld?.enabled===true;
-    c.save();c.translate(handheld?canvas.width/2:130,handheld?canvas.height-28:178);
+    // Use one fixed portrait composition for all eight facings. Gear/undead
+    // have more generous bounds; never resize the world/player model itself.
+    const soloPortrait=handheld&&view.soloPortrait;
+    const largeGear=!!(hero.fate==='zombie'||hero.equipment?.head||hero.equipment?.hand1||hero.equipment?.hand2||hero.equipment?.back||hero.equipment?.cape);
+    const previewScale=soloPortrait?Math.min((canvas.height-22)/(largeGear?64:50),(canvas.width-22)/(largeGear?58:48)):handheld?Math.min(4.5,(canvas.height-30)/56):3.5;
+    c.save();c.translate(handheld?canvas.width/2:130,soloPortrait?canvas.height-52:handheld?canvas.height-28:178);
+    c.save();if(soloPortrait)c.scale(1.25,1.25);
     if(hero.hardcore)drawHardcorePedestal(c,0,0,104);
     else drawExplorerStand(c);
-    const previewScale=handheld?Math.min(4.5,(canvas.height-30)/56):3.5;c.scale(previewScale,previewScale);
+    c.restore();c.scale(previewScale,previewScale);
     if(hero.fate==='ghost')c.globalAlpha=.52;
     if(hero.fate==='zombie')drawFateAura(c,{...hero,x:0,y:0},time,48);
     (hero.fate==='zombie'?drawZombie:drawPlayer)(c,{...hero,stockExplorerPreview:true,faceX:Math.sin(angle),faceY:Math.cos(angle),bowVisualAngle:undefined,animationAction:'idle',moving:false,playerFrame:undefined,poseTime:undefined,charge:0,explorerIdle:explorerIdleBeat(time)},time);c.restore();

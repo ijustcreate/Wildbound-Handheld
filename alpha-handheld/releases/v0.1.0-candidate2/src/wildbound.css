@@ -14247,28 +14247,39 @@ body:has(> #observatory-dialog[open][data-mode=sky]) #play .game-title {
 }
 .observatory-city-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px 6px;
-  max-height: clamp(82px, calc(100dvh - 175px), 424px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  max-height: clamp(82px, calc(100dvh - 199px), 424px);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-color: #9b8257 #243a38;
-  scrollbar-width: thin;
+  scrollbar-width: auto;
   scrollbar-gutter: stable;
+  touch-action: pan-y;
   margin: 0 -2px 9px;
   padding: 3px;
 }
 .observatory-city-list button {
-  min-height: 33px;
+  min-height: 44px;
+  padding: 9px 12px;
+  font-size: 16px;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
   text-align: left;
-  background: linear-gradient(#293f3b, #203432);
+  background: linear-gradient(#293f3b,#203432);
 }
-.observatory-city-list button:focus {
+.observatory-city-list button:focus,
+.observatory-city-list button.is-city-focused {
   color: #2b2117;
   background: #e0be7c;
   outline: 1px solid #f8dc9e;
-  outline-offset: 1px;
+  outline-offset: -2px;
   text-shadow: none;
+}
+.observatory-city-list button[aria-pressed=true]:not(:focus):not(.is-city-focused) {
+  border-color: #b5d8ad;
+  background: linear-gradient(#35554a,#284338);
 }
 .observatory-location-tools {
   margin-top: 6px;
@@ -37598,3 +37609,233 @@ html[data-wildbound-handheld="rg34xxsp"] #pocket-arcade>.wb-chess-picker {
   background:#201f2d;box-shadow:0 0 0 1000px #0006;
 }
 html[data-wildbound-handheld="rg34xxsp"] #pocket-arcade>.wb-chess-picker[hidden] {display:none!important}
+
+/* Physical QA follow-up: controller-first 720×480 expedition HUD only. */
+html[data-wildbound-handheld="rg34xxsp"] #play {--game-card-limit:184px;}
+html[data-wildbound-handheld="rg34xxsp"] #play>#roster .roster-card {
+  --portrait-column:31px;--portrait-frame:29px;--portrait-height:33px;
+  --portrait-width:27px;--portrait-art-height:31px;
+  width:184px;max-width:184px;min-height:0;height:auto;
+  grid-template-rows:auto 5px auto;align-content:start;gap:1px 4px;
+  padding:1px 3px!important;border-width:1px!important;border-image-width:1px!important;
+  background:linear-gradient(115deg,#16372ae0,#10271de0 75%,#15372be0) border-box!important;
+  box-shadow:0 1px 4px #030b0870!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #play>#roster .roster-card.twilight-reality-card {
+  background:linear-gradient(115deg,#322747e0,#211d34e0 75%,#372b4be0) border-box!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #play>#roster .roster-card.has-mana {grid-template-rows:auto 5px 10px auto;min-height:0;padding:1px 3px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #play>#roster .roster-card::before {inset:0;box-shadow:none;}
+html[data-wildbound-handheld="rg34xxsp"] #play>#roster .roster-card .roster-portrait-wrap,
+html[data-wildbound-handheld="rg34xxsp"] #play>#roster .roster-card.has-mana .roster-portrait-wrap {
+  position:relative;left:auto;top:auto;align-self:start;height:33px;width:29px;margin:0;padding:0;
+}
+html[data-wildbound-handheld="rg34xxsp"] #play>#roster .roster-card .roster-portrait {width:27px;height:31px;}
+html[data-wildbound-handheld="rg34xxsp"] #play>#roster .roster-card .roster-info {display:flex!important;align-items:center;flex-wrap:nowrap;gap:2px;min-width:0;}
+html[data-wildbound-handheld="rg34xxsp"] #play>#roster .roster-info > span:first-child {display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] #play>#roster .roster-supplies {display:flex!important;flex:1 1 auto;flex-wrap:nowrap;gap:3px;justify-content:space-between;}
+html[data-wildbound-handheld="rg34xxsp"] #play>#roster .roster-supply {display:inline-flex;flex:none;white-space:nowrap;}
+html[data-wildbound-handheld="rg34xxsp"] #play>#roster .roster-dash {flex:0 0 16px;align-self:center;}
+html[data-wildbound-handheld="rg34xxsp"] #play>#roster .roster-card .mana-track {height:10px!important;}
+/* D-pad Left pins the living board. Do not affect a mandatory roll sequence. */
+html[data-wildbound-handheld="rg34xxsp"] body #play>#board-panel:not(.board-sequence) {
+  position:absolute;left:8px;right:auto;top:auto;bottom:54px;transform:none;
+  width:286px!important;max-height:342px;padding:3px!important;overflow:auto;
+  border-width:2px!important;outline-offset:-3px;
+}
+html[data-wildbound-handheld="rg34xxsp"] body #play>#board-panel:not(.board-sequence)>.board-status {
+  min-height:28px;padding:3px 5px;gap:3px 5px;font-size:12px;
+}
+html[data-wildbound-handheld="rg34xxsp"] body #play>#board-panel:not(.board-sequence) #turn-label {font-size:12px;}
+html[data-wildbound-handheld="rg34xxsp"] body #play>#board-panel:not(.board-sequence) #turn-caption {font-size:10px;}
+html[data-wildbound-handheld="rg34xxsp"] body #play>#board-panel:not(.board-sequence) #close-board {height:24px;width:24px;flex:0 0 24px;}
+html[data-wildbound-handheld="rg34xxsp"] body #play>#board-panel:not(.board-sequence) #board-caption {padding:3px 5px;font-size:11px;line-height:1.3;}
+/* The D-pad Down control and accessible action remain; no redundant green Map badge. */
+html[data-wildbound-handheld="rg34xxsp"] .play-map-toggle.handheld-quiet-map[aria-expanded=false] {
+  color:transparent;background:transparent;border-color:transparent;box-shadow:none;
+}
+
+/* Universal conversation reading layout: stable portrait slot at the upper
+   left, independently scrollable narration, full-width scrollable choices. */
+#hero-overlays .hero-panel.universal-dialogue-panel .ud-shell,
+#lobby .universal-dialogue-panel .ud-shell {padding:0!important;gap:6px!important;}
+#hero-overlays .hero-panel.universal-dialogue-panel .ud-speaker,
+#lobby .universal-dialogue-panel .ud-speaker {
+ position:static!important;display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:9px!important;flex:0 0 auto!important;min-height:0!important;overflow:hidden!important;
+}
+#hero-overlays .hero-panel.universal-dialogue-panel .ud-portrait,
+#lobby .universal-dialogue-panel .ud-portrait {
+ position:static!important;box-sizing:border-box!important;flex:0 0 96px!important;width:96px!important;height:104px!important;max-height:104px!important;min-height:0!important;align-self:flex-start!important;padding:4px!important;overflow:hidden!important;
+}
+#hero-overlays .hero-panel.universal-dialogue-panel.ud-narrow .ud-portrait,
+#lobby .universal-dialogue-panel.ud-narrow .ud-portrait {width:64px!important;height:72px!important;max-height:72px!important;flex-basis:64px!important;}
+#hero-overlays .hero-panel.universal-dialogue-panel .ud-portrait figure,
+#lobby .universal-dialogue-panel .ud-portrait figure {display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;}
+#hero-overlays .hero-panel.universal-dialogue-panel .ud-portrait canvas,
+#hero-overlays .hero-panel.universal-dialogue-panel .ud-portrait img,
+#lobby .universal-dialogue-panel .ud-portrait canvas,
+#lobby .universal-dialogue-panel .ud-portrait img {display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;image-rendering:pixelated!important;}
+#hero-overlays .hero-panel.universal-dialogue-panel .ud-copy,
+#lobby .universal-dialogue-panel .ud-copy {flex:1 1 auto!important;min-width:0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;}
+#hero-overlays .hero-panel.universal-dialogue-panel .ud-content,
+#lobby .universal-dialogue-panel .ud-content {flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;}
+#hero-overlays .hero-panel.universal-dialogue-panel .ud-choices button,
+#lobby .universal-dialogue-panel .ud-choices button {
+ min-width:0!important;max-width:100%!important;max-height:none!important;height:auto!important;flex:0 0 auto!important;box-sizing:border-box!important;
+ white-space:normal!important;overflow:visible!important;overflow-wrap:break-word!important;word-break:break-word!important;line-height:1.3!important;
+}
+#hero-overlays .hero-panel.universal-dialogue-panel .ud-choices button strong,
+#hero-overlays .hero-panel.universal-dialogue-panel .ud-choices button small,
+#lobby .universal-dialogue-panel .ud-choices button strong,
+#lobby .universal-dialogue-panel .ud-choices button small {
+ min-width:0!important;max-width:100%!important;max-height:none!important;height:auto!important;white-space:normal!important;overflow:visible!important;overflow-wrap:break-word!important;word-break:break-word!important;
+}
+#hero-overlays .hero-panel.universal-dialogue-panel .ud-choices button.selected,
+#hero-overlays .hero-panel.universal-dialogue-panel .ud-choices button.controller-focus,
+#lobby .universal-dialogue-panel .ud-choices button.lobby-focus {
+ outline:2px solid #ffdc78!important;outline-offset:-2px!important;
+}
+#hero-overlays .hero-panel.universal-dialogue-panel.ud-measuring .ud-speaker,
+#lobby .universal-dialogue-panel.ud-measuring .ud-speaker,
+#hero-overlays .hero-panel.universal-dialogue-panel.ud-measuring .ud-copy,
+#lobby .universal-dialogue-panel.ud-measuring .ud-copy {max-height:none!important;overflow:visible!important;}
+
+/* H700 READING-FIRST 720x480 — direct class gates, literal panel sizes. Both
+   reader modes take the solo safe viewport, not the default inventory rail.
+   The reader itself still uses its real physical page bounds / original text. */
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays.h700-reader-expanded {
+ position:fixed!important;inset:4px!important;z-index:48!important;overflow:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays.h700-reader-expanded .hero-panel.portable-library-session {
+ border:0!important;box-shadow:none!important;outline:0!important;padding:1px!important;background:transparent!important;background-image:none!important;overflow:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-reader.plr-h700-compact {
+ box-sizing:border-box;display:grid!important;grid-template-rows:32px minmax(0,1fr) 46px!important;
+ width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+ gap:2px!important;padding:0!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;overflow:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-reader.plr-h700-compact[hidden]{display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-head {
+ display:grid!important;grid-template-columns:20px minmax(0,1fr) 88px 27px!important;gap:3px!important;
+ width:100%!important;height:32px!important;min-height:0!important;box-sizing:border-box;align-items:center;
+ border:0!important;background:transparent!important;box-shadow:none!important;padding:1px 2px!important;margin:0!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-cover-medallion {
+ width:18px!important;height:23px!important;min-width:0!important;font-size:13px!important;line-height:1!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-heading {
+ justify-self:start;max-width:100%;min-width:0;overflow:hidden;background:#182a21e8;border:1px solid #92754b;border-radius:3px;
+ padding:1px 6px;box-sizing:border-box;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-heading h2 {
+ font:700 14px/15px Georgia,serif!important;margin:0!important;white-space:nowrap;overflow:hidden;color:#f6dfae!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-subtitle {
+ font:500 10px/11px Georgia,serif!important;white-space:nowrap;overflow:hidden;margin:0!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-head button {
+ box-sizing:border-box;width:100%!important;height:25px!important;min-height:25px!important;max-height:25px!important;min-width:0!important;padding:2px 3px!important;font:700 11px/13px Georgia,serif!important;white-space:nowrap;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-head .plr-close {font:700 17px/18px Georgia,serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-stage {
+ width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;padding:0!important;overflow:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-physical-view {width:100%!important;height:100%!important;min-height:0!important;}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-footer {
+ display:grid!important;grid-template-columns:68px 74px minmax(82px,1fr) 64px 244px!important;grid-template-rows:28px 12px!important;
+ box-sizing:border-box;width:100%!important;height:46px!important;min-height:0!important;max-height:46px!important;
+ gap:2px 3px!important;padding:1px 3px!important;margin:0!important;align-items:center!important;
+ background:#17251fe8!important;border:1px solid #a9804a!important;border-radius:4px!important;overflow:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-footer>.plr-control:nth-child(1){grid-column:1!important;grid-row:1!important;}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-footer>.plr-control:nth-child(2){grid-column:2!important;grid-row:1!important;}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-footer>.plr-page-label {grid-column:3!important;grid-row:1!important;white-space:nowrap;font:600 12px/14px Georgia,serif!important;overflow:hidden;}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-footer>.plr-control:nth-child(4){grid-column:4!important;grid-row:1!important;}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-footer .plr-physical-tools {
+ position:static!important;inset:auto!important;grid-column:5!important;grid-row:1!important;display:grid!important;grid-template-columns:52px 31px 31px 56px 55px!important;
+ width:100%!important;height:28px!important;min-height:0!important;gap:3px!important;max-width:none!important;padding:0!important;margin:0!important;background:transparent!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-footer .plr-physical-tools[hidden]{display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-footer button {
+ box-sizing:border-box;width:100%!important;height:27px!important;min-height:27px!important;max-height:27px!important;min-width:0!important;
+ font:700 12px/14px Georgia,serif!important;white-space:nowrap!important;padding:2px 3px!important;margin:0!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-footer button[hidden]{display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-footer .plr-help {
+ display:block!important;grid-column:1/-1!important;grid-row:2!important;width:100%!important;height:12px!important;padding:0!important;
+ margin:0!important;color:#e5d3af!important;font:500 10px/12px system-ui,sans-serif!important;text-align:center;white-space:nowrap;overflow:hidden;
+}
+/* E-reader intentionally fills the landscape text area as one scrolling leaf.
+   Retain every source leaf and the original tab/zoom/bookmark controls. */
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact:not(.plr-physical-mode) .plr-stage {
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact:not(.plr-physical-mode) .plr-spread {
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;
+ padding:4px!important;overflow:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-spread[hidden]{display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact:not(.plr-physical-mode) .plr-leaf {
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;padding:6px 14px 5px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact:not(.plr-physical-mode) .plr-page-body {
+ min-width:0!important;min-height:0!important;overflow:auto!important;font-size:var(--plr-h700-text-size,17px)!important;line-height:1.45!important;
+ padding:7px 12px!important;color:#39291e!important;text-shadow:none!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact:not(.plr-physical-mode) .plr-page-heading {font:700 10px/12px Georgia,serif!important;padding:2px 0 4px!important;}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact:not(.plr-physical-mode) .plr-folio {font:500 11px/12px Georgia,serif!important;margin:2px 0!important;}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact:not(.plr-physical-mode) .plr-footer .plr-physical-tools {
+ grid-template-columns:1fr 1fr 1fr!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-empty-leaf-note {
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;min-height:100%;text-align:center;color:#745c39;
+}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-empty-leaf-note strong {font:700 16px/20px Georgia,serif;color:#674421!important;}
+html[data-wildbound-handheld="rg34xxsp"] .plr-h700-compact .plr-empty-leaf-note small {font:400 13px/17px Georgia,serif;color:#795e3b!important;}
+
+
+/* Round2 bundled observatory profile rules; mirror standalone source. */
+/* Solo landscape H700 / handheld-Web QA: centered 420px telescope aperture,
+   compact side controls, no overlap on the 720x480 panel. No :has dependency
+   for the mode switch in the native browser. Normal desktop and split views
+   retain their existing sizing and placement. */
+@media (min-width: 600px) and (max-height: 600px) and (orientation: landscape) {
+ html[data-wildbound-handheld="rg34xxsp"] .observatory-dialog[data-mode=sky]:not([data-pane-layout]):not([data-settings-open]) {
+  --scope: min(420px, calc(100vw - 280px), calc(100dvh - 42px));
+  width: calc(100vw - 24px);
+  max-width: calc(100vw - 24px);
+  height: calc(100dvh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 6px;
+ }
+ html[data-wildbound-handheld="rg34xxsp"] .observatory-dialog[data-mode=sky]:not([data-pane-layout]):not([data-settings-open]) .observatory-view-panel {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,var(--scope)) minmax(0,1fr);
+  align-items: center;
+  height: 100%;
+  gap: 4px;
+ }
+ html[data-wildbound-handheld="rg34xxsp"] .observatory-dialog[data-mode=sky]:not([data-pane-layout]):not([data-settings-open]) .observatory-lens {
+  grid-column: 2; grid-row: 1; width: 100%;
+ }
+ html[data-wildbound-handheld="rg34xxsp"] .observatory-dialog[data-mode=sky]:not([data-pane-layout]):not([data-settings-open]) .observatory-dock {
+  grid-column: 3; grid-row: 1;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  min-height: 0; width: 100%; max-width: 132px;
+  margin: 0 auto; padding: 7px; gap: 7px;
+ }
+ html[data-wildbound-handheld="rg34xxsp"] .observatory-dialog[data-mode=sky]:not([data-pane-layout]):not([data-settings-open]) .observatory-dock > * {
+  grid-column: 1; justify-self: center; max-width: 100%;
+ }
+ html[data-wildbound-handheld="rg34xxsp"] .observatory-dialog[data-mode=sky]:not([data-pane-layout]):not([data-settings-open]) .observatory-context {
+  min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: 11px;
+ }
+ html[data-wildbound-handheld="rg34xxsp"] .observatory-dialog[data-mode=sky]:not([data-pane-layout]):not([data-settings-open]) .observatory-motion-dock {
+  grid-column: 1; grid-row: 1; min-width: 0; width: 100%; margin: 0;
+ }
+ html[data-wildbound-handheld="rg34xxsp"] .observatory-dialog[data-mode=sky]:not([data-pane-layout])[data-settings-open] {
+  --scope: min(560px,var(--view-width),max(126px,calc(var(--view-height) - 263px)));
+  width: min(calc(var(--view-width) + 12px),380px);
+ }
+}

@@ -1,7 +1,7 @@
 {
   "edition": "handheld-web-alpha",
-  "version": "v0.1.0-candidate2",
-  "status": "candidate-not-published",
+  "version": "v0.1.1-round2-v2",
+  "status": "hosted-browser-qa",
   "storageNamespace": "wildbound-handheld-alpha:",
   "browserStandardInput": true,
   "physicalDeviceVerified": false,
@@ -12,11 +12,32 @@
   ],
   "path": "alpha-handheld/releases/v0.1.0-candidate2/",
   "stablePath": "alpha-handheld/",
-  "sourceTreeSha256": "8af0fe7216b56e54df02d610521c9bb546066ad21edf902156fdb50fa68a0815",
-  "buildInput": "verified optimized native game tree, browser-specific safety adapter only",
+  "sourceTreeSha256": "044dfa8e2ce0ed83f18f77254cbb4135664909b90e26adb389a1b5cf286faa36",
+  "buildInput": "35 exact native Round2 v2 source delta paths applied to existing web candidate; web adapter retained",
   "nativeDownload": {
-    "status": "not-published",
-    "url": null,
-    "note": "Physical port is separate. Use approved release asset after on-device verification."
+    "status": "source-delta-qa-not-standalone-installer",
+    "url": "downloads/Wildbound-ROCKNIX-H700-Round2-Source-Delta-QA-v2.zip",
+    "bytes": 1242627,
+    "sha256": "e38e3a9af6f51968ce4455eec669d994b891adbd153e15dce3b4d4650bec0d1b",
+    "baseline": "previously verified 3608-file integrated ROCKNIX H700 Playtest1 only",
+    "note": "Unsigned QA source delta, not standalone. Requires the matching Playtest1 and compatible pinned checksum/backup-aware GUI verifier. Verify manifest preimages; back up and follow bundled START-HERE. Physical verification remains required. No firmware/runtime changes.",
+    "signed": false
+  },
+  "previousPublishedCommit": "e2eba2892ffa5f237f92f146478bc908a9043ba5",
+  "nativeBaselineManifestSha256": "563243bb5a1332c46b18beae4accba808e0266a6d708d45e4934269e4c54419a",
+  "nativeSourceDeltaSha256": "e38e3a9af6f51968ce4455eec669d994b891adbd153e15dce3b4d4650bec0d1b",
+  "sharedSourceReviewSha256": "583aea538157ed0e0079f2ac006f6f17c2a83d991c642acc831e3c858b389020",
+  "sourceTreeDigestMethod": "SHA-256 of sorted lines sha256<two spaces>path<LF> for every runtime file excluding HANDHELD-WEB-BUILD.json itself",
+  "browserVerification": {
+    "actualHeadlessChrome720x480": true,
+    "lobbyBootSecondsApprox": 7,
+    "startupPhases": 8,
+    "pageExceptions": 0,
+    "failedHTTPResponses": 0,
+    "storageNamespaceIsolation": true,
+    "observatoryCityRows": 35,
+    "observatoryRowPx": 44,
+    "observatoryLensPx": 420,
+    "physicalPerformanceVerified": false
   }
 }

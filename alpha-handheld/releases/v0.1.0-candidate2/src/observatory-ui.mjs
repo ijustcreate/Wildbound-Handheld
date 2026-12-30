@@ -13,6 +13,9 @@ import {observatoryLocalDate,observatoryPreviewInstant} from './observatory-cloc
 const locationKey='wildbound-observatory-location';
 const reference={...OBSERVATORY_REFERENCE_SITE,id:'highlands',label:'Hogwarts Highlands',timeZone:'Europe/London'};
 const presets=new Map(OBSERVATORY_LOCATIONS.map(site=>[site.id,site]));
+// Keep canonical location objects untouched; only sort the displayed choices.
+const cityOrder=new Intl.Collator('en',{sensitivity:'base'});
+const cityChoices=[...OBSERVATORY_LOCATIONS].sort((a,b)=>cityOrder.compare(a.label,b.label)||cityOrder.compare(a.id,b.id));
 presets.set(reference.id,reference);
 const bezelArt=new URL('../assets/astronomy/telescope-bezel.png',import.meta.url).href;
 const hour=60*60*1000;
@@ -258,26 +261,40 @@ function frame(state,now) {
  }
 }
 
+function revealCity(state,item) {
+ if(!item)return;
+ const list=state.cityList,box=list.getBoundingClientRect(),row=item.getBoundingClientRect();
+ const top=box.top+list.clientTop+2,bottom=box.top+list.clientTop+list.clientHeight-2;
+ // Move only the inner list. Keep the title, more-options button and footer
+ // in place, including when RetSurf does not auto-pan focused descendants.
+ if(row.top<top)list.scrollTop+=row.top-top;
+ else if(row.bottom>bottom)list.scrollTop+=row.bottom-bottom;
+}
+function focusCity(state,item) {
+ if(!item)return;
+ item.focus({preventScroll:true});
+ for(const city of state.cityButtons)city.classList.toggle('is-city-focused',city===item);
+ revealCity(state,item);
+}
 function locationFocus(state,key) {
  const seats=state.cityButtons;
  const focused=document.activeElement;
  const index=seats.indexOf(focused);
  if(key==='Home'||key==='End'){
-  seats[key==='Home'?0:seats.length-1]?.focus();return true;
+  focusCity(state,seats[key==='Home'?0:seats.length-1]);return true;
  }
- const columns=getComputedStyle(state.cityList).gridTemplateColumns.split(' ').length;
- const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns}[key];
+ const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[key];
  if(delta===undefined)return false;
  if(index>=0){
   if(index+delta<0)state.close.focus();
   else if(index+delta>=seats.length)state.more.focus();
-  else seats[index+delta]?.focus();
+  else focusCity(state,seats[index+delta]);
  }else{
   const controls=[...state.dialog.querySelectorAll('button:not(:disabled),input')]
    .filter(node=>!node.closest('[hidden]')&&!seats.includes(node));
   const activeIndex=controls.indexOf(focused);
-  if(focused===state.close&&delta>0)seats[0]?.focus();
-  else if(focused===state.more&&delta<0)seats.at(-1)?.focus();
+  if(focused===state.close&&delta>0)focusCity(state,seats[0]);
+  else if(focused===state.more&&delta<0)focusCity(state,seats.at(-1));
   else controls[clamp(activeIndex+Math.sign(delta),0,controls.length-1)]?.focus();
  }
  return true;
@@ -490,11 +507,12 @@ function showPicker(state) {
  state.locationTools.hidden=true;state.more.setAttribute('aria-expanded','false');
  for(const item of state.cityButtons)item.setAttribute('aria-pressed',String(item.dataset.siteId===state.site.id));
  updateHelp(state);
- (state.cityButtons.find(item=>item.dataset.siteId===state.site.id)||state.cityButtons[0])?.focus();
+ focusCity(state,state.cityButtons.find(item=>item.dataset.siteId===state.site.id)||state.cityButtons[0]);
 }
 
 function showView(state,focus) {
  state.dialog.dataset.mode='sky';
+ state.dialog.toggleAttribute('data-settings-open',!state.settings.hidden);
  state.title.textContent='Astronomy Tower';
  state.viewPanel.hidden=false;state.picker.hidden=true;
  state.lastPaint=-Infinity;
@@ -508,11 +526,16 @@ function locationPicker(state) {
  panel.append(el('p','observatory-picker-intro','Choose a nearby city to set your sky.'));
  const list=state.cityList=el('div','observatory-city-list');
  list.setAttribute('role','group');list.setAttribute('aria-label','Cities in alphabetical order');
- state.cityButtons=OBSERVATORY_LOCATIONS.map(site=>{
+ state.cityButtons=cityChoices.map(site=>{
   const item=button('city',site.label,()=>applySite(state,site));
   item.dataset.siteId=site.id;return item;
  });
  list.append(...state.cityButtons);
+ list.addEventListener('focusin',event=>{if(state.cityButtons.includes(event.target)){
+  for(const city of state.cityButtons)city.classList.toggle('is-city-focused',city===event.target);
+  revealCity(state,event.target);
+ }});
+ list.addEventListener('focusout',event=>{if(!list.contains(event.relatedTarget))event.target.classList.remove('is-city-focused');});
  state.locationTools=locationTools(state);
  state.more=button('location-options','More location options',()=>{
   state.locationTools.hidden=!state.locationTools.hidden;
@@ -619,6 +642,7 @@ export function openObservatory(g,p) {
  state.changeLocation.after(lines);
  state.settingsButton=button('settings','',()=>{
   state.settings.hidden=!state.settings.hidden;
+  dialog.toggleAttribute('data-settings-open',!state.settings.hidden);
   if(!state.settings.hidden){
    state.syncPreview();
    state.settingsButton.focus({preventScroll:true});
@@ -701,6 +725,15 @@ export function placeObservatoryOverlay(g,renderer) {
   delete dialog.dataset.paneLayout;
   dialog.style.removeProperty('--pane-width');
   dialog.style.removeProperty('--pane-height');
+ }
+ // The solo H700 instrument belongs in the middle of its screen, not
+ // displaced beside an avatar. The split-screen placement stays unchanged.
+ if(!split&&dialog.dataset.mode==='sky'&&document.documentElement.dataset.wildboundHandheld==='rg34xxsp'){
+  const w=dialog.offsetWidth,h=dialog.offsetHeight;
+  dialog.style.left=Math.round((window.innerWidth-w)/2)+'px';
+  dialog.style.top=Math.round((window.innerHeight-h)/2)+'px';
+  dialog.style.margin='0';dialog.style.transform='none';
+  return;
  }
  const point=renderer.worldToClient(owner,referenceClient);
  if(!point)return;

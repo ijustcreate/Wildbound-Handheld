@@ -1,5 +1,5 @@
 import {openControllerKeyboard} from './controller-keyboard.mjs';
-import {mountUniversalDialogue,dialogueFooter,dialoguePanelBox,dialogueDimensions,universalDialoguePanel} from './universal-dialogue.mjs';
+import {mountUniversalDialogue,dialogueFooter,dialoguePanelBox,dialogueDimensions,universalDialoguePanel,captureDialogueRead,restoreDialogueRead,revealDialogueChoice} from './universal-dialogue.mjs';
 import {multiplayerViewMode} from './multiplayer-view-setting.mjs';
 import {isVictoryStorage,victoryGridPage} from './victory-chest-ui.mjs';
 import {outfitTabs,outfitPreview,drawOutfitDialogue,drawOutfitEditor} from './outfit-ui.mjs';
@@ -25,7 +25,7 @@ import {drawWetDrips} from './wet-weather.mjs';
 import {drawBansheeSteps} from './banshee-steps.mjs';
 import {merchantPanel} from './merchant-ui.mjs';
 import {npcDialoguePanel,drawNpcDialoguePortraits} from './npc-dialogue-ui.mjs';
-import {createPortableLibraryReader} from './portable-library-reader.mjs';
+import {createPortableLibraryReader,handheldReaderChrome} from './portable-library-reader.mjs';
 import {libraryPage,libraryBookmark,libraryReadingMode,closeLibraryReader,libraryState} from './library-loans.mjs';
 import {measureForgeRows} from './saber-forge-navigation.mjs';
 import {getNpcQuestRevision} from './npc-quest-data.mjs';
@@ -111,6 +111,14 @@ function robotTooltipSlotVisible(panel,button){
   const q=grid?.getBoundingClientRect()||p;
   return Math.min(r.right,p.right,q.right)>Math.max(r.left,p.left,q.left)&&
     Math.min(r.bottom,p.bottom,q.bottom)>Math.max(r.top,p.top,q.top);
+}
+// Ordinary loot is a short, owned task. On the solo native 3:2 display
+// let that modal use the viewport instead of the desktop HUD's short rail.
+// Keep reusable storage, starter, victory and party panes on their own paths.
+export function handheldSoloLoot(game,p){
+  if(globalThis.wildboundHandheld?.enabled!==true||game.players.length!==1||!p?.ui)return false;
+  const storage=p.ui.storage;
+  return storage!=null&&!Number.isInteger(storage)&&!['shared','starter','bank-lockbox'].includes(storage)&&!isVictoryStorage(storage)&&!!game.storageFor(p);
 }
 export class HeroUI {
   constructor(root) {
@@ -272,8 +280,12 @@ export class HeroUI {
   draw(game, renderer, onlyId = null) {
     const wanted = new Set();
     // Physical reading is a hand-held object, not an inventory rail. Use the entire safe viewport only for the solo reader.
-    const soloPhysical=game.players.length===1&&game.players[0]?.ui?.shop==='library-read'&&game.players[0]?.ui?.libraryMode!=='ereader';
-    this.root.classList.toggle('physical-reader-expanded',soloPhysical);
+    const soloReader=game.players.length===1&&game.players[0]?.ui?.shop==='library-read';
+    const soloPhysical=soloReader&&game.players[0]?.ui?.libraryMode!=='ereader';
+    const soloHandheldReader=soloReader&&handheldReaderChrome(globalThis.innerWidth,globalThis.innerHeight);
+    this.root.classList.toggle('physical-reader-expanded',soloPhysical||soloHandheldReader);
+    this.root.classList.toggle('h700-reader-expanded',soloHandheldReader);
+    this.root.classList.toggle('handheld-loot-expanded',handheldSoloLoot(game,game.players[0]));
     this.drawStorageBackdrops(game,renderer,onlyId);
     // Rooms are rendered by the main game canvas now. HeroUI only owns actual
     // inventory/shop panels, so underground spaces no longer become a small
@@ -393,6 +405,7 @@ export class HeroUI {
       panel.classList.toggle("vending-panel", p.ui?.shop === "vending");
       panel.classList.toggle('treasure-window',p.ui?.shop==='treasure');
       panel.classList.toggle("merchant-session", p.ui?.shop === "merchant");
+      panel.dialogueReadRestore=captureDialogueRead(panel);
       panel.classList.remove('universal-dialogue-panel','ud-rich','ud-travel','ud-twilight','ud-narrow','ud-touch','ud-measuring');
       panel.classList.toggle('npc-dialogue-session',p.ui?.shop==='npc-dialogue');
       panel.classList.toggle('portable-library-session',p.ui?.shop==='library-read');
@@ -408,6 +421,7 @@ export class HeroUI {
       panel.classList.toggle('starter-chest-session',p.ui?.storage==='starter');
       panel.classList.toggle('loot-popup',!!game.storageFor(p));
       panel.classList.toggle('chest-redesign',!!game.storageFor(p));
+      panel.classList.toggle('handheld-loot-only',handheldSoloLoot(game,p));
       panel.classList.toggle('socket-session',!!p.ui?.socket);
       panel.classList.toggle('inventory-workbench',!!p.ui&&!p.ui.quidditchBoard&&!p.ui.shop&&!p.ui.socket&&!game.storageFor(p));
       panel.classList.toggle('scrap-shop',p.ui?.shop==='robot');
@@ -606,6 +620,7 @@ export class HeroUI {
       }
     // Content caching must not freeze a neighbour's position when a panel opens,
     // closes, changes chest mode, or the game window is resized.
+    this.root.classList.toggle('handheld-dialogue-expanded',globalThis.wildboundHandheld?.enabled===true&&game.players.length===1&&universalDialoguePanel(this.panels.get(game.players[0]?.id)));
     const bounds = this.root.getBoundingClientRect();
     const split = this.placeSplitPanes(game, renderer, open, bounds, layoutChanged);
     const docked = split ? open.filter(p => !split.has(p.id)) : open;
@@ -644,7 +659,7 @@ export class HeroUI {
         panel.tooltipExpanded=false;if(this.tooltipAltOwner===panel.hero.id)this.tooltipAlt=false;const tip=panel.querySelector('.item-tooltip');if(tip)tip.hidden=true;
       }
       const selected=panel.querySelector('.storage-sheet.active .selected,.robot-item-slot.selected,.npc-dialogue-choice.selected,.merchant-row.selected,.vending-slots .selected,.vending-tray .selected,.vending-collect-all.selected,.outfit-item.selected,.outfit-tab.selected,.outfit-actions .selected');
-      if((layoutChanged||panel.splitLayoutChanged)&&selected&&(panel.classList.contains('starter-chest-session')||panel.classList.contains('handheld-photo-layout')&&panel.classList.contains('chest-redesign'))){
+      if((layoutChanged||panel.splitLayoutChanged)&&selected&&(panel.classList.contains('starter-chest-session')||(panel.classList.contains('handheld-photo-layout')&&panel.classList.contains('chest-redesign'))||panel.classList.contains('handheld-loot-only'))){
         const scroll=panel.querySelector('.storage-containers');
         if(scroll&&scroll.scrollHeight>scroll.clientHeight){
           const viewport=scroll.getBoundingClientRect(),slot=selected.getBoundingClientRect();
@@ -661,12 +676,18 @@ export class HeroUI {
           else if(slot.top<viewport.top)scroll.scrollTop+=(slot.top-viewport.top)/scale-2;
         }
       }
+      if(universalDialoguePanel(panel)){
+        const restored=restoreDialogueRead(panel,panel.dialogueReadRestore),rebuilt=panel.dialogueReadRestore!==undefined;
+        delete panel.dialogueReadRestore;
+        if(panel.revealSelection||panel.splitLayoutChanged||rebuilt&&!restored)
+          revealDialogueChoice(panel,panel.querySelector('.ud-choices .selected,.ud-choices .controller-focus'));
+      }
       if(panel.hero?.ui?.forge){
         if(layoutChanged||panel.splitLayoutChanged||panel.revealSelection){
           measureForgeRows(panel,panel.hero.ui);
           selected?.scrollIntoView({block:'nearest',inline:'nearest',container:'nearest'});
         }
-      }else if(panel.revealSelection&&(!panel.classList.contains('inventory-redesign')||panel.classList.contains('npc-dialogue-session')))selected?.scrollIntoView({block:'nearest',inline:'nearest',container:'nearest'});
+      }else if(!universalDialoguePanel(panel)&&panel.revealSelection&&(!panel.classList.contains('inventory-redesign')||panel.classList.contains('npc-dialogue-session')))selected?.scrollIntoView({block:'nearest',inline:'nearest',container:'nearest'});
       if(panel.revealSelection&&panel.classList.contains('inventory-workbench')){
         const grid=selected?.closest('.item-grid');
         if(grid&&panel.classList.contains('portrait-inventory')){
@@ -785,7 +806,8 @@ export class HeroUI {
     const notice=u.notice?el('p',u.notice,'loot-notice'):null;
     const footer=el('footer',null,'chest-menu-footer');footer.append(actions);
     if(notice)footer.append(notice);
-    footer.append(el('small',reusable?`${controls.select}: select · ${controls.accept}: transfer · ${controls.close}: close`:`${controls.select}: select · ${controls.accept}: take · ${controls.close}: close`,'storage-help'));
+    const help=reusable?`${controls.select}: select · ${controls.accept}: transfer · ${controls.close}: close`:`${controls.select}: select · ${controls.accept}: take · ${controls.close}: close`;
+    footer.append(el('small',help+(panel.classList.contains('handheld-loot-only')?` · ${controls.tabs}: chest / bag`:''),'storage-help'));
     panel.append(footer);
     if(u.storage==='victory'&&game.phase!=='lobby'&&game.expeditionDebrief){const d=game.expeditionDebrief;footer.append(el('p',`${d.cleared} trials cleared · ${d.skipped} unresolved · ${d.score} reward marks`,'expedition-debrief'));}
     if(u.storage==='victory'&&game.phase!=='lobby'){const nav=el('nav',null,'victory-loot-actions');for(const [text,action]of [['Restart this level','restart'],['Return to lobby','lobby']])nav.append(button(text,'victory-'+action,()=>panel.dispatchEvent(new CustomEvent('victory-action',{bubbles:true,detail:action}))));footer.append(nav);}
@@ -1384,6 +1406,8 @@ export class HeroUI {
   }
   panelBox(panel, p, game, bounds, layout) {
     let box = layout.get(p.id);
+    if(panel.classList.contains('handheld-loot-only')&&layout.size===1)
+      return {...centeredPopupBox(bounds.width,bounds.height,520,384,8),side:'center'};
     // Explicit panel area for the H700's solo 720x480 landscape display.
     if(globalThis.wildboundHandheld?.enabled===true&&layout.size===1&&bounds.width>=700&&bounds.height>=460){
       if(panel.classList.contains('vending-refresh')||panel.classList.contains('scrap-shop'))
@@ -1394,7 +1418,7 @@ export class HeroUI {
         return {...centeredPopupBox(bounds.width,bounds.height,560,464,8),side:'center'};
     }
     if(p.ui?.shop==='library-read'){
-      const physical=p.ui.libraryMode!=='ereader',solo=game.players.length===1,maxW=physical?Infinity:975,maxH=physical?Infinity:735,margin=physical?0:28;
+      const physical=p.ui.libraryMode!=='ereader',solo=game.players.length===1,handheld=solo&&handheldReaderChrome(globalThis.innerWidth,globalThis.innerHeight),maxW=physical?Infinity:975,maxH=physical?Infinity:735,margin=physical||handheld?0:28;
       const width=Math.max(1,Math.min(maxW,solo?bounds.width-margin:box.width)),height=Math.max(1,Math.min(maxH,solo?bounds.height-margin:box.height));
       return {...box,width,height,x:solo?(bounds.width-width)/2:box.x+(box.width-width)/2,y:solo?(bounds.height-height)/2:box.y+(box.height-height)/2,side:'center'};
     }
@@ -1544,6 +1568,7 @@ export class HeroUI {
     panel.menuScale = scale;
     panel.style.transformOrigin = scale < 1 ? 'top left' : '';
     panel.style.transform = scale < 1 ? `scale(${scale})` : '';
+    if(p.ui?.shop==='library-read'&&handheldReaderChrome(globalThis.innerWidth,globalThis.innerHeight))panel.portableReader?.refreshSize();
     if (p.ui?.shop === 'vending') {
       const machine = panel.querySelector('.vending-machine');
       if (machine) {

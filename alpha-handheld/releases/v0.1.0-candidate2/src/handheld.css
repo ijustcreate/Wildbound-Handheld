@@ -395,3 +395,103 @@ html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .exp
 html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-status {position:static!important;width:100%!important;font:11px/13px sans-serif!important;}
 html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout button.expedition-accept {position:static!important;width:100%!important;height:30px!important;min-height:30px!important;font:bold 16px/18px Georgia,serif!important;background:#315b3d!important;border:1px solid #76532d!important;border-radius:3px!important;}
 html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout button.lobby-focus {outline:2px solid #ffcf43!important;outline-offset:-2px!important;}
+
+/* Single 720x480 explorer card. Move actions to a narrow right rail so the
+   portrait occupies the full height and exact horizontal center. */
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select {
+ display:grid!important;grid-template-columns:132px 1fr 132px!important;
+ grid-template-rows:30px minmax(0,1fr) auto!important;gap:5px!important;padding:8px 12px!important;
+ align-items:stretch!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select>h2 {
+ grid-column:1/-1!important;grid-row:1!important;margin:0!important;font: bold 24px/30px Georgia,serif!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select>.lobby-character-stage {
+ grid-column:2!important;grid-row:2!important;height:100%!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select>.lobby-character-stage canvas {
+ width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select>.lobby-explorer-cycle {
+ grid-column:1!important;grid-row:2!important;align-self:center!important;display:flex!important;flex-direction:column!important;gap:5px!important;width:100%!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .lobby-explorer-cycle>span {
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:58px!important;padding:5px!important;gap:4px!important;font:bold 15px/18px sans-serif!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .lobby-explorer-cycle>button {
+ width:60px!important;height:30px!important;min-height:30px!important;flex:0 0 30px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select>.handheld-explorer-actions {
+ grid-column:3!important;grid-row:2!important;align-self:center!important;display:flex!important;flex-direction:column!important;gap:7px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .handheld-explorer-actions>button {
+ width:100%!important;min-width:0!important;min-height:38px!important;height:auto!important;padding:5px 4px!important;margin:0!important;white-space:normal!important;font:bold 14px/16px sans-serif!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .lobby-character-stage button[data-turn] {
+ width:32px!important;top:52%!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .lobby-character-stage button[data-turn="-1"] {left:3px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .lobby-character-stage button[data-turn="1"] {right:3px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select>.lobby-error {
+ grid-column:1/-1!important;grid-row:3!important;margin:0!important;
+}
+
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .handheld-explorer-actions>button.lobby-focus,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .lobby-explorer-cycle>button.lobby-focus {
+ outline:2px solid #ffe08c!important;outline-offset:-2px!important;
+}
+
+/* The desktop HUD reserves 112px at top / 68px at bottom of #hero-overlays.
+   Use the whole native viewport only for an active solo ordinary loot chest. */
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays.handheld-loot-expanded {
+ top:0!important;bottom:0!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign {
+ display:flex!important;flex-direction:column!important;gap:6px!important;padding:10px!important;overflow:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign > header {
+ position:static!important;display:flex!important;flex-direction:column!important;justify-content:center!important;flex:0 0 44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;padding:1px 38px 4px 0!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .chest-menu-title {font:bold 19px/22px Georgia,serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign > .storage-containers {
+ display:flex!important;flex-direction:column!important;justify-content:center!important;flex:1 1 auto!important;height:auto!important;min-height:0!important;gap:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+}
+/* Both original inventories still exist; the active selection determines
+   which full grid is visible, including when D-pad crosses into the bag. */
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-container {
+ display:none!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;padding:5px!important;gap:4px!important;overflow:visible!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-container.active {display:flex!important;flex-direction:column!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign button.storage-container-heading {
+ flex:0 0 25px!important;min-height:25px!important;max-height:25px!important;height:25px!important;font:bold 14px/18px sans-serif!important;padding:2px 4px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-slots {
+ display:grid!important;grid-template-columns:36px 36px 36px 36px 36px 36px 36px 36px!important;grid-template-rows:36px 36px 36px!important;grid-auto-rows:36px!important;justify-content:center!important;align-content:start!important;gap:4px!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;overflow:visible!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-slots[data-container=pack] {grid-template-rows:36px 36px 36px 36px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-slots button {
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-height:36px!important;box-sizing:border-box!important;padding:2px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-slots canvas.item-icon {
+ width:29px!important;height:29px!important;max-width:29px!important;max-height:29px!important;flex:0 0 29px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-slots button.selected {outline:2px solid #ffe08c!important;outline-offset:-2px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-pages {height:22px!important;min-height:22px!important;flex:0 0 22px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign > .chest-menu-footer {
+ position:static!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;padding:4px 0 0!important;gap:3px!important;overflow:visible!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-popup-actions button {
+ min-height:32px!important;height:32px!important;max-height:32px!important;font:bold 13px/16px sans-serif!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-help {font:11px/14px sans-serif!important;white-space:normal!important;}
+
+/* Native solo conversation borrows the desktop HUD's reserved area. */
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays.handheld-dialogue-expanded {top:0!important;bottom:0!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-choices button,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-choices button {
+ min-height:38px!important;height:auto!important;max-height:none!important;font:600 15px/19px sans-serif!important;padding:7px 9px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-choices button small,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-choices button small {font:13px/16px sans-serif!important;white-space:normal!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-footer,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-footer {font:12px/15px sans-serif!important;white-space:normal!important;flex:0 0 auto!important;}

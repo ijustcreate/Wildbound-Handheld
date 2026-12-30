@@ -1,8 +1,22 @@
 import {onCourt,offCourt,court} from './maple-court.mjs';
+import {radarHouseScope,revealRadarInterior} from './radar-house-interior.mjs';
 import {WILD_HOMESTEAD as home} from './overlook-maze-layout.mjs';
 
 const CELL=112;
 const discoveryPaths=new WeakMap();
+// Runtime-only stamps track the actual mutable discovery dictionaries, not
+// the size of a nonexistent exploration Set. No save fields or per-draw scans.
+const discoveryStamps=new WeakMap(),emptyStamp=Object.freeze({id:0,revision:0});
+let nextDiscoveryId=0;
+function discoveryStamp(cells){
+ if(!cells)return emptyStamp;
+ let stamp=discoveryStamps.get(cells);
+ if(!stamp){stamp={id:++nextDiscoveryId,revision:0};discoveryStamps.set(cells,stamp);}
+ return stamp;
+}
+export function finalMapDiscovery(t){
+ return discoveryStamp(onCourt(t)?t?.finalGame?.courtCells:t?.finalGame?.cells);
+}
 const yard={left:home.x-512,top:home.y-688,right:home.x+512,bottom:home.y+720};
 export {yard as homesteadWard};
 export const firstHunt={id:'final-first-hunt',name:'Three Knocks at the Treeline',site:'well',mode:'defeat',actors:['wolf','wolf','wolf','wolf'],
@@ -11,16 +25,17 @@ export function revealFinalGround(state,x,y){
  revealCells(state.cells,x,y,!state.opened);
 }
 function revealCells(cells,x,y,limitToYard){
- const cx=Math.floor(x/CELL),cy=Math.floor(y/CELL);
+ const cx=Math.floor(x/CELL),cy=Math.floor(y/CELL);let changed=false;
  for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){
   if(Math.abs(i)+Math.abs(j)>2)continue;
   if(limitToYard&&((cx+i+1)*CELL<yard.left||(cx+i)*CELL>yard.right||(cy+j+1)*CELL<yard.top||(cy+j)*CELL>yard.bottom))continue;
   const key=(cx+i)+','+(cy+j);
   if(!cells[key]){
-   cells[key]=true;
+   cells[key]=true;changed=true;
    discoveryPaths.get(cells)?.rect((cx+i)*CELL,(cy+j)*CELL,CELL,CELL);
   }
  }
+ if(changed)discoveryStamp(cells).revision++;
 }
 const ripple=(along,phase)=>8*Math.sin(along*.022+phase)+5*Math.sin(along*.059+phase);
 export function wardPressure(x,y){
@@ -46,10 +61,11 @@ export function updateFinalExploration(g,dt=.016,inputs={}){
    const last=s.last[p.id]||home;
    Object.assign(p,{x:last.x,y:last.y,trainRide:null,vehicleId:null,moving:false});
   }
+  const interior=radarHouseScope(g,p);if(interior)revealRadarInterior(g,p,interior);
   if(onCourt(t)){
    s.last[p.id]={x:p.x,y:p.y};
    // The two maps overlap in world space. Only outdoor steps uncover the court.
-   if(!g.house?.floors?.some(f=>p.x>=f.x&&p.x<f.x+f.w&&p.y>=f.y&&p.y<f.y+f.h)){
+   if(!interior&&!g.house?.floors?.some(f=>p.x>=f.x&&p.x<f.x+f.w&&p.y>=f.y&&p.y<f.y+f.h)){
     const cell=Math.floor(p.x/CELL)+','+Math.floor(p.y/CELL);
     if(s.lastCourtCell?.[p.id]!==cell){
      revealCells(s.courtCells??={},p.x,p.y,false);

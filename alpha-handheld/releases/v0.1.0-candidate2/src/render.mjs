@@ -392,7 +392,10 @@ export class Renderer {
     drawImpGround(ctx,game);
     drawWildFaunaTells(ctx,game,p=>canSee(game,p)&&this.visible(p,w,h,90));
   }
-  drawCombatGround(game,w,h,{omitTelegraphs=false,paintWaterDonors,skipReflections=false}={}){const ctx=this.ctx;
+  drawPlantTendrils(game,w,h){
+    drawHousePlantTendrils(this.ctx,game,(point,padding)=>this.visible(point,w,h,padding));
+  }
+  drawCombatGround(game,w,h,{omitTelegraphs=false,paintWaterDonors,skipReflections=false,deferPlantTendrils=false}={}){const ctx=this.ctx;
     if(!skipReflections){
       this.waterInteractions ||= new WaterInteractionRenderer();
       this.waterInteractions.draw(ctx,game,this,w,h,paintWaterDonors);
@@ -403,7 +406,7 @@ export class Renderer {
     }
     if(hasIceSkateTracks(game))drawIceSkateTracks(ctx,game,(p,pad)=>this.visible(p,w,h,pad),(x,y)=>game.trainTest?nativeIceAt(game.trainTest,x,y):classicIceAt(game,x,y));
     drawHoles(ctx,game);
-    drawHousePlantTendrils(ctx,game,(point,padding)=>this.visible(point,w,h,padding));
+    if(!deferPlantTendrils)this.drawPlantTendrils(game,w,h);
     drawStarfall(ctx,game,(point,padding)=>this.visible(point,w,h,padding));
     drawStormglass(ctx,game,(point,padding)=>this.visible(point,w,h,padding));
     drawEnergyBladeMarks(ctx,game,(point,pad)=>this.visible(point,w,h,pad));

@@ -95,6 +95,7 @@ const houseTravelNames={swamp:'Bayou Marsh',caverns:'Hollowdeep Caverns',shadow:
 import {boardLetterPhase,styleBoardLetters} from "./src/board-magic.mjs";
 import {eventDuration as boardRevealDuration} from "./src/board-sequence.mjs";
 import {boardSettings as boardMagicSettings} from "./src/board-settings.mjs";
+import {BoardPanelZoom,boardZoomExperimentEnabled,BOARD_ZOOM_PREF} from './src/board-panel-zoom.mjs';
 import {boardEmblem,drawBoardEmblem} from "./src/board-emblem.mjs";
 import { drawBoard } from "./src/board.mjs";
 import {drawBoardInvitation,boardInvitationPointer} from './src/board-invitation.mjs';
@@ -188,6 +189,8 @@ if(handheldProfile())await yieldHandheldStartup();
 let boardPinned = false,
   boardDismissedRoll = null,
   lootDetailsVisible = false;
+// Source-QA opt-in only; normal desktop/web/handheld startup is untouched.
+let boardPanelZoom=boardZoomExperimentEnabled()?new BoardPanelZoom($('board-panel'),$('board-closeup')):null;
 let mapping = { ...DEFAULT_MAPPING };
 try {
   const stored = JSON.parse(localStorage.getItem('wildbound-mapping') || 'null');
@@ -611,7 +614,7 @@ function prepareAdventureMotion() {
 }
 function show(next) {
   handheldRuntime?.request(next);
-  if(next!=='play')closeFelixArcadeCabinet('screen-changed');
+  if(next!=='play'){boardPanelZoom?.reset();closeFelixArcadeCabinet('screen-changed');}
   if (warming && warming.screen !== next) finishWarmup();
   if (next === 'play' && screen !== 'play' && game.trainTest?.design?.wildLands &&
       !wildsWarmed && !rooms.role) beginWarmup('play');
@@ -650,6 +653,7 @@ function newLobby({ keepParty = false, progressFlushed = false, initialBoot = fa
   if(game.trainTest)stopRailwayStream(game.trainTest);
   boardPinned = false;
   boardDismissedRoll = null;
+  boardPanelZoom?.reset();
   // Handheld startup has already generated this pristine lobby's world.
   // Ordinary lobby resets and existing save restores still construct normally.
   if(!reuseHandheldInitialLobby({initialBoot,game,screen,keepParty}))game = new Game();
@@ -1664,7 +1668,7 @@ $("board-button").onclick = () => (boardPinned = !boardPinned);
 $('board-button').append(playControlIcon('board'));
 $("close-board").onclick = () => {
   if(homesteadBoardView(game,true)?.roll){
-    if(rooms.role!=='client'&&dismissHomesteadBoardResult(game))boardPinned=false;
+    if(rooms.role!=='client'&&dismissHomesteadBoardResult(game)&&!boardPanelZoom)boardPinned=false;
     return;
   }
   if(game.roll)return;
@@ -1806,6 +1810,7 @@ const campHints={
  'quit-button':'Save this checkpoint and return together.',
  'ui-scale':'Resize menus and on-screen prompts.',
  'board-size':'Choose how much of the board to show.',
+ 'board-zoom-test':'Experimental: move the existing board into the center on a roll, then return it. Dice and event timing are unchanged.',
  'multiplayer-view-mode':'Dynamic split, fixed left/right or top/bottom for two players, or a shared screen that keeps the party together.',
  'event-duration':'Set how long messages stay on screen.',
  'board-marker-toggle':'Point toward the board while exploring.',
@@ -1940,6 +1945,15 @@ $("ui-scale").value = localStorage.getItem("wildbound-ui-scale") || "1";
 $("ui-scale").onchange = e => { localStorage.setItem("wildbound-ui-scale", e.target.value); document.documentElement.style.setProperty("--ui-scale", e.target.value); };
 $("board-size").value = localStorage.getItem("wildbound-board-size") || "compact";
 $("board-size").onchange = e => { localStorage.setItem("wildbound-board-size", e.target.value); document.body.dataset.boardSize = e.target.value; };
+// Explicit QA preference, default off and stored separately from board size.
+const boardZoomLabel=document.createElement('label'),boardZoomToggle=document.createElement('input');
+boardZoomLabel.className='check-row';boardZoomToggle.id='board-zoom-test';boardZoomToggle.type='checkbox';boardZoomToggle.checked=!!boardPanelZoom;
+boardZoomLabel.append(boardZoomToggle,document.createTextNode(' Zoom board on roll (QA)'));$('board-size').after(boardZoomLabel);
+boardZoomToggle.onchange=()=>{
+  if(boardZoomToggle.checked){boardPanelZoom??=new BoardPanelZoom($('board-panel'),$('board-closeup'));}
+  else{boardPanelZoom?.reset();boardPanelZoom=null;}
+  try{localStorage.setItem(BOARD_ZOOM_PREF,boardZoomToggle.checked?'on':'off');}catch{}
+};
 const multiplayerViewSelect=$('multiplayer-view-mode');
 const multiplayerViewDescriptions={dynamic:'Dynamic: split and merge as players move apart and come together.',vertical:'Two players: Player 1 left, Player 2 right. Always split.',horizontal:'Two players: Player 1 top, Player 2 bottom. Always split.',together:'Stay together on one screen. Movement stops at the edge; party travel requires everyone to agree.'};
 function refreshMultiplayerViewMode(){const mode=multiplayerViewMode();multiplayerViewSelect.value=mode;$('multiplayer-view-help').textContent=multiplayerViewDescriptions[mode];}
@@ -3217,15 +3231,22 @@ function frame(now) {
       syncArcadeSkeeBallQuestions(game,renderer);
       if(game.trainTest?.boardInvitation)drawBoardInvitation(renderer,game);
       const homeBoard=homesteadBoardView(game,true),roll=homeBoard?.roll||game.roll;
-      const pinnedHome=boardPinned&&!roll&&homesteadBoardView(game);
+      const boardBlocked=!!game.trainTest?.boardInvitation;
+      const boardVisible=boardPanelZoom?boardPanelZoom.sync({rolling:!!roll,pinned:boardPinned,blocked:boardBlocked,now,
+        reducedMotion:boardMagicSettings.reducedMotion||matchMedia('(prefers-reduced-motion: reduce)').matches,
+        viewport:innerWidth+'x'+innerHeight}):!boardBlocked&&(boardPinned||!!roll);
+      const pinnedHome=(boardPanelZoom?boardVisible:boardPinned)&&!roll&&homesteadBoardView(game);
       const boardGame=homeBoard||pinnedHome||game;
-      const boardVisible = !game.trainTest?.boardInvitation&&(boardPinned || !!roll);
-      if(roll){boardPinned=false;$('event-card').classList.add('hidden');}
-      $("board-panel").classList.toggle("hidden", !boardVisible);
-      $("board-panel").classList.toggle('board-sequence',!!roll);
+      if(roll){if(!boardPanelZoom)boardPinned=false;$('event-card').classList.add('hidden');}
+      if(!boardPanelZoom){
+        $("board-panel").classList.toggle("hidden",!boardVisible);
+        $("board-panel").classList.toggle('board-sequence',!!roll);
+      }
       $('close-board').disabled=!!roll&&!(homeBoard?.roll.resolved&&!homeBoard.portal&&rooms.role!=='client');
       if (boardVisible && paintChessBackground) {
-        const boardCanvas=$('board-closeup'),boardWidth=Math.max(560,Math.round(boardCanvas.getBoundingClientRect().width*Math.min(2,window.devicePixelRatio||1))),boardHeight=Math.round(boardWidth*380/560);
+        const boardCanvas=$('board-closeup'),layoutWidth=boardPanelZoom?(boardCanvas.clientWidth||boardCanvas.getBoundingClientRect().width):boardCanvas.getBoundingClientRect().width,
+          targetWidth=Math.max(560,Math.round(layoutWidth*Math.min(2,window.devicePixelRatio||1))),
+          boardWidth=boardPanelZoom?.motion?Math.max(boardCanvas.width,targetWidth):targetWidth,boardHeight=Math.round(boardWidth*380/560);
         if(boardCanvas.width!==boardWidth||boardCanvas.height!==boardHeight){boardCanvas.width=boardWidth;boardCanvas.height=boardHeight;}
         const c = boardCanvas.getContext("2d");c.setTransform(boardCanvas.width/560,0,0,boardCanvas.height/380,0,0);
         c.imageSmoothingEnabled = false;
@@ -3233,7 +3254,8 @@ function frame(now) {
         c.save();
         c.translate(280, 185);
         const reveal=roll?.resolved?Math.min(1,Math.max(0,(roll.elapsed-roll.landingAt)/.45)):0;
-        const boardScale=1.9+5.9*(reveal*reveal*(3-2*reveal));
+        const naturalScale=1.9+5.9*(reveal*reveal*(3-2*reveal));
+        const boardScale=boardPanelZoom?boardPanelZoom.sceneScale(naturalScale,now):naturalScale;
         c.scale(boardScale, boardScale);
         const travel=roll?.resolved&&boardGame.event?.kind==='world_travel'?boardGame.event:null;
         const card=travel||(homeBoard?.roll?.resolved&&homeBoard.event?.cardId?homeBoard.event:null);

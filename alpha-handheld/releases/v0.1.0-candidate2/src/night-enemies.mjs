@@ -498,12 +498,15 @@ export function drawNightEnemyEffects(ctx,g) {
       ctx.strokeStyle='#181c19';ctx.strokeText(text,e.x,y);
       ctx.fillStyle='#ffe3a8';ctx.fillText(text,e.x,y);
     }
-    if(n.phase==='windup'&&n.aim&&(e.vixenPresto||['werewolf','scorpion_boss'].includes(e.kind))){
+    // Werewolf windup already uses the authored pounce pose. Its explicit
+    // target line and yellow outline are diagnostic opt-in, not normal art.
+    const showAttackGuide=e.kind!=='werewolf'||damageDebug.enemy;
+    if(showAttackGuide&&n.phase==='windup'&&n.aim&&(e.vixenPresto||['werewolf','scorpion_boss'].includes(e.kind))){
       ctx.strokeStyle=e.kind==='scorpion_boss'&&n.strike==='sting'?'#c2d475':'#e9ad7e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(n.aim.x,n.aim.y);ctx.stroke();
       ctx.beginPath();ctx.arc(n.aim.x,n.aim.y,e.kind==='scorpion_boss'?34:22,0,Math.PI*2);ctx.stroke();
     }
     for(const t of n.trail||[]){ctx.fillStyle=`rgba(195,177,133,${Math.max(0,t.life/2)})`;ctx.fillRect(t.x-2,t.y-2,4,3);}
-    if(['windup','emerge','grab','barbs','aim'].includes(n.phase)){
+    if(showAttackGuide&&['windup','emerge','grab','barbs','aim'].includes(n.phase)){
       ctx.strokeStyle=n.phase==='aim'?'#ff6156':'#efcf78';ctx.lineWidth=2;ctx.beginPath();
       if(n.phase==='aim'&&n.aim){ctx.moveTo(e.x,e.y);ctx.lineTo(n.aim.x,n.aim.y);}
       else ctx.arc(e.x,e.y,n.phase==='emerge'?48:24,0,Math.PI*2);

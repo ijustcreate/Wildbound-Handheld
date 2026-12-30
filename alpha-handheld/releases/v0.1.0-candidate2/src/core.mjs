@@ -150,7 +150,8 @@ import {tickControlledWater} from './controlled-water.mjs';
 import {houseKeepsWorld} from './house-victory.mjs';
 import {tickQuicksand,tickQuicksandLoot} from './quicksand.mjs';
 import {tickEnemyQuicksand,skirtEnemySand,sandStepClear,rescueSandLoot} from './enemy-quicksand.mjs';
-import {tickBoardSequence} from './board-sequence.mjs';
+import {boardReadingActive,rememberBoardReaderInput,releaseBoardReaderInput,tickBoardSequence} from './board-sequence.mjs';
+import {tickHomesteadBoardRead} from './homestead-board.mjs';
 import {skipFinishedBoardTurns} from './board-turns.mjs';
 import {canHitEventTestBoard,hitEventTestBoard,tickEventTestBoardPresentation} from './event-test-board.mjs';
 import {tickWolf, wolfPack} from './wolf-pack.mjs';
@@ -2667,6 +2668,16 @@ export class Game {
     tickCharmStatuses(this,0); // Owner death/friendship breaks the spell this frame.
   }
   update(dt, inputs = {}) {
+    // Board reading owns the simulation boundary, not only the roller.
+    // No fates, trains, ecology, combat, pocket tools or tether can advance
+    // while the mandatory result is up; the presentation has its own clock.
+    if(boardReadingActive(this)){
+      if(this.trainTest)tickHomesteadBoardRead(this,dt,inputs);
+      else tickBoardSequence(this,Math.max(0,Math.min(dt,.05)),inputs);
+      rememberBoardReaderInput(this,inputs);
+      return;
+    }
+    inputs=releaseBoardReaderInput(this,inputs);
     tickPartyTravel(this);
     return withPartyTether(this,()=>this.updateUntethered(dt,inputs));
   }

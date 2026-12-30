@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": "v0.1.0-candidate2",
-  "bytes": 354471158,
+  "version": "v0.1.1-round2-v2",
+  "bytes": 354548117,
   "files": [
     {
       "path": "HANDHELD-WEB-BUILD.json",
-      "bytes": 743,
-      "sha256": "4f94c69ab8001d4c4a6d3f012e4db62d14bb556675944ed26ac319afaac5dc58"
+      "bytes": 2116,
+      "sha256": "71f497a310db8d4671d15146ab809c3e27a32beed952a04037ebe9f1fa03b2c3"
     },
     {
       "path": "app.mjs",
-      "bytes": 193327,
-      "sha256": "d74735dea852aec565e78aa6723b91eb8bb822c3c6f6e815a5b61236666e796c"
+      "bytes": 195258,
+      "sha256": "45760446ea868ef56ae55a2218f302488c5516d008ba88350c42cd72ea93c24c"
     },
     {
       "path": "assets/ART_PIPELINE.md",
@@ -6041,7 +6041,7 @@
     {
       "path": "index.html",
       "bytes": 36748,
-      "sha256": "07aebba1f18c6dabaa3d1d2b2ec702e0c884cc939571fb52ba52fafa719fe747"
+      "sha256": "fb63448dc7ae100ba885e9bd95ca09043079da2ecfa9e8edc9c8665c5b6f63d8"
     },
     {
       "path": "src/action-feedback.mjs",
@@ -6285,8 +6285,8 @@
     },
     {
       "path": "src/backyard-ball.mjs",
-      "bytes": 1555,
-      "sha256": "b3b9beb767e2336ac9ae60b0a573fc6c8d90ee83d75d5ea645d27b1cee1d5e0e"
+      "bytes": 2664,
+      "sha256": "a0ce8d1ab88c60903e3d2b169a6b32802660d2a2bff4144079b6c9db3d0a9e9d"
     },
     {
       "path": "src/banshee-gear-art.mjs",
@@ -6475,8 +6475,8 @@
     },
     {
       "path": "src/board-invitation.mjs",
-      "bytes": 5970,
-      "sha256": "8011e3b01f4419e6116a6d1651c9e48534bd751f9863cfb613c03527e89dd10f"
+      "bytes": 6160,
+      "sha256": "d81f7098307b804bd154b67499830c7b69c9c140f5e937bb66290883dfcd373b"
     },
     {
       "path": "src/board-layout.mjs",
@@ -6499,6 +6499,11 @@
       "sha256": "444d1f18fe306666aef2b11a468fe63018816aeaadd3fca4962e05845f9ab196"
     },
     {
+      "path": "src/board-panel-zoom.mjs",
+      "bytes": 4429,
+      "sha256": "7c69ec491d051af984cbd79b786a99fa341aa4af543eb0aa5284b795f47642d8"
+    },
+    {
       "path": "src/board-pawn-atlas.mjs",
       "bytes": 1725,
       "sha256": "dce7d2a70c08a7d15728a917bcb73feddc949c82d3ad781da1e0103d3ecfbf50"
@@ -6510,8 +6515,8 @@
     },
     {
       "path": "src/board-sequence.mjs",
-      "bytes": 2662,
-      "sha256": "2034e699b12c5ef739a92aadc3688e40a3043fe7cb5c1c056d8f6208f0e3dbf6"
+      "bytes": 4372,
+      "sha256": "8f8aff194a07b8ce48b11daa43d65804bf683030372b6d782b2d58536d2f7e4f"
     },
     {
       "path": "src/board-settings.mjs",
@@ -7370,8 +7375,8 @@
     },
     {
       "path": "src/core.mjs",
-      "bytes": 146169,
-      "sha256": "eabba61cf91b88b389e0786403d2793f363b398a68b7579103b0117ac09f2212"
+      "bytes": 146809,
+      "sha256": "e06bde359bdf86dc39ec7e13701bc9304ef259c279b2d861380caa6fa5766881"
     },
     {
       "path": "src/corpse-pose.mjs",
@@ -7935,8 +7940,8 @@
     },
     {
       "path": "src/digging.mjs",
-      "bytes": 2865,
-      "sha256": "8339765d98262e5738835009df198697f58512b25ca9009d4fc653fd2a6fd662"
+      "bytes": 4318,
+      "sha256": "eb99a2e68d1f7484b5c04288f8d8bd42379f155b69a88be4f61ca3d2697de1a6"
     },
     {
       "path": "src/digital-floo-art.mjs",
@@ -8030,8 +8035,8 @@
     },
     {
       "path": "src/dry-supply-event.mjs",
-      "bytes": 9801,
-      "sha256": "c8433ccbbf2c8d267970e33930ff4e41d96c78ab1dd2728f537ac9416b45fbfd"
+      "bytes": 11037,
+      "sha256": "2b7c0d427cde207c819db28265bbd1e02ca8edcf7ca5c7f037035a038cdbc31d"
     },
     {
       "path": "src/dungeon-decor.mjs",
@@ -9230,8 +9235,8 @@
     },
     {
       "path": "src/field-scenes.mjs",
-      "bytes": 7559,
-      "sha256": "ed2ce1d07c7356fb2d45c30d150edc9a2cf9091f678a7fb801f1c797dcfa741b"
+      "bytes": 7808,
+      "sha256": "9c1bf0048c9239d2ddd55e5e2d9e3e5e459f5077acad45978924c68079c5c043"
     },
     {
       "path": "src/field-shark-ecology.mjs",
@@ -9260,8 +9265,8 @@
     },
     {
       "path": "src/final-expedition.mjs",
-      "bytes": 10394,
-      "sha256": "21a2492190abafe292013eb169a709ab3c525741560dabd6016dc07dc8fb6c6e"
+      "bytes": 11233,
+      "sha256": "5673147eb91d72b3a792b45ce6ae5a3686a5193699ad8249d062de8145438f07"
     },
     {
       "path": "src/firefly-motion.mjs",
@@ -9849,6 +9854,11 @@
       "sha256": "82a83accf6ba468e7c75fdd2ee084c68a643ba7f5c6b722b6a041282c3c64ace"
     },
     {
+      "path": "src/handheld-map-hud.mjs",
+      "bytes": 721,
+      "sha256": "fbcfb076b5969743d2f566d63c6fe5237065e8d95e47ff47f72fe4f6c2187aea"
+    },
+    {
       "path": "src/handheld-memory-cache.mjs",
       "bytes": 2329,
       "sha256": "9eac0dd91ed370af7243f39d5680605e97cf8831350b9339b7658761209ce8bb"
@@ -9890,8 +9900,8 @@
     },
     {
       "path": "src/handheld.css",
-      "bytes": 40888,
-      "sha256": "bcd94cbfc26caa79bd8040f4d2979d25780521954ca7d292eb957e1b120bf629"
+      "bytes": 50639,
+      "sha256": "dcdbffefa5c4775e7803868f6104d99224a24443de41d2b2c1da3919f67a8dec"
     },
     {
       "path": "src/hardcore-characters.mjs",
@@ -9975,8 +9985,8 @@
     },
     {
       "path": "src/hero-ui.mjs",
-      "bytes": 117008,
-      "sha256": "fa02b8992c60d1e6e4676c2f38d4ed0ff8152b531a037da877d86f3bde3dd314"
+      "bytes": 119302,
+      "sha256": "6c9ee7e995345f1ec602ff781d7ce8b882109a62391920801aef05809c415278"
     },
     {
       "path": "src/hockey-gear-art.mjs",
@@ -10475,13 +10485,13 @@
     },
     {
       "path": "src/homestead-board-art.mjs",
-      "bytes": 10773,
-      "sha256": "227a643f0a7ed0f18155f0e7b587ee5aaddab04ced0aa576d9e5f48eec805365"
+      "bytes": 10702,
+      "sha256": "ead2b244c38a4d756932db66b14fe9cf03c039c568d57e1fd222c6e88a24b51f"
     },
     {
       "path": "src/homestead-board.mjs",
-      "bytes": 28291,
-      "sha256": "3eac993c623a137c908739d26e484e59e32716b2d08daecdc4cdda5b2763646a"
+      "bytes": 29771,
+      "sha256": "62409b844baea1e651835c4474029eceafd8ec2f8402677fbeffd01e4f2385f1"
     },
     {
       "path": "src/homestead-lightning-rod.mjs",
@@ -10640,8 +10650,8 @@
     },
     {
       "path": "src/house-scale.mjs",
-      "bytes": 5099,
-      "sha256": "5e9429095b8fbef03b720d6927956e1820539ba2801c78b250b22ca847da7ce1"
+      "bytes": 5161,
+      "sha256": "c047dd6fe3f6afc60d04062d30fb7726577eb57cae3c6696540a8bad50222906"
     },
     {
       "path": "src/house-sofa-debris.mjs",
@@ -10990,8 +11000,8 @@
     },
     {
       "path": "src/library-dialogue.mjs",
-      "bytes": 7072,
-      "sha256": "f34d169b91a16f5fb5d49bfa094b7ee4eea5b9009ff482aab3d5b7457a85d650"
+      "bytes": 7294,
+      "sha256": "0f88a4e4b8e4d19956186008d6d75f3c370ba6cc706949814b6faba40407a070"
     },
     {
       "path": "src/library-discussion-questions.mjs",
@@ -11845,8 +11855,8 @@
     },
     {
       "path": "src/night-enemies.mjs",
-      "bytes": 31343,
-      "sha256": "d322fb428e53dc12ceb16325dfa65471e4cbfb411c78ce38b6043de5e5b7db17"
+      "bytes": 31595,
+      "sha256": "2b90a4d6d370011b90ca7bb4a1f9ffec4297dd3d53fb014db6bdb6bb50c53747"
     },
     {
       "path": "src/night-equipment.mjs",
@@ -12090,13 +12100,13 @@
     },
     {
       "path": "src/observatory-ui.mjs",
-      "bytes": 36451,
-      "sha256": "28981acfa0f2e27d4b7dcd77379d64947918862f071a5c9abcc98445eecfb890"
+      "bytes": 38351,
+      "sha256": "19f39697168d806da8909bc2c2f1fc271ac4c2d73c2b40d6297729d76fde0a28"
     },
     {
       "path": "src/observatory.css",
-      "bytes": 12595,
-      "sha256": "26b28bcd1e2390cc8c1bc475efe87584dc34ba10210664872962274f794da0cf"
+      "bytes": 15384,
+      "sha256": "3771c3cf5e51be542b182b6ae935e5614ff1ad3ea7041867a4e282c4640f747f"
     },
     {
       "path": "src/ocean-wash-worker.mjs",
@@ -12510,8 +12520,8 @@
     },
     {
       "path": "src/play-map-layout.mjs",
-      "bytes": 10781,
-      "sha256": "ad1982cdf889141d5cde74ca06154e7c30b8fb9dda32ca749a85960376762226"
+      "bytes": 12161,
+      "sha256": "88af59f641e0b435adeed34f227a9b8833cc8532bb0bdb2ab9db851df9b3c934"
     },
     {
       "path": "src/playable-lobby.css",
@@ -12520,8 +12530,8 @@
     },
     {
       "path": "src/playable-lobby.mjs",
-      "bytes": 115109,
-      "sha256": "19e13c819854ac22d4b182ce6821948ae8399848b80c581b2bbc2fd21e8a8a46"
+      "bytes": 116482,
+      "sha256": "71dba472b19d4f31bee9efbd609de6a4f21bbfa286302704452b2ffe8544ff13"
     },
     {
       "path": "src/player-head-pixels.mjs",
@@ -12580,8 +12590,8 @@
     },
     {
       "path": "src/portable-library-reader.mjs",
-      "bytes": 39039,
-      "sha256": "0316bc2360b620e4eaf56958d6d0d119bfb096e9d2bb151caa1abba422408672"
+      "bytes": 41122,
+      "sha256": "0315f1c92dc4d63dec0ee280114db2b5ba6ac52448fb71ca1cd5c31c167ac278"
     },
     {
       "path": "src/portable-physical-book.mjs",
@@ -12724,14 +12734,19 @@
       "sha256": "819ce6acc17d809216ef1a5eec637876fb80c9f2ba36dc5c1dac07d2a394a9fe"
     },
     {
+      "path": "src/radar-house-interior.mjs",
+      "bytes": 8439,
+      "sha256": "5a33d49f83324bb1be4c2f3ca1ff73f3dec8795c832c0507c7fc27edfc13f4d3"
+    },
+    {
       "path": "src/radar-minimap-setting.mjs",
       "bytes": 401,
       "sha256": "49a67384a6fb214eeeb12eb23967a5009dcf9ce591d60789c91a4875acc761e8"
     },
     {
       "path": "src/radar-minimap.mjs",
-      "bytes": 17325,
-      "sha256": "0e72f3b984f525d25da97d31082e9df1cc5686a20c64151b83fe78cacfcd6b2f"
+      "bytes": 18630,
+      "sha256": "c0439bc09c19f7af16c800c141f45202869fd3a2604e34e1e1146da45e1dd1c2"
     },
     {
       "path": "src/rail-reflections.mjs",
@@ -13200,8 +13215,8 @@
     },
     {
       "path": "src/render.mjs",
-      "bytes": 133603,
-      "sha256": "17cfaca8f678f1cf8f9cc287399a778c500efff5fdc1a4ce0819cd8bc58b5407"
+      "bytes": 133729,
+      "sha256": "729789487b63836c89136a5ecc00c13763536bbce6dbeba2d5a6d863e41e02b1"
     },
     {
       "path": "src/rendering/characters/explorer-bald-head.mjs",
@@ -13895,8 +13910,8 @@
     },
     {
       "path": "src/sound-bank.mjs",
-      "bytes": 22155,
-      "sha256": "92027fc8062a83919efb208684a09000cc24e99fc7d189a50e97ee8880b94166"
+      "bytes": 23011,
+      "sha256": "8adca81f453a6d6eca1bda8743755cfe79085faa915eecb6133ace186b71783e"
     },
     {
       "path": "src/sparrow-art.mjs",
@@ -14210,8 +14225,8 @@
     },
     {
       "path": "src/succubus-charm.mjs",
-      "bytes": 7187,
-      "sha256": "e52a9ce8a1f5fb465d7448de5a7689fc8090d90f289d7d09f11f33df696ec96b"
+      "bytes": 7333,
+      "sha256": "7fe1cf215e8cc07bf7523ff9201cef94a1d102f9b15e1a8c6ff5d8190af8820f"
     },
     {
       "path": "src/succubus-motion.mjs",
@@ -14710,8 +14725,8 @@
     },
     {
       "path": "src/train-world-art.mjs",
-      "bytes": 154661,
-      "sha256": "3e1dc41c5acfa66595e8446d0e8fb172e998877ea289375a906751646b1ed01c"
+      "bytes": 155423,
+      "sha256": "542a29223530a4ee30b985c05da8a294a959b3cf3e9c8d1d71a97d9e9d087d1d"
     },
     {
       "path": "src/training-points.mjs",
@@ -14995,13 +15010,13 @@
     },
     {
       "path": "src/universal-dialogue.css",
-      "bytes": 14136,
-      "sha256": "6b3331810901128c0e264834cc1aa0e04bc3b03e0507e72f0022e224d409d131"
+      "bytes": 18094,
+      "sha256": "55f1c7dd0be8b69cf2b596d39160eba12421d4ff0b38b6ac81877e19d852b7fc"
     },
     {
       "path": "src/universal-dialogue.mjs",
-      "bytes": 4391,
-      "sha256": "af8c5a86d6f68f99a14c9c6c82725fa972e50fd08b91fd5c7187eadd57524a63"
+      "bytes": 6930,
+      "sha256": "644bbc5886e4a1bf39cca8da09c9a8c122800a4579e686c32d8b591b66dd35ab"
     },
     {
       "path": "src/vegetation-motion.mjs",
@@ -17065,8 +17080,8 @@
     },
     {
       "path": "src/wild-clock.mjs",
-      "bytes": 4345,
-      "sha256": "5039e8531a055f94e34d769f23846d461ff0bf9cb84a675ce12ad82d0dc2ba7f"
+      "bytes": 4654,
+      "sha256": "ea8ce5cfd6d6cec75eb3bd8431c5e4b23fb9bc49affd52cdfa823b7d86f69257"
     },
     {
       "path": "src/wild-coastal-critters.mjs",
@@ -17205,8 +17220,8 @@
     },
     {
       "path": "src/wild-lands-realm-map.mjs",
-      "bytes": 9092,
-      "sha256": "a95d45cc82945d8b8ee2db8fd9de8fb12958fb97249e9c35bd8c65f07fada8a1"
+      "bytes": 9235,
+      "sha256": "6b55fb6c9bd28dd1b0738d2f8c5e67d26ceef08788b1af847d56be9f0789d49e"
     },
     {
       "path": "src/wild-lands-session.mjs",
@@ -17685,8 +17700,8 @@
     },
     {
       "path": "src/wildbound.css",
-      "bytes": 942086,
-      "sha256": "1825f2cda500eea01a96baf728d82d65ede20100b98db4105831126c6721b55a"
+      "bytes": 960794,
+      "sha256": "47e3d8ec75a4df4cb216df281231a3493fafbb81420c3f71bea315b9f2bbc1c2"
     },
     {
       "path": "src/wing-flight.mjs",
@@ -17800,8 +17815,8 @@
     },
     {
       "path": "src/world-chest.mjs",
-      "bytes": 1587,
-      "sha256": "f5af8c619e260e8150ff0eed63583f53362c98cc2b2df2f57d3a060d015aecac"
+      "bytes": 1860,
+      "sha256": "76317f78d28124451fc807ce6fbd3d9f259806881e0997bbbea7ce519db09cea"
     },
     {
       "path": "src/world-editor.mjs",
