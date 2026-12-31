@@ -1,6 +1,6 @@
 {
   "edition": "handheld-web-alpha",
-  "version": "v0.1.5-candidate5",
+  "version": "v0.1.6-candidate6",
   "status": "integrated-source-qa-verified",
   "storageNamespace": "wildbound-handheld-alpha:",
   "browserStandardInput": true,
@@ -10,15 +10,43 @@
     720,
     480
   ],
-  "path": "alpha-handheld/releases/v0.1.5-candidate5/",
+  "path": "alpha-handheld/releases/v0.1.6-candidate6/",
   "stablePath": "alpha-handheld/",
-  "sourceTreeSha256": "0e190b1322aa9b19050e6022427c0a69f8a90ec04bab6a2d15b0cfab65e5671b",
-  "buildInput": "Exact two-zone handheld web runtime plus verified native Moonblossom monster target 86296249a990eb7b2904243df559bdaae48ee20e54fcdada5ad7fe13b7cddb84. Original native pixel-art creature rigs and AI, browser-standard controls and hosted save namespace unchanged.",
-  "previousPublishedCommit": "588739035bf5db1ccadd00693e3e87a1abee6654",
+  "sourceTreeSha256": "ead24ebbb7edcb8ab1902d7b1b3b8a28f771cef59ccf2820aa1e05112ed8b6a5",
+  "buildInput": "Exact candidate5 runtime plus the verified original native Hive Queen head revision 89ef1da81d02b07ef2003c1f68e74ec88eb419160f4de0dd8e8b4b14d76e1ef5. Five stalkers, Briar Maw, combat and save logic unchanged; hosted adapters retained.",
+  "previousPublishedCommit": "3cab8df2a6d227d8d08d46923bf2cd0e13972b1e",
   "sourceTreeDigestMethod": "SHA-256 of sorted lines sha256<two spaces>path<LF> for every runtime file excluding HANDHELD-WEB-BUILD.json itself",
-  "nativeTargetManifestSha256": "86296249a990eb7b2904243df559bdaae48ee20e54fcdada5ad7fe13b7cddb84",
+  "nativeTargetManifestSha256": "89ef1da81d02b07ef2003c1f68e74ec88eb419160f4de0dd8e8b4b14d76e1ef5",
   "nativeTargetFiles": 3651,
   "nativeDownloads": [
+    {
+      "variant": "two-floo-zones-to-queen-revised",
+      "status": "source-delta-qa-not-standalone-installer",
+      "url": "downloads/Wildbound-ROCKNIX-H700-Two-Floo-Zones-to-Moonblossom-Monster-Queen-Revised-Delta.zip",
+      "bytes": 1401518,
+      "sha256": "66a32c6f1f8508f0d26d5f3f3b867e37cc59ce2a16589398d1bcbdac33dd3f34",
+      "baseline": "Exact 3645-file Two Floo Zones cumulative target",
+      "baselineManifestSha256": "898141d4a9e26b237dc10d03aaf48bfb1476ebc0a51b192aa1187589d65dcb53",
+      "targetManifestSha256": "89ef1da81d02b07ef2003c1f68e74ec88eb419160f4de0dd8e8b4b14d76e1ef5",
+      "targetFiles": 3651,
+      "signed": false,
+      "changedPaths": 20
+    },
+    {
+      "variant": "moonblossom-monster-to-queen-revised",
+      "status": "source-delta-qa-not-standalone-installer",
+      "url": "downloads/Wildbound-ROCKNIX-H700-Moonblossom-Monster-to-Queen-Revised-Delta.zip",
+      "bytes": 1026393,
+      "sha256": "4f100de8ec87cc34b56edaa0b0d21d183c8cf9ccef2c7fff9ecaede7943af6db",
+      "baseline": "Exact 3651-file Moonblossom Monster target (candidate5)",
+      "baselineManifestSha256": "86296249a990eb7b2904243df559bdaae48ee20e54fcdada5ad7fe13b7cddb84",
+      "targetManifestSha256": "89ef1da81d02b07ef2003c1f68e74ec88eb419160f4de0dd8e8b4b14d76e1ef5",
+      "targetFiles": 3651,
+      "signed": false,
+      "changedPaths": 1
+    }
+  ],
+  "prerequisiteNativeDownloads": [
     {
       "variant": "two-floo-zones-to-moonblossom-creatures",
       "status": "source-delta-qa-not-standalone-installer",
@@ -31,9 +59,7 @@
       "targetFiles": 3651,
       "signed": false,
       "changedPaths": 20
-    }
-  ],
-  "prerequisiteNativeDownloads": [
+    },
     {
       "variant": "evening-to-two-floo-zones",
       "status": "source-delta-qa-not-standalone-installer",
@@ -94,14 +120,16 @@
     "note": "Unsigned QA source delta, not standalone. Requires the matching Playtest1 and compatible pinned checksum/backup-aware GUI verifier. Verify manifest preimages; back up and follow bundled START-HERE. Physical verification remains required. No firmware/runtime changes.",
     "signed": false
   },
-  "nativeDownloadNote": "Unsigned checksum-pinned QA source delta; exact Two Floo Zones baseline only, with earlier exact prerequisites retained. Physical RetSurf/ARM verification and FPS remain unverified.",
+  "nativeDownloadNote": "Unsigned checksum-pinned QA source deltas. Choose the matching installed manifest: exact Two Floo Zones baseline (direct corrected cumulative) or exact prior Moonblossom Monster baseline (art-only correction). Earlier exact prerequisites remain. Physical RetSurf/ARM verification and FPS remain unverified.",
   "archive": {
-    "priorLiveRelease": "releases/v0.1.4-candidate4/",
+    "priorLiveRelease": "releases/v0.1.5-candidate5/",
     "olderVersionPaths": [
+      "releases/v0.1.4-candidate4/",
       "releases/v0.1.3-candidate3/",
       "releases/v0.1.0-candidate2/"
     ],
     "olderExactHistoricalCommits": [
+      "588739035bf5db1ccadd00693e3e87a1abee6654",
       "8f38fb6914c7a8032fa4b906df227aa25632c7b7",
       "18ed27289301abc52988937a8ae465b43df9f6c5"
     ]

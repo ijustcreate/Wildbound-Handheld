@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "v0.1.5-candidate5",
-  "bytes": 354994538,
+  "version": "v0.1.6-candidate6",
+  "bytes": 354999303,
   "files": [
     {
       "path": "HANDHELD-WEB-BUILD.json",
-      "bytes": 5604,
-      "sha256": "e91afaedef822434be9a095a5ace0c6fb3910e623116667582e3249dc39ca898"
+      "bytes": 7160,
+      "sha256": "f235d5d7b0b97a6bc002276c9c64274caecd07f0a7e276fc79a1dc1aa7f66d1e"
     },
     {
       "path": "app.mjs",
@@ -6041,7 +6041,7 @@
     {
       "path": "index.html",
       "bytes": 36729,
-      "sha256": "cc59a858fb714d668012f254c2cef583dc0e2c86be4544a1fac11fc2ab88e045"
+      "sha256": "7143545c1de2ee4efb7cc4234c1926e62ae06b28d2da3c6db248db0842269162"
     },
     {
       "path": "src/action-feedback.mjs",
@@ -10045,8 +10045,8 @@
     },
     {
       "path": "src/hive-alien-art.mjs",
-      "bytes": 12077,
-      "sha256": "55c6fc853ed759a5610c69c43556ddb6b1010ec846eda9f40623f6cccf8d38d1"
+      "bytes": 15286,
+      "sha256": "6b7a1f5f675c23ed443ae26434ac55cba2fcb518697c45de2f9282fef8ad8bd1"
     },
     {
       "path": "src/hive-alien-rig.mjs",
