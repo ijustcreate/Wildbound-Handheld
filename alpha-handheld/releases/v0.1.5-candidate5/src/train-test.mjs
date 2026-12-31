@@ -612,6 +612,7 @@ function nearTrainChess(t,c,r){
   &&Math.hypot(Math.max(0,Math.abs(o.x-r.x)-o.w/2),Math.max(0,Math.abs(o.y-r.y)-o.h/2))<16);
 }
 export function trainPrompt(g,p){
+ if(flooZone(g.trainTest?.design.activeRoom)&&!p.room){const prompt=flooPrompt(g,p,DISCOVERY_SHOP);return prompt?actionInputLabel(g,p,'interact')+' · '+prompt:'';}
  if(g.trainTest?.design.activeRoom===LOBBY_VISIT_ROOM&&!p.room){
   const prompt=flooPrompt(g,p,DISCOVERY_SHOP)||(typeof g.onChangeExplorer==='function'&&nearLobbyVisitStation(p)?'CHANGE EXPLORER':'');
   return prompt?actionInputLabel(g,p,'interact')+' · '+prompt:'';
@@ -816,7 +817,8 @@ function tickFelixArcadeExplorer(g,p,dt,inputs){
   clearSwordPolish(p);
   return;
  }
- if(tickArcadeSkeeBall(g,p,input,old,dt))return;
+ const garden=flooZone(t.design.activeRoom);
+ if(!garden&&tickArcadeSkeeBall(g,p,input,old,dt))return;
  observeFlooHearth(g,p,DISCOVERY_SHOP);
  if(input.inventory&&!old.inventory){if(p.ui)p.ui=null;else g.openInventory?.(p);}
  p.consumeInput=!!p.ui;p.swimming=false;delete p.underWildIce;
@@ -836,9 +838,9 @@ function tickFelixArcadeExplorer(g,p,dt,inputs){
  }
  if(p.stun>0||p.frozen>0||p.sleeping>0){p.moving=false;p.walking=false;p.moveSpeed=0;return;}
  // Keep the ordinary storage lifecycle, including room movement and portal exit.
- if(!activeArcadeSeat(g,p)&&tickRailwayStoragePlayer(g,p,input,old,dt))return;
- if(use&&interactFelixArcade(g,p))return;
- if(tickArcadeSeat(g,p,input,input.jump&&!old.jump))return;
+ if((garden||!activeArcadeSeat(g,p))&&tickRailwayStoragePlayer(g,p,input,old,dt))return;
+ if(use&&(garden?startFlooTravel(g,p,DISCOVERY_SHOP):interactFelixArcade(g,p)))return;
+ if(!garden&&tickArcadeSeat(g,p,input,input.jump&&!old.jump))return;
  if((input.loot&&!old.loot)||use)collectNearbyWorldLoot(g,p);
  if(input.controlCycle&&!old.controlCycle)cycleFollowerControl(g,p);
  const controlled=controlledFollower(g,p);
@@ -1317,6 +1319,29 @@ function tickTrainTestLayer(g,dt,inputs,primary=true,partitioned=false){
  if(primary&&onCourt(t))tickVisits(g,dt);
  if(primary&&onCourt(t))advanceResidents(g,(x,y)=>trainWorldBlocked(g,x,y,7));
  const d=t.design;
+ const garden=flooZone(d.activeRoom);
+ if(garden){
+  g.scenery=[];g.house=null;
+  if(primary&&t.railServiceState)advanceNativeTrainServices(g,dt);
+  if(tickAlley(g,dt))return true;
+  seedFlooZone(g,garden);
+  if(garden.room==='moonblossom-sanctum')tickMoonblossomStalkerPopulation(g,dt);
+  tickPortalClosures(g,dt,g.portals.filter(door=>door.railwayScene===garden.room&&privateStoragePortal(door)));
+  tickCharmStatuses(g,dt);g.tickWorldLoot?.(dt);
+  for(const p of g.players){
+   if(inWhale(p)){const old=t.previous.get(p.id)||{},input=trainPlayerInput(g,p,inputs,old);t.previous.set(p.id,{...input});observeFlooHearth(g,p,DISCOVERY_SHOP);whaleRoomStep(g,p,input,old,dt);}
+   else tickFelixArcadeExplorer(g,p,dt,inputs);
+   if(d.activeRoom!==garden.room)break;
+  }
+  if(d.activeRoom===garden.room){
+   const follow=(owner,pet)=>!!tickFlooCompanion(g,owner,pet);
+   tickPetRoster(g);tickGhosts(g,dt);tickHunterPets(g,dt,inputs,follow);tickStationOwls(g,dt,follow);
+   g.tickProjectiles?.(dt);g.tickCombatActors?.(dt);tickActorBurns(g,dt);tickPlayerPoison(g,dt);
+   g.effects=expireEffects(g.effects||[],dt);for(const trap of g.traps||[])trap.life-=dt;
+   g.traps=(g.traps||[]).filter(f=>f.life>0);
+  }
+  return true;
+ }
  if(d.activeRoom===LOBBY_VISIT_ROOM){
   g.scenery=[];g.house=null;
   if(primary&&t.railServiceState)advanceNativeTrainServices(g,dt);
@@ -1617,6 +1642,7 @@ export function updateTrainWater(t,p,previous=p,activeActor=p){
 
 export function trainWorldBlocked(g,x,y,radius=7,flying=false,ignoreWater=false,height=0,projectile=false,from=null){
  if(!flying&&!projectile&&!from?.vehicleId&&g.relicHovercars?.length&&groundVehiclesBlocked(g,hovercarsFor(g),x,y,radius,height,from))return true;
+ if(flooZone(g.trainTest?.design.activeRoom))return flooZone(g.trainTest.design.activeRoom).blocked(x,y,radius,from);
  if(g.trainTest?.design.activeRoom===LOBBY_VISIT_ROOM)return lobbyVisitBlocked(x,y,radius,from);
  if(g.trainTest?.design.activeRoom===FELIX_ARCADE_ROOM)return felixArcadeBlocked(x,y,radius,from);
  if(g.trainTest?.design.activeRoom===ALIEN_CAVE_ROOM)return alienCaveBlocked(g,x,y,radius,from);
@@ -1739,3 +1765,7 @@ function trainPlayerInput(g,p,inputs,old){
  }
  return input;
 }
+
+import {flooZone, FLOO_ZONES} from './floo-garden-zones.mjs';
+import {seedFlooZone} from './floo-garden-spawns.mjs';
+import {tickMoonblossomStalkerPopulation} from './moonblossom-wall-stalker.mjs';
