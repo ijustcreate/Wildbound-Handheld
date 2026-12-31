@@ -1,6 +1,6 @@
 {
   "edition": "handheld-web-alpha",
-  "version": "v0.1.7-candidate7",
+  "version": "v0.1.8-candidate8",
   "status": "integrated-source-qa-verified",
   "storageNamespace": "wildbound-handheld-alpha:",
   "browserStandardInput": true,
@@ -10,15 +10,56 @@
     720,
     480
   ],
-  "path": "alpha-handheld/releases/v0.1.7-candidate7/",
+  "path": "alpha-handheld/releases/v0.1.8-candidate8/",
   "stablePath": "alpha-handheld/",
-  "sourceTreeSha256": "e69b4abe4fe6b2e014f05e8933079f98a25bbc524b413fce1ed6764248208a6f",
-  "buildInput": "Exact candidate6 runtime plus verified native cumulative target 2ff45b741f7a68ca42d40f6f7353f1477f6f589f91aee98ad68997ff108cb0a1. Moonblossom now has three persistent brood eggs with animated emergence and eight-direction skitterlings, telegraphed acid puddles that dry out, and spreading hive floor that slows grounded explorers and recedes when the hive is cleared. The existing hive creatures and both Floo areas remain in place. Melee weapons now follow movement-facing rather than the right stick or mouse, queued combos use the latest movement direction, and ranged aim remains independent. Hosted adapters retained.",
-  "previousPublishedCommit": "d53ff5c6efd78236637d1bedbc2e49f860ea20d3",
+  "sourceTreeSha256": "c3a2b589787ef24fe6f98af555ee59d932f3db6534f24b010835e65b66f00d4c",
+  "buildInput": "Exact candidate7 runtime plus verified native cumulative target cd9f219ec416f8ae165175bfed739595a4babc8627259836eb6094ec30271107. The East Forest railway rendering fix replaces worker-transferred floor ImageBitmaps with locally owned raster surfaces using the same raw RGBA pixels. Actual Windows GPU control tests restored the train and railway without changing the artwork or disabling acceleration; the browser and native sources share the tested correction. All Hive Infestation and melee improvements remain included. Hosted adapters retained.",
+  "previousPublishedCommit": "e7a2d715a7ef121fc1beb51515baaee2d643526b",
   "sourceTreeDigestMethod": "SHA-256 of sorted lines sha256<two spaces>path<LF> for every runtime file excluding HANDHELD-WEB-BUILD.json itself",
-  "nativeTargetManifestSha256": "2ff45b741f7a68ca42d40f6f7353f1477f6f589f91aee98ad68997ff108cb0a1",
+  "nativeTargetManifestSha256": "cd9f219ec416f8ae165175bfed739595a4babc8627259836eb6094ec30271107",
   "nativeTargetFiles": 3655,
   "nativeDownloads": [
+    {
+      "variant": "Hive-Infestation-to-East-Forest",
+      "status": "source-delta-qa-not-standalone-installer",
+      "url": "downloads/Wildbound-ROCKNIX-H700-Hive-Infestation-to-East-Forest-Delta.zip",
+      "bytes": 358142,
+      "sha256": "08c6b1be955e6cc980f7e1fd8bdf6a1fffb044ed26f453b19ce502a59859ff19",
+      "baseline": "Exact 3655-file baseline",
+      "baselineManifestSha256": "2ff45b741f7a68ca42d40f6f7353f1477f6f589f91aee98ad68997ff108cb0a1",
+      "targetManifestSha256": "cd9f219ec416f8ae165175bfed739595a4babc8627259836eb6094ec30271107",
+      "targetFiles": 3655,
+      "signed": false,
+      "changedPaths": 2
+    },
+    {
+      "variant": "Two-Floo-Zones-to-East-Forest-Cumulative",
+      "status": "source-delta-qa-not-standalone-installer",
+      "url": "downloads/Wildbound-ROCKNIX-H700-Two-Floo-Zones-to-East-Forest-Cumulative-Delta.zip",
+      "bytes": 982294,
+      "sha256": "4629c3b3eb2a2e657160b965eed47c73da115991ad3a52d69781a655c7afcede",
+      "baseline": "Exact 3645-file baseline",
+      "baselineManifestSha256": "898141d4a9e26b237dc10d03aaf48bfb1476ebc0a51b192aa1187589d65dcb53",
+      "targetManifestSha256": "cd9f219ec416f8ae165175bfed739595a4babc8627259836eb6094ec30271107",
+      "targetFiles": 3655,
+      "signed": false,
+      "changedPaths": 37
+    },
+    {
+      "variant": "Queen-Revised-to-East-Forest-Cumulative",
+      "status": "source-delta-qa-not-standalone-installer",
+      "url": "downloads/Wildbound-ROCKNIX-H700-Queen-Revised-to-East-Forest-Cumulative-Delta.zip",
+      "bytes": 914018,
+      "sha256": "49e27af7ead81d8608c0c7765e4062dd711b2a4e5d488c5384ecb5a9b06a1fb4",
+      "baseline": "Exact 3651-file baseline",
+      "baselineManifestSha256": "89ef1da81d02b07ef2003c1f68e74ec88eb419160f4de0dd8e8b4b14d76e1ef5",
+      "targetManifestSha256": "cd9f219ec416f8ae165175bfed739595a4babc8627259836eb6094ec30271107",
+      "targetFiles": 3655,
+      "signed": false,
+      "changedPaths": 26
+    }
+  ],
+  "prerequisiteNativeDownloads": [
     {
       "variant": "Queen-Revised-to-Hive-Infestation",
       "status": "source-delta-qa-not-standalone-installer",
@@ -44,9 +85,7 @@
       "targetFiles": 3655,
       "signed": false,
       "changedPaths": 35
-    }
-  ],
-  "prerequisiteNativeDownloads": [
+    },
     {
       "variant": "two-floo-zones-to-queen-revised",
       "status": "source-delta-qa-not-standalone-installer",
@@ -148,14 +187,16 @@
   },
   "nativeDownloadNote": "Unsigned checksum-pinned QA source deltas. Match the installed manifest exactly before using any package. Earlier exact prerequisites remain. Physical RetSurf/ARM verification and FPS remain unverified.",
   "archive": {
-    "priorLiveRelease": "releases/v0.1.6-candidate6/",
+    "priorLiveRelease": "releases/v0.1.7-candidate7/",
     "olderVersionPaths": [
+      "releases/v0.1.6-candidate6/",
       "releases/v0.1.5-candidate5/",
       "releases/v0.1.4-candidate4/",
       "releases/v0.1.3-candidate3/",
       "releases/v0.1.0-candidate2/"
     ],
     "olderExactHistoricalCommits": [
+      "d53ff5c6efd78236637d1bedbc2e49f860ea20d3",
       "3cab8df2a6d227d8d08d46923bf2cd0e13972b1e",
       "588739035bf5db1ccadd00693e3e87a1abee6654",
       "8f38fb6914c7a8032fa4b906df227aa25632c7b7",

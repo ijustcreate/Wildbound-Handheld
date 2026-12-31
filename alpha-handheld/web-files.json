@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "v0.1.7-candidate7",
-  "bytes": 355043839,
+  "version": "v0.1.8-candidate8",
+  "bytes": 355046675,
   "files": [
     {
       "path": "HANDHELD-WEB-BUILD.json",
-      "bytes": 8827,
-      "sha256": "81289db9bc5d54824602f4f0150733428a5c802ae5800a02de5a67f17d7da1ac"
+      "bytes": 10799,
+      "sha256": "8b1d2e130324ceeefb8997548bf4303efebd28a06969c1c9dfc8005cb33bc4d3"
     },
     {
       "path": "app.mjs",
@@ -6041,7 +6041,7 @@
     {
       "path": "index.html",
       "bytes": 36729,
-      "sha256": "8ecb500f96585ec88c388f18dc2edce0ea4fe7c18f485a8f403ac317c7d1c525"
+      "sha256": "15b985c839f8552e4b254b9f0343805f3e85626a564d913e36746916fb667565"
     },
     {
       "path": "src/action-feedback.mjs",
@@ -13130,13 +13130,13 @@
     },
     {
       "path": "src/redwood-floor-worker.mjs",
-      "bytes": 160,
-      "sha256": "9afc9f87adbeaa09d2d52f1c56fecdc5618786ae5ddeeb4b50011f539eb66805"
+      "bytes": 251,
+      "sha256": "9904403ee04006b099d2e38037498df94db1e215d2b327f5020bdef2ce19dcc5"
     },
     {
       "path": "src/redwood-forest-floor-art.mjs",
-      "bytes": 10143,
-      "sha256": "7de5bdd2e477a8b41eb80312cb5c08f7191d220dd1f80297b33da494aa91742b"
+      "bytes": 10916,
+      "sha256": "64d0655841dfd50c1d9682af3b80d5954a5b06a3e709a64196632428a2f5d0b5"
     },
     {
       "path": "src/redwood-holiday-clearing.mjs",
