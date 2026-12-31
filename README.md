@@ -6,6 +6,14 @@
 
 [Main Wildbound repository](https://github.com/ijustcreate/Wildbound) · [Regular Wildbound Web Alpha](https://ijustcreate.github.io/Wildbound/alpha/) · [Project presentation](https://wildbound-worlds-pitch.felix13.chatgpt.site/) · [Share a bug or idea](https://ijustcreate.github.io/Wildbound/feedback/)
 
+## Current Alpha · evening playtest update
+
+**v0.1.3-candidate3** is the dedicated 720 × 480 handheld browser release. The regular browser edition remains at its own permanent Alpha address. Both editions share the game’s ongoing development, but they keep separate local saves.
+
+This playtest update includes the Burrow Blitz and beach encounter revisions, companion and status-effect fixes, improved map/reader and controller interaction, vehicle and scooter controls, mountain and Mermaid Lagoon art/pathing, Vixen Queen motion and gear, defeat/chess interface corrections, staircase sounds, shoreline camp clearance, plant performance and individual Bullywug appearance, lobby Floo visits and character-switch confirmation, castle rendering/interaction, and clearer frog-duel cues.
+
+The handheld edition is tuned for the small display, not a promise of 30 FPS on every H700 device. Physical ROCKNIX/RetSurf compatibility and performance are still being tested. The [native QA download page](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/downloads/) includes checksum-pinned source-delta packages for exact matching baselines; these are not standalone installers or firmware. The [browser release manifest](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/release-info.json) records the actual target and version.
+
 ## About Wildbound
 
 Wildbound is a storybook pixel adventure where the roll of a living board brings imagination to life. Create an explorer, roll the dice, and step into a world full of creatures, hidden paths, puzzles, strange encounters, and discoveries.
