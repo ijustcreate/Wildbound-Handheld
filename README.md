@@ -6,13 +6,17 @@
 
 [Main Wildbound repository](https://github.com/ijustcreate/Wildbound) · [Regular Wildbound Web Alpha](https://ijustcreate.github.io/Wildbound/alpha/) · [Project presentation](https://wildbound-worlds-pitch.felix13.chatgpt.site/) · [Share a bug or idea](https://ijustcreate.github.io/Wildbound/feedback/)
 
-## Current Alpha · evening playtest update
+## Current Alpha · two new Floo-only areas
 
-**v0.1.3-candidate3** is the dedicated 720 × 480 handheld browser release. The regular browser edition remains at its own permanent Alpha address. Both editions share the game’s ongoing development, but they keep separate local saves.
+**v0.1.4-candidate4** is the dedicated 720 × 480 handheld browser release. The regular browser edition remains at its own permanent Alpha address. Both editions share the game’s ongoing development, but they keep separate local saves.
+
+Explore **Moonblossom Sanctum**, a moonlit magical garden, and **Verdant Glasshouse**, a greenhouse-inspired botanical refuge. Both are reached through the Floo network with their own map, encounters and return hearth, and preserve their state on revisit.
 
 This playtest update includes the Burrow Blitz and beach encounter revisions, companion and status-effect fixes, improved map/reader and controller interaction, vehicle and scooter controls, mountain and Mermaid Lagoon art/pathing, Vixen Queen motion and gear, defeat/chess interface corrections, staircase sounds, shoreline camp clearance, plant performance and individual Bullywug appearance, lobby Floo visits and character-switch confirmation, castle rendering/interaction, and clearer frog-duel cues.
 
 The handheld edition is tuned for the small display, not a promise of 30 FPS on every H700 device. Physical ROCKNIX/RetSurf compatibility and performance are still being tested. The [native QA download page](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/downloads/) includes checksum-pinned source-delta packages for exact matching baselines; these are not standalone installers or firmware. The [browser release manifest](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/release-info.json) records the actual target and version.
+
+The prior [v0.1.3-candidate3 browser release](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/releases/v0.1.3-candidate3/) remains playable as a fallback. The older [candidate2 archive notice](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/releases/v0.1.0-candidate2/) links to its [exact immutable historical source tree](https://github.com/ijustcreate/Wildbound-Handheld/tree/18ed27289301abc52988937a8ae465b43df9f6c5/alpha-handheld/releases/v0.1.0-candidate2). The older full hosted runtime was rotated out of the active Pages artifact to stay below its size limit; nothing was removed from Git history and the native prerequisite downloads remain available.
 
 ## About Wildbound
 

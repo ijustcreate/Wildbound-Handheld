@@ -1,0 +1,594 @@
+/* RG34XXSP dedicated display: 720×480, 3:2, two panel pixels per native
+   world pixel. Keep DOM text at panel resolution rather than shrinking it. */
+html[data-wildbound-handheld="rg34xxsp"] {
+ background:#142820; color-scheme:dark; overscroll-behavior:none;
+}
+html[data-wildbound-handheld="rg34xxsp"] body {margin:0;overflow:hidden;}
+html[data-wildbound-handheld="rg34xxsp"] #game-canvas,
+html[data-wildbound-handheld="rg34xxsp"] .lobby-world>canvas {
+ image-rendering:pixelated;
+}
+html[data-wildbound-handheld="rg34xxsp"] .landing-join span {font-size:19px;}
+html[data-wildbound-handheld="rg34xxsp"] .landing-join small {font-size:11px;}
+html[data-wildbound-handheld="rg34xxsp"] .landing-join {margin-bottom:12px;padding:9px 15px;}
+html[data-wildbound-handheld="rg34xxsp"] dialog {max-width:calc(100vw - 12px);max-height:calc(100dvh - 12px);}
+html[data-wildbound-handheld="rg34xxsp"] .lobby-player-panel.character-select,
+html[data-wildbound-handheld="rg34xxsp"] .lobby-player-panel.creation-menu {max-height:calc(100dvh - 24px);overflow:auto;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby-studio {display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] #play {--hud-edge:8px;--hud-icon-size:34px;}
+html[data-wildbound-handheld="rg34xxsp"] :focus-visible {outline:2px solid #ebdb9c;outline-offset:2px;}
+
+/* Single-explorer handheld panels use the native 720x480 surface at scale 1. */
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker {
+  padding:10px 14px;gap:5px;overflow:hidden;max-height:none;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker::before,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker>small:first-child {display:none;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker>h2 {
+  flex:none;margin:0 0 4px;padding:0;text-align:center;font:26px/1.15 Georgia,serif;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.character-select .lobby-character-stage {
+  flex:1 1 0;min-height:112px;max-height:none;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.character-select>button {
+  flex:none;min-height:32px;height:32px;margin:0;padding:4px 8px;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.character-select>.lobby-error:empty {display:none;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker .lobby-explorer-cycle {flex:none;min-height:34px;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-name {
+  display:grid;grid-template-columns:minmax(0,1fr) 74px 42px;gap:6px;flex:none;min-height:32px;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-name>input,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-name>button {
+  box-sizing:border-box;width:100%;min-width:0;height:32px;min-height:32px;margin:0;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-name>button {
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:0;line-height:1;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-name>.creation-square {
+  font-size:23px;min-width:0;min-height:32px;padding:0;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-body {
+  flex:1 1 auto;min-height:0;gap:4px;overflow:hidden;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-preview-row {
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);flex:1 1 0;min-height:0;gap:9px;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-appearance-column {
+  grid-template-rows:minmax(0,5fr) repeat(3,minmax(0,1fr));gap:4px;overflow:hidden;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-colors {
+  grid-row:auto;grid-template-rows:repeat(5,minmax(0,1fr));gap:4px;min-height:0;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-appearance-column button {
+  box-sizing:border-box;min-width:0;min-height:0;height:100%;padding:2px 5px;font-size:12px;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-direct-style {
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-direct-arrow {
+  flex:none;color:#f1dc9d;font:700 16px/1 system-ui;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-direct-style .creation-choice-copy {
+  flex:1;min-width:0;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-direct-style .creation-choice-sample {display:none;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-body>.lobby-error:empty {display:none;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-footer-actions,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-body>button,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-guidance {flex:none;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-body>button {min-height:26px;height:26px;padding:2px 5px;font-size:11px;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-stage-turns {padding:3px 3px 0;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-guidance {min-height:24px;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-direct-style .creation-direct-arrow {color:#5c4128;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.creation-menu .creation-direct-style.lobby-focus .creation-direct-arrow {color:#fff3cc;}
+/* Two-column action area leaves more height for the full explorer portrait. */
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.character-select {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:auto minmax(0,1fr);grid-auto-rows:auto;align-items:stretch;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.character-select>h2,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.character-select>.lobby-character-stage,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.character-select>.lobby-explorer-cycle,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.character-select>.lobby-error {
+  grid-column:1/-1;min-width:0;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.character-select>button {width:100%;min-width:0;}
+/* Native landscape Camp Settings. Do not depend on cqw, dvh or a tall sign
+   aspect ratio on the H700 browser. Keep the desktop sign untouched. */
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog {
+ position:fixed;inset:0;margin:auto;box-sizing:border-box;
+ width:calc(100vw - 32px);max-width:660px;height:calc(100vh - 20px);max-height:460px;aspect-ratio:auto;
+ border:3px solid #af884b!important;border-radius:7px;background:linear-gradient(150deg,#45311e,#211b14 55%,#32271a)!important;
+ box-shadow:inset 0 0 0 3px #2b2016,inset 0 0 0 5px #957443,0 12px 28px #0009;
+ color:#fff1d2;overflow:hidden;padding:12px 15px 10px;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog[open] {
+ display:grid;grid-template-rows:48px 36px minmax(0,1fr) auto 35px;gap:7px;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-heading {
+ position:static;inset:auto;width:auto;height:48px;min-height:0;display:flex;align-items:center;justify-content:center;gap:9px;padding:0;margin:0;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-mark {
+ width:34px;height:34px;flex:0 0 34px;background-size:auto 80px;filter:none;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-heading h2,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog[data-pause-menu] .settings-heading h2 {
+ font:bold 24px/1.05 Georgia,serif;letter-spacing:0;margin:0;color:#fff6df;text-shadow:1px 1px #100d07;white-space:normal;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog[data-pause-menu=true] .settings-hint {
+ font:600 11px/1.1 system-ui;gap:4px;margin:3px 0 0;padding:0;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-hint kbd {min-width:20px;padding:1px 3px;border-radius:3px;}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-heading #pause-dev {font:bold 12px Georgia;min-width:0;padding:4px 6px;}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-tabs {
+ position:static;inset:auto;display:flex;height:36px;min-height:0;width:100%;gap:6px;padding:0;margin:0;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-tabs button,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-tabs #camp-tab-camp,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-tabs #camp-tab-graphics {
+ position:static;flex:1 1 0;min-width:0;height:36px;min-height:36px;box-sizing:border-box;
+ padding:3px 5px;font:bold 14px/1.1 Georgia,serif;white-space:normal;text-align:center;
+ border:2px solid #805d37!important;border-radius:5px;background:linear-gradient(#45331f,#281e14)!important;
+ box-shadow:inset 0 0 0 1px #ab8853;color:#fff2d3;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-tabs button[aria-selected=true] {
+ background:linear-gradient(#ffe1a5,#e3bc72)!important;color:#21180e;border:2px solid #f0cb6a!important;
+ box-shadow:inset 0 0 0 1px #97642b;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-panels {
+ position:static;inset:auto;box-sizing:border-box;min-width:0;min-height:0;width:100%;padding:8px 10px;
+ border:1px solid #80653b;border-radius:5px;background:#1f1a13!important;overflow-x:hidden;overflow-y:auto;scroll-padding:6px;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-panel {min-height:0;gap:3px;padding:0;}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-panel>.panel-title,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-card>.panel-title,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-section-heading {
+ font:bold 17px/1.15 Georgia,serif;margin:4px 0;padding:4px 0;color:#fff0c8!important;text-shadow:none!important;letter-spacing:0;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .field-label,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-card .field-label,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog #settings-controls>.field-label {
+ font:bold 13px/1.18 Georgia,serif;margin:6px 0 3px;letter-spacing:0;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .subtle,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-card .subtle,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .settings-option-card .subtle {
+ font:13px/1.25 Georgia,serif;margin:4px 0 6px;white-space:normal;overflow-wrap:anywhere;color:#e9d0a5!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .check-row,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog #settings-graphics>.camp-fullscreen {
+ min-height:30px;height:auto;gap:9px;font:bold 14px/1.15 Georgia,serif;margin:4px 0;white-space:normal;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog input[type=checkbox],
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .switch-art {
+ width:42px!important;height:23px!important;border:2px solid #17130d;border-radius:14px;box-shadow:inset 0 0 0 1px #97784e;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog input[type=checkbox]::after,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .switch-art::after {border:1px solid #fff0cf;box-shadow:none;}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog input[type=checkbox]:checked::before {font:bold 14px/1 Georgia;top:3px;}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-select,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-range {
+ min-height:31px;height:31px;gap:0;box-sizing:border-box;border-radius:5px;border-width:1px;flex:none;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-select select {
+ font:bold 14px/1.1 Georgia,serif;padding:0 7px;border-radius:3px;min-width:0;height:100%;text-align:center;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-select button,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-range button {
+ width:35px;height:100%;font:bold 21px/1 Georgia,serif;border-radius:4px;min-height:0;padding:0;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-range {gap:5px;}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog input[type=range] {
+ height:12px!important;min-height:0;border:1px solid #17130d;border-radius:6px;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog input[type=range]::-webkit-slider-thumb {
+ width:19px;height:19px;border:2px solid #fff5df;border-radius:50%;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-world-grid,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-bindings,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-control-group,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-inline-range,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .controller-card {
+ font:13px/1.2 Georgia,serif;min-width:0;margin:5px 0;padding:5px;border-radius:4px;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-world-grid>summary,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-session-actions>summary {font:bold 14px/1.2 Georgia;padding:6px;}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .camp-session-actions button,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog #audio-test {
+ font:700 14px/1.2 Georgia!important;min-height:32px;padding:5px!important;border-radius:5px;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog #camp-help {
+ position:static;inset:auto;box-sizing:border-box;width:100%;height:auto;min-height:26px;max-height:54px;margin:0;padding:2px 4px;
+ display:block!important;white-space:normal;overflow:auto;text-align:center;font:13px/1.2 Georgia,serif;color:#f9dba0;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog #close-settings {
+ position:static;inset:auto;width:100%;height:35px;min-height:35px;margin:0;padding:0;font:bold 17px/1 Georgia;
+ border:2px solid #ebc45c!important;border-radius:5px;background:linear-gradient(#28553b,#123d28)!important;
+ box-shadow:inset 0 0 0 1px #b38b48;color:#fff3d0;text-shadow:1px 1px #07180f;
+}
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog .menu-focus,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog button:focus-visible,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog select:focus-visible,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog input:focus-visible,
+html[data-wildbound-handheld="rg34xxsp"] #settings-dialog summary:focus-visible {outline:2px solid #ffd153!important;outline-offset:1px;box-shadow:0 0 2px #ffbf49!important;}
+
+/* H700 conversation text: real panel-resolution DOM copy and more legible
+   contrast. Existing measured sizing, focus, scrolling and controls stay intact. */
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-heading h2,
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel h2.ud-heading,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-heading h2,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel h2.ud-heading {
+ font:700 21px/1.15 Georgia,serif!important;color:#fff8e6!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-line,
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-content>p,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-line,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-content>p {
+ font:16px/1.32 system-ui!important;color:#fff9eb!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-heading small,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-heading small {
+ font:13px/1.25 system-ui!important;color:#f5dba3!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-choices button,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-choices button {
+ font:600 15px/1.2 system-ui!important;min-height:34px!important;padding:5px 8px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-choices button small,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-choices button small {
+ font:13px/1.22 system-ui!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-controls,
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-notice,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-controls,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-notice {
+ font:600 13px/1.24 system-ui!important;white-space:normal!important;color:#fff1cb!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .hearth-mouse-dialogue:not(.universal-dialogue-panel) .hearth-mouse-line {
+ font:16px/1.32 system-ui!important;color:#fff9eb!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .hearth-mouse-dialogue:not(.universal-dialogue-panel) .hearth-mouse-choices button {
+ font:600 15px/1.2 system-ui!important;min-height:34px!important;
+}
+/* H700 physical photo review. Literal pixels and ordinary selectors bypass
+   RetSurf's unsupported cqw/cqh/round()/var-based grid sizing. Solo only. */
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign {
+ display:flex!important;flex-direction:column!important;gap:4px!important;padding:7px!important;overflow:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign > header {
+ position:static!important;flex:0 0 auto!important;height:auto!important;min-height:24px!important;max-height:none!important;padding:1px 35px 2px 0!important;gap:1px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign .chest-menu-title {font:bold 17px/19px Georgia,serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign .storage-switch-hint {font:11px/12px sans-serif!important;white-space:normal;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign > .storage-containers {
+ display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;gap:4px!important;overflow-y:auto!important;overflow-x:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign .storage-container {
+ flex:0 0 auto!important;height:auto!important;min-height:0!important;padding:3px!important;gap:2px!important;overflow:visible!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign button.storage-container-heading {
+ flex:0 0 20px!important;height:20px!important;min-height:20px!important;max-height:20px!important;font:bold 12px/16px sans-serif!important;padding:1px 4px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign .storage-slots {
+ display:grid!important;grid-template-columns:32px 32px 32px 32px 32px 32px 32px 32px!important;grid-template-rows:none!important;grid-auto-rows:32px!important;justify-content:center!important;align-content:start!important;gap:3px!important;width:100%!important;height:auto!important;min-height:0!important;flex:0 0 auto!important;overflow:visible!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign .storage-slots[data-container=pack] {grid-template-rows:32px 32px 32px 32px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign .storage-slots button {
+ box-sizing:border-box!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;max-height:32px!important;padding:1px!important;margin:0!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign .storage-slots canvas.item-icon {
+ width:26px!important;height:26px!important;max-width:26px!important;max-height:26px!important;flex:0 0 26px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign .storage-slots button.selected,
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop button.robot-item-slot.selected {outline:2px solid #ffd56e!important;outline-offset:-2px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign .storage-pages {flex:0 0 20px!important;height:20px!important;min-height:20px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign > .chest-menu-footer {
+ position:static!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;padding:2px 0 0!important;gap:2px!important;overflow:visible!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign .storage-popup-actions button {height:28px!important;min-height:28px!important;max-height:28px!important;font:bold 12px/14px sans-serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.chest-redesign .storage-help {font:11px/13px sans-serif!important;white-space:normal!important;}
+/* SCRAP: left 8-column stock/backpack, right dedicated inspection zone.
+   Footer still belongs to the owner and the stock page ordering is unchanged. */
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop {
+ display:flex!important;flex-direction:column!important;gap:3px!important;padding:7px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop > header {flex:0 0 22px!important;height:22px!important;min-height:22px!important;margin:0!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop .robot-intro {flex:0 0 26px!important;height:26px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop .robot-chest-grids {
+ display:flex!important;flex-direction:column!important;flex:1 1 auto!important;width:302px!important;min-height:0!important;gap:3px!important;overflow-y:auto!important;overflow-x:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop .robot-buyback-slots,
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop .robot-backpack-slots {
+ display:grid!important;grid-template-columns:30px 30px 30px 30px 30px 30px 30px 30px!important;grid-template-rows:none!important;grid-auto-rows:30px!important;gap:2px!important;justify-content:center!important;align-content:start!important;width:100%!important;height:auto!important;flex:0 0 auto!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop .robot-backpack-slots {grid-template-rows:30px 30px 30px 30px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop button.robot-item-slot {width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;max-height:30px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop .robot-item-slot .item-icon {width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop .robot-chest-section {padding:2px!important;gap:2px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop .robot-chest-section>header,
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop .robot-backpack>button {height:20px!important;min-height:20px!important;max-height:20px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop .robot-actions {flex:0 0 28px!important;height:28px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop .item-tooltip {
+ position:absolute!important;left:326px!important;top:82px!important;width:300px!important;max-width:300px!important;max-height:255px!important;overflow:auto!important;box-sizing:border-box!important;font:12px/15px sans-serif!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop .item-tooltip::before,
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.scrap-shop.storage-shop .item-tooltip::after {display:none!important;}
+/* Separate the live cabinet animation from the actual selectable catalogue. */
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop {
+ display:flex!important;flex-direction:column!important;gap:3px!important;padding:7px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-catalog {
+ display:flex!important;justify-content:flex-start!important;align-items:flex-start!important;flex:1 1 0!important;width:100%!important;overflow:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-machine {
+ width:218px!important;height:315px!important;min-width:218px!important;min-height:315px!important;align-self:flex-start!important;overflow:visible!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-canvas,
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-falling {width:218px!important;height:315px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-slots {
+ position:absolute!important;left:228px!important;top:4px!important;width:390px!important;height:304px!important;display:grid!important;grid-template-columns:126px 126px 126px!important;grid-template-rows:73px 73px 73px 73px!important;gap:4px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-slots button {
+ width:126px!important;height:73px!important;min-height:73px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;padding:2px!important;background:#173a42!important;border:1px solid #69938e!important;gap:2px!important;overflow:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-slots button.selected {border-color:#ffda80!important;outline:2px solid #ffda80!important;outline-offset:-2px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-slots button .item-icon {
+ visibility:visible!important;display:block!important;width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;max-width:27px!important;max-height:27px!important;flex:0 0 27px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-label {
+ display:grid!important;grid-template-columns:1fr auto!important;grid-template-rows:auto auto!important;gap:1px 3px!important;padding:1px 3px!important;width:100%!important;background:#12252d!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-item-name {font:bold 11px/12px sans-serif!important;white-space:normal!important;text-align:center;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-price,
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-stock {font:11px/12px sans-serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-collect-all {height:27px!important;min-height:27px!important;flex:0 0 27px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.vending-refresh.storage-shop .vending-tray {height:29px!important;min-height:29px!important;max-height:29px!important;}
+/* Hemming: preserve portrait and actual 8x4 bag; reduce chrome only. */
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.outfit-keeper {gap:4px!important;padding:7px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.outfit-keeper .outfit-tabs {height:34px!important;min-height:34px!important;max-height:34px!important;flex:0 0 34px!important;gap:3px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.outfit-keeper .outfit-tabs button.outfit-tab {height:34px!important;min-height:34px!important;padding:2px 4px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.outfit-keeper .outfit-tab-icon {width:20px!important;height:20px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.outfit-keeper .outfit-tab-label b {font:bold 11px/12px sans-serif!important;white-space:normal!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.outfit-keeper .outfit-tab-label small {font:10px/12px sans-serif!important;white-space:normal!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.outfit-keeper .outfit-cost-full {display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.outfit-keeper .outfit-cost-short {display:block!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.outfit-keeper .outfit-slot-label {font:10px/11px sans-serif!important;white-space:normal!important;text-align:center!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.outfit-keeper > .outfit-actions {height:28px!important;min-height:28px!important;max-height:28px!important;flex:0 0 28px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-photo-layout.outfit-keeper > .outfit-actions button {font:bold 11px/12px sans-serif!important;white-space:normal!important;padding:2px!important;}
+/* Compact native expedition panel: one coherent frame, no cqw typography,
+   no floating scroll fragments. Existing choices and lock states are retained. */
+html[data-wildbound-handheld="rg34xxsp"] #lobby .lobby-player-panel.handheld-expedition-layout {
+ display:flex!important;flex-direction:column!important;gap:5px!important;padding:12px!important;box-sizing:border-box!important;border:3px solid #8c653b!important;border-radius:7px!important;background:#e6cf9d!important;box-shadow:inset 0 0 0 2px #f5dfaa,0 8px 16px #0008!important;overflow:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-skin {display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-header {position:relative!important;display:flex!important;flex:0 0 32px!important;align-items:center!important;justify-content:space-between!important;height:32px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout h2.expedition-heading {position:static!important;width:auto!important;font:bold 21px/23px Georgia,serif!important;text-align:left!important;letter-spacing:0!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout p.expedition-owner {position:static!important;width:auto!important;font:11px/13px sans-serif!important;text-align:left!important;white-space:normal!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout button.expedition-close {position:static!important;width:28px!important;height:28px!important;min-height:28px!important;color:#74301d!important;font:bold 23px/26px sans-serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-body {display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important;gap:4px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-adventure-label {position:static!important;width:auto!important;height:auto!important;padding:0!important;background:none!important;clip-path:none!important;font:bold 12px/14px sans-serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-modes {position:static!important;width:100%!important;height:auto!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:38px 38px 38px!important;gap:3px!important;flex:0 0 120px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout button.expedition-mode {height:38px!important;display:flex!important;gap:4px!important;padding:4px!important;background:#b9915d!important;border:1px solid #75532e!important;border-radius:3px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-crest {width:30px!important;height:30px!important;max-width:30px!important;flex:0 0 30px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-copy {gap:2px!important;min-width:0!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-copy strong {font:bold 13px/14px Georgia,serif!important;white-space:normal!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-copy small {display:block!important;font:11px/12px sans-serif!important;white-space:normal!important;overflow:visible!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-check {font:bold 12px/14px sans-serif!important;padding:1px 3px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout button.expedition-boundless {position:static!important;width:100%!important;height:32px!important;min-height:32px!important;flex:0 0 32px!important;background:#405b3c!important;border:1px solid #725532!important;border-radius:3px!important;padding:3px 8px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-switch {width:34px!important;height:16px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-switch-state {font:12px/14px sans-serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-starting {position:static!important;width:100%!important;height:auto!important;flex:1 1 auto!important;display:flex!important;flex-direction:column!important;gap:4px!important;min-height:0!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-starting[hidden],
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout button.expedition-boundless[hidden] {display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout h3.expedition-map-heading {width:100%!important;height:18px!important;flex:0 0 18px!important;background:none!important;font:bold 14px/18px Georgia,serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-map-list {display:grid!important;grid-template-columns:1fr 1fr 1fr 1fr 1fr!important;grid-template-rows:none!important;grid-auto-rows:68px!important;align-content:start!important;gap:4px!important;flex:1 1 auto!important;padding:3px!important;overflow-y:auto!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout button.expedition-map {display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;width:100%!important;height:68px!important;min-height:68px!important;padding:2px!important;aspect-ratio:auto!important;color:#fff0ca!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-map .expedition-icon {width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important;flex:0 0 40px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-map .expedition-copy {position:static!important;clip-path:none!important;width:auto!important;height:auto!important;overflow:visible!important;white-space:normal!important;flex:0 0 auto!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-map .expedition-copy strong {font:bold 11px/12px sans-serif!important;text-align:center!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-map-selected {width:15px!important;height:15px!important;font:bold 12px/15px sans-serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-map-preview {flex:0 0 auto!important;min-height:32px!important;max-height:44px!important;padding:3px 6px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-map-name {font:bold 12px/13px sans-serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-map-detail {display:block!important;font:11px/13px sans-serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-footer {display:flex!important;flex-direction:column!important;gap:2px!important;flex:0 0 auto!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout .expedition-status {position:static!important;width:100%!important;font:11px/13px sans-serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout button.expedition-accept {position:static!important;width:100%!important;height:30px!important;min-height:30px!important;font:bold 16px/18px Georgia,serif!important;background:#315b3d!important;border:1px solid #76532d!important;border-radius:3px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-expedition-layout button.lobby-focus {outline:2px solid #ffcf43!important;outline-offset:-2px!important;}
+
+/* Single 720x480 explorer card. Move actions to a narrow right rail so the
+   portrait occupies the full height and exact horizontal center. */
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select {
+ display:grid!important;grid-template-columns:132px 1fr 132px!important;
+ grid-template-rows:30px minmax(0,1fr) auto!important;gap:5px!important;padding:8px 12px!important;
+ align-items:stretch!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select>h2 {
+ grid-column:1/-1!important;grid-row:1!important;margin:0!important;font: bold 24px/30px Georgia,serif!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select>.lobby-character-stage {
+ grid-column:2!important;grid-row:2!important;height:100%!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select>.lobby-character-stage canvas {
+ width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select>.lobby-explorer-cycle {
+ grid-column:1!important;grid-row:2!important;align-self:center!important;display:flex!important;flex-direction:column!important;gap:5px!important;width:100%!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .lobby-explorer-cycle>span {
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:58px!important;padding:5px!important;gap:4px!important;font:bold 15px/18px sans-serif!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .lobby-explorer-cycle>button {
+ width:60px!important;height:30px!important;min-height:30px!important;flex:0 0 30px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select>.handheld-explorer-actions {
+ grid-column:3!important;grid-row:2!important;align-self:center!important;display:flex!important;flex-direction:column!important;gap:7px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .handheld-explorer-actions>button {
+ width:100%!important;min-width:0!important;min-height:38px!important;height:auto!important;padding:5px 4px!important;margin:0!important;white-space:normal!important;font:bold 14px/16px sans-serif!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .lobby-character-stage button[data-turn] {
+ width:32px!important;top:52%!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .lobby-character-stage button[data-turn="-1"] {left:3px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .lobby-character-stage button[data-turn="1"] {right:3px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select>.lobby-error {
+ grid-column:1/-1!important;grid-row:3!important;margin:0!important;
+}
+
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .handheld-explorer-actions>button.lobby-focus,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .handheld-solo-picker.handheld-large-portrait.character-select .lobby-explorer-cycle>button.lobby-focus {
+ outline:2px solid #ffe08c!important;outline-offset:-2px!important;
+}
+
+/* The desktop HUD reserves 112px at top / 68px at bottom of #hero-overlays.
+   Use the whole native viewport only for an active solo ordinary loot chest. */
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays.handheld-loot-expanded {
+ top:0!important;bottom:0!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign {
+ display:flex!important;flex-direction:column!important;gap:6px!important;padding:10px!important;overflow:hidden!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign > header {
+ position:static!important;display:flex!important;flex-direction:column!important;justify-content:center!important;flex:0 0 44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;padding:1px 38px 4px 0!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .chest-menu-title {font:bold 19px/22px Georgia,serif!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign > .storage-containers {
+ display:flex!important;flex-direction:column!important;justify-content:center!important;flex:1 1 auto!important;height:auto!important;min-height:0!important;gap:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+}
+/* Both original inventories still exist; the active selection determines
+   which full grid is visible, including when D-pad crosses into the bag. */
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-container {
+ display:none!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;padding:5px!important;gap:4px!important;overflow:visible!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-container.active {display:flex!important;flex-direction:column!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign button.storage-container-heading {
+ flex:0 0 25px!important;min-height:25px!important;max-height:25px!important;height:25px!important;font:bold 14px/18px sans-serif!important;padding:2px 4px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-slots {
+ display:grid!important;grid-template-columns:36px 36px 36px 36px 36px 36px 36px 36px!important;grid-template-rows:36px 36px 36px!important;grid-auto-rows:36px!important;justify-content:center!important;align-content:start!important;gap:4px!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;overflow:visible!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-slots[data-container=pack] {grid-template-rows:36px 36px 36px 36px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-slots button {
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-height:36px!important;box-sizing:border-box!important;padding:2px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-slots canvas.item-icon {
+ width:29px!important;height:29px!important;max-width:29px!important;max-height:29px!important;flex:0 0 29px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-slots button.selected {outline:2px solid #ffe08c!important;outline-offset:-2px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-pages {height:22px!important;min-height:22px!important;flex:0 0 22px!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign > .chest-menu-footer {
+ position:static!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;padding:4px 0 0!important;gap:3px!important;overflow:visible!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-popup-actions button {
+ min-height:32px!important;height:32px!important;max-height:32px!important;font:bold 13px/16px sans-serif!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.handheld-loot-only.chest-redesign .storage-help {font:11px/14px sans-serif!important;white-space:normal!important;}
+
+/* Native solo conversation borrows the desktop HUD's reserved area. */
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays.handheld-dialogue-expanded {top:0!important;bottom:0!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-choices button,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-choices button {
+ min-height:38px!important;height:auto!important;max-height:none!important;font:600 15px/19px sans-serif!important;padding:7px 9px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-choices button small,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-choices button small {font:13px/16px sans-serif!important;white-space:normal!important;}
+html[data-wildbound-handheld="rg34xxsp"] #hero-overlays .hero-panel.universal-dialogue-panel .ud-footer,
+html[data-wildbound-handheld="rg34xxsp"] #lobby .universal-dialogue-panel .ud-footer {font:12px/15px sans-serif!important;white-space:normal!important;flex:0 0 auto!important;}
+
+/* H700 solo arcade play: keep native game pixels, remove decorative marquee,
+   retain every real control and footer label. Direct selectors and explicit
+   pixel geometry from the owner layout avoid unsupported :has()/cqw. */
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-marquee {display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-shell {
+ display:block!important;border:2px solid #273b40!important;padding:0!important;
+ overflow:visible!important;clip-path:none!important;box-shadow:none!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-race-stage {display:block!important;overflow:visible!important;padding:0!important;max-height:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-primary-board {padding:0!important;border:0!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-bezel {padding:2px!important;border:1px solid #4b5e60!important;clip-path:none!important;box-shadow:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-tube-frame {padding:1px!important;border:0!important;clip-path:none!important;box-shadow:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-crt {aspect-ratio:auto!important;border:0!important;border-radius:0!important;clip-path:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-glass {display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-game-screen {width:100%!important;height:100%!important;object-fit:contain!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-control-deck {
+ display:flex!important;align-items:center!important;justify-content:space-around!important;
+ min-height:0!important;padding:7px 6px 3px!important;gap:6px!important;border-width:1px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-joystick-column,
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-coin-column,
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-face-column {
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;flex-shrink:0!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-face-column[hidden],
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-duel-title-tools[hidden],
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-duel-touch2[hidden],
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-duel-attacks[hidden] {display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-joystick {width:50px!important;height:36px!important;min-height:36px!important;aspect-ratio:auto!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-coin {width:50px!important;height:29px!important;min-height:29px!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-face {width:36px!important;height:36px!important;min-height:36px!important;aspect-ratio:auto!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-control-caption {font-size:10px!important;line-height:11px!important;letter-spacing:0!important;text-align:center!important;white-space:normal!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-face-buttons {display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:auto!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-footer {
+ display:flex!important;flex-wrap:wrap!important;min-height:18px!important;padding:2px 5px!important;gap:4px!important;font-size:10px!important;line-height:12px!important;white-space:normal!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-footer .cab-hint {
+ flex:1 1 180px!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play .cab-save-status {font-size:10px!important;}
+/* Seven real attack targets in a single row, plus B/exit. Two-player
+   touch/versus remains in its original two-deck layout. */
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play[data-game="wilds-duel"] .cab-duel-attacks {
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:2px!important;width:auto!important;max-width:none!important;margin:0!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play[data-game="wilds-duel"] .cab-duel-attack {
+ width:30px!important;height:30px!important;min-height:30px!important;max-width:30px!important;flex-shrink:0!important;padding:1px!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play[data-game="wilds-duel"] .cab-duel-title-tools {display:none!important;}
+/* Keep the handheld's reversed pinball flipper labels and both targets,
+   without relying on :has() or display:contents for the control order. */
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play[data-game$="-pinball"][data-owner-device^="pad:"] .cab-face-secondary-column {order:0!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play[data-game$="-pinball"][data-owner-device^="pad:"] .cab-face-start-column {order:1!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-arcade-play[data-game$="-pinball"] .cab-face-exit-column {order:2!important;}
+/* Air Hockey owns its own native horizontal/vertical table. Keep both
+   score plates and all three real actions, drop only the decorative header. */
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-head {display:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-shell {
+ padding:2px!important;border:2px solid #273b40!important;gap:2px!important;clip-path:none!important;box-shadow:none!important;
+}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-frame {padding:1px!important;border:1px solid #4b5e60!important;clip-path:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-stage {aspect-ratio:auto!important;clip-path:none!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-table {width:100%!important;height:100%!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-small-button {min-height:30px!important;font-size:11px!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play .ah-deck {padding:0!important;gap:4px!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play[data-portrait="false"] .ah-scorebar {display:flex!important;gap:4px!important;}
+html[data-wildbound-handheld="rg34xxsp"] .handheld-air-hockey-play[data-portrait="false"] .ah-score {flex:1!important;}
+
+/* A landscape handheld chess dock is only 196px wide even at 720px screen
+   width. Put the result fields in separate rows instead of squeezing three
+   desktop columns beside Close. Keep the board and navigation unchanged. */
+html[data-wildbound-handheld="rg34xxsp"] #wildbound-chess[open]:not(.wb-endless-open) .wb-chess-result {
+  flex:1 1 0;min-width:0;
+  grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;
+  align-content:center;justify-items:center;row-gap:6px;column-gap:0;
+  padding:10px 7px;min-height:0;
+  text-align:center;overflow-wrap:break-word;
+}
+html[data-wildbound-handheld="rg34xxsp"] #wildbound-chess[open]:not(.wb-endless-open) .wb-chess-result > :is(strong,span,b) {
+  grid-column:1;grid-row:auto;min-width:0;width:100%;max-width:100%;box-sizing:border-box;text-align:center;
+}
+html[data-wildbound-handheld="rg34xxsp"] #wildbound-chess[open]:not(.wb-endless-open) .wb-chess-result strong {
+  font-size:18px;line-height:1.2;overflow-wrap:break-word;
+}
+html[data-wildbound-handheld="rg34xxsp"] #wildbound-chess[open]:not(.wb-endless-open) .wb-chess-result strong::before {
+  font-size:10px;margin-right:4px;vertical-align:1px;
+}
+html[data-wildbound-handheld="rg34xxsp"] #wildbound-chess[open]:not(.wb-endless-open) .wb-chess-result span {
+  font-size:12px;line-height:1.3;overflow-wrap:break-word;
+}
+html[data-wildbound-handheld="rg34xxsp"] #wildbound-chess[open]:not(.wb-endless-open) .wb-chess-result b {
+  font-size:21px;line-height:1.1;
+}
+html[data-wildbound-handheld="rg34xxsp"] #wildbound-chess[open]:not(.wb-endless-open) .wb-chess-result:not([hidden]) + .wb-chess-close {
+  flex:0 0 25px;align-self:flex-start;
+}
