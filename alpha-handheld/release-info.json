@@ -1,6 +1,6 @@
 {
   "edition": "handheld-web-alpha",
-  "version": "v0.1.19-candidate19",
+  "version": "v0.1.20-candidate20",
   "status": "integrated-source-qa-verified",
   "storageNamespace": "wildbound-handheld-alpha:",
   "browserStandardInput": true,
@@ -10,15 +10,30 @@
     720,
     480
   ],
-  "path": "alpha-handheld/releases/v0.1.19-candidate19/",
+  "path": "alpha-handheld/releases/v0.1.20-candidate20/",
   "stablePath": "alpha-handheld/",
   "sourceTreeSha256": "fe6cc0dd29c0ee0ba6b286768189efbf7bbf3667941e771faee55ce8b5272084",
-  "buildInput": "Exact Candidate19 native source locked to Alpha328. Canonical railway worker initialization and lazy exact Hogwarts ambience; hosted browser adapters retain the previous storage namespace and save behavior. Hosted delivery bundles the exact game source to reduce browser module requests; no game/save changes.",
-  "previousPublishedCommit": "7913db46f22d0340952d8df20f4138b9d028d0f6",
+  "buildInput": "Exact Candidate20 native source locked to Alpha329, cumulative Underhive, ecology, forge, lighting and arcade marquee updates; hosted adapters retain the same browser storage namespace and game save behavior.",
+  "previousPublishedCommit": "aaef0a93f536ca58b06689573a9c57f9d5ada7f3",
   "sourceTreeDigestMethod": "SHA-256 of sorted lines sha256<two spaces>path<LF> for every runtime file excluding HANDHELD-WEB-BUILD.json itself",
-  "nativeTargetManifestSha256": "b6cacaae87cde381a172ce304c76547e3f8d10f6f2ed26c483c05953d20edc81",
-  "nativeTargetFiles": 3725,
+  "nativeTargetManifestSha256": "2dfaee89416449be9edfbd248df3ed6d517b84c6607bea00afa26dee76831bd6",
+  "nativeTargetFiles": 3774,
   "nativeDownloads": [
+    {
+      "variant": "Candidate19-to-Candidate20-Final",
+      "status": "source-delta-qa-not-standalone-installer",
+      "url": "downloads/Wildbound-H700-Candidate19-to-Candidate20-Final-Delta.zip",
+      "bytes": 3386432,
+      "sha256": "7d7016f9978379f8a1e44440e959d2b86eb82e19b749b4e47b2cc883afd07418",
+      "baseline": "Exact Candidate19 source manifest",
+      "baselineManifestSha256": "b6cacaae87cde381a172ce304c76547e3f8d10f6f2ed26c483c05953d20edc81",
+      "targetManifestSha256": "2dfaee89416449be9edfbd248df3ed6d517b84c6607bea00afa26dee76831bd6",
+      "targetFiles": 3774,
+      "signed": false,
+      "changedPaths": 97
+    }
+  ],
+  "prerequisiteNativeDownloads": [
     {
       "variant": "Candidate16-to-Candidate19-Final",
       "status": "source-delta-qa-not-standalone-installer",
@@ -31,9 +46,7 @@
       "targetFiles": 3725,
       "signed": false,
       "changedPaths": 11
-    }
-  ],
-  "prerequisiteNativeDownloads": [
+    },
     {
       "variant": "Candidate16-to-Candidate18-Final",
       "status": "source-delta-qa-not-standalone-installer",
@@ -239,8 +252,9 @@
   },
   "nativeDownloadNote": "Checksum-pinned source deltas for exactly matching native baselines are optional QA downloads, not standalone device firmware; physical device performance/compatibility not certified.",
   "archive": {
-    "retainedPriorLiveRelease": "releases/v0.1.18-candidate18/",
+    "retainedPriorLiveRelease": "releases/v0.1.19-candidate19/",
     "olderVersionPaths": [
+      "releases/v0.1.18-candidate18/",
       "releases/v0.1.17-candidate17-web1/",
       "releases/v0.1.8-candidate8/",
       "releases/v0.1.17-candidate17/",
@@ -252,6 +266,7 @@
       "releases/v0.1.0-candidate2/"
     ],
     "olderExactHistoricalCommits": [
+      "7913db46f22d0340952d8df20f4138b9d028d0f6",
       "06216506043a0692907790206c70f09b92b187e7",
       "105aab26a76d0373ff6b0ae3924848b490200d32",
       "50380c30092353a71cf9525330e2d182aa96f944",
@@ -261,12 +276,8 @@
       "588739035bf5db1ccadd00693e3e87a1abee6654",
       "8f38fb6914c7a8032fa4b906df227aa25632c7b7",
       "18ed27289301abc52988937a8ae465b43df9f6c5"
-    ],
-    "unbundledDeliveryCommit": "0d145c11b02f68d602171c72a680130c806f5ea6",
-    "unbundledDeliveryPath": "exact Git source snapshot only"
+    ]
   },
-  "publicVersion": "Alpha 328 Handheld",
-  "gameVersion": "alphav0.328",
-  "delivery": "esbuild 0.28.2, Safari 16.4 ESM; verified game source remains exact at previous commit",
-  "unbundledSourceCommit": "0d145c11b02f68d602171c72a680130c806f5ea6"
+  "publicVersion": "Alpha 329 Handheld",
+  "gameVersion": "alphav0.329"
 }
