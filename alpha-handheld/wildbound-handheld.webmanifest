@@ -1,5 +1,5 @@
 {
-  "name": "Wildbound · Alpha 327 Handheld",
+  "name": "Wildbound \u00b7 Alpha 328 Handheld",
   "short_name": "Wildbound Handheld",
   "start_url": "./",
   "scope": "./",
@@ -9,7 +9,7 @@
   "background_color": "#142820",
   "icons": [
     {
-      "src": "releases/v0.1.18-candidate18/assets/wildbound-icon.png",
+      "src": "releases/v0.1.19-candidate19/assets/wildbound-icon.png",
       "sizes": "any",
       "type": "image/png"
     }
