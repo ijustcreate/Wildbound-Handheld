@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": "v0.1.18-candidate18",
-  "bytes": 458447891,
+  "version": "v0.1.19-candidate19",
+  "bytes": 458448843,
   "files": [
     {
       "path": "HANDHELD-WEB-BUILD.json",
-      "bytes": 13084,
-      "sha256": "4d11135b904c6b12bee44911624fe162966819d28522b9abe34806efac48414f"
+      "bytes": 13880,
+      "sha256": "7592c6e79718b11cebed298d8bdeac3f896d16070776420597bf2d031f4373b9"
     },
     {
       "path": "app.mjs",
-      "bytes": 33824848,
-      "sha256": "deda4fe9cc3992ab6496e1e5ee6969f0ab9ac9e825f0b1fd7b894df267f0c1b0"
+      "bytes": 33824988,
+      "sha256": "69a580366186098adad3ba1a1011382147653ea9894f4c65e2da42e96a4912ff"
     },
     {
       "path": "assets/ART_PIPELINE.md",
@@ -6156,7 +6156,7 @@
     {
       "path": "index.html",
       "bytes": 38384,
-      "sha256": "f0837c9472fb957a6ac62ae4ab7ae15978507280b00948a7ad9e8fb5b89682e3"
+      "sha256": "7d9d721fa4070d77112fb91f8b3755aad9aede46c8e483e030a3cea35d9269f1"
     },
     {
       "path": "src/action-feedback.mjs",
@@ -6376,7 +6376,7 @@
     {
       "path": "src/audio.mjs",
       "bytes": 42479,
-      "sha256": "460c1c88995f919d2f931cc9e9924dec57dd053b47653123980c151bc3d61017"
+      "sha256": "1f685c0e68cfb25e5790c20d4fcb4e828c53e403861283c028e63f8e14065d58"
     },
     {
       "path": "src/axolotl.mjs",
@@ -10355,8 +10355,8 @@
     },
     {
       "path": "src/hogwarts-audio.mjs",
-      "bytes": 6076,
-      "sha256": "ed02226bf08820b5e982705edad45b6f11f2439b25405dc5e106d9eefd891fa1"
+      "bytes": 6354,
+      "sha256": "927a4bed59da7e2983aa81565dd06539bd0bbd2b4e0d38e5fc2dd4b29d13fd29"
     },
     {
       "path": "src/hogwarts-balcony-companions.mjs",
@@ -13285,8 +13285,8 @@
     },
     {
       "path": "src/railway-stream-worker.mjs",
-      "bytes": 29760259,
-      "sha256": "c144cd5e99546e6ac30de7b58990714d31aa059d1cfb5dae8e5ccafdd49578dd"
+      "bytes": 29761916,
+      "sha256": "ef58cc7d7e937115d796578b55593f5cb77dd10f441990a90d234b2d2e7f31a5"
     },
     {
       "path": "src/railway-stream.mjs",
@@ -18265,8 +18265,8 @@
     },
     {
       "path": "src/wildbound-world-worker.mjs",
-      "bytes": 29110015,
-      "sha256": "bcac5dc7f342a505ed81aeb08bb7db5a75de0dab4e6fe2a2eb0015ba6002cbea"
+      "bytes": 29108096,
+      "sha256": "df4c870f46116b74921c2211b7092a0ad54d2702e29ff5f58e2c337ef7f11bc1"
     },
     {
       "path": "src/wildbound.css",
@@ -18371,7 +18371,7 @@
     {
       "path": "src/world-ambience.mjs",
       "bytes": 5410,
-      "sha256": "af9f061ea3b7016fab248c18fcdb2f06abbbfca2e4506601ee257ef86561ec3c"
+      "sha256": "3be82f1075a72eab93661cdb676e239052db6ff2da1fef0ba7936ccfd621effb"
     },
     {
       "path": "src/world-authoring-runtime.mjs",
