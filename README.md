@@ -10,13 +10,13 @@
 
 **[Play Alpha 326 Handheld](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/)** · [Regular Web Alpha 326](https://ijustcreate.github.io/Wildbound/alpha/) · [Main Wildbound repository](https://github.com/ijustcreate/Wildbound)
 
-Alpha 326 Handheld is the dedicated 720 × 480 browser edition (immutable release v0.1.17-candidate17). The regular and handheld editions now display the same Alpha 326 game revision and retain their separate local saves.
+Alpha 326 Handheld is the dedicated 720 × 480 browser edition (immutable release v0.1.17-candidate17-web1). The regular and handheld editions now display the same Alpha 326 game revision and retain their separate local saves.
 
 This cumulative test includes expanded arcade maps and encounters, more responsive Wilds Duel with Modern and Classic controls, improved cabinet layout, opt-in pixel material/lighting and water quality, dynamic ocean swell, improved portrait controls, and refinements to the Forbidden Forest and Floo experience.
 
 The handheld build is tuned for the small display, not a performance promise on every device. Physical ROCKNIX/RetSurf compatibility and FPS remain unverified. The [native QA downloads](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/downloads/) retain exact checksum-pinned prerequisite archives, and [release metadata](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/release-info.json) identifies the current browser/native source target.
 
-The previous [candidate8 browser release](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/releases/v0.1.8-candidate8/) remains playable as a fallback. [Candidate7 archive](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/releases/v0.1.7-candidate7/) links to its [immutable historical source](https://github.com/ijustcreate/Wildbound-Handheld/tree/e7a2d715a7ef121fc1beb51515baaee2d643526b/alpha-handheld/releases/v0.1.7-candidate7). Earlier release histories and native downloads remain in Git; older full hosted trees are rotated from the active Pages artifact to manage its size.
+The previous [candidate8 browser release](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/releases/v0.1.8-candidate8/) remains available as a fallback. [Candidate7 archive](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/releases/v0.1.7-candidate7/) links to its [immutable historical source](https://github.com/ijustcreate/Wildbound-Handheld/tree/e7a2d715a7ef121fc1beb51515baaee2d643526b/alpha-handheld/releases/v0.1.7-candidate7). Earlier release histories and native downloads remain in Git; older full hosted trees are rotated from the active Pages artifact to manage its size.
 
 ## About Wildbound
 

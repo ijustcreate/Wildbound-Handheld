@@ -1,6 +1,6 @@
 {
   "edition": "handheld-web-alpha",
-  "version": "v0.1.17-candidate17",
+  "version": "v0.1.17-candidate17-web1",
   "status": "integrated-source-qa-verified",
   "storageNamespace": "wildbound-handheld-alpha:",
   "browserStandardInput": true,
@@ -10,10 +10,10 @@
     720,
     480
   ],
-  "path": "alpha-handheld/releases/v0.1.17-candidate17/",
+  "path": "alpha-handheld/releases/v0.1.17-candidate17-web1/",
   "stablePath": "alpha-handheld/",
-  "sourceTreeSha256": "2c945550947a636f99ae1c43af57c919de0496c2872b31bd0c7013d11153fc97",
-  "buildInput": "Exact candidate8 hosted adapters and Alpha 326 native Candidate17 source, target manifest 26eafaf839820545dacf2b3b1dc077239da4824538bb61bf3e6e3e27b68fee0d. Actual paired source QA; physical H700 performance not certified.",
+  "sourceTreeSha256": "fb3efe0ed86412ebf4d32647467ef52414947622be53f7947f7afbf564623f9f",
+  "buildInput": "Exact candidate8 hosted adapters and Alpha 326 native Candidate17 source, target manifest 26eafaf839820545dacf2b3b1dc077239da4824538bb61bf3e6e3e27b68fee0d. Actual paired source QA; physical H700 performance not certified. Hosted delivery bundles the exact game source to reduce browser module requests; no game/save changes.",
   "previousPublishedCommit": "105aab26a76d0373ff6b0ae3924848b490200d32",
   "sourceTreeDigestMethod": "SHA-256 of sorted lines sha256<two spaces>path<LF> for every runtime file excluding HANDHELD-WEB-BUILD.json itself",
   "nativeTargetManifestSha256": "26eafaf839820545dacf2b3b1dc077239da4824538bb61bf3e6e3e27b68fee0d",
@@ -229,8 +229,12 @@
       "588739035bf5db1ccadd00693e3e87a1abee6654",
       "8f38fb6914c7a8032fa4b906df227aa25632c7b7",
       "18ed27289301abc52988937a8ae465b43df9f6c5"
-    ]
+    ],
+    "unbundledDeliveryCommit": "50380c30092353a71cf9525330e2d182aa96f944",
+    "unbundledDeliveryPath": "releases/v0.1.17-candidate17/"
   },
   "publicVersion": "Alpha 326 Handheld",
-  "gameVersion": "alphav0.326"
+  "gameVersion": "alphav0.326",
+  "delivery": "esbuild 0.28.2, Safari 16.4 ESM; verified game source remains exact at previous commit",
+  "unbundledSourceCommit": "50380c30092353a71cf9525330e2d182aa96f944"
 }

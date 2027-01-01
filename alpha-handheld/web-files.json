@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": "v0.1.17-candidate17",
-  "bytes": 364015913,
+  "version": "v0.1.17-candidate17-web1",
+  "bytes": 450950572,
   "files": [
     {
       "path": "HANDHELD-WEB-BUILD.json",
-      "bytes": 11908,
-      "sha256": "cbe7e780ea4fc54740dda631e58a94e31b46d557e7f47c6ca27fcc4c4e7241f4"
+      "bytes": 12333,
+      "sha256": "2db159fa2cc1e99a8758a78431861c466fee35b99ef15a4621bfef5033e20c6e"
     },
     {
       "path": "app.mjs",
-      "bytes": 202783,
-      "sha256": "9d344cbf10ae2fa757a250190e8bdb6c40985f76aec4bf363207836725ca082d"
+      "bytes": 31952857,
+      "sha256": "5a57b338d394766f84da78e3a2c938a327f6f01b9a9f8067f6f26fbe378395d8"
     },
     {
       "path": "assets/ART_PIPELINE.md",
@@ -6155,8 +6155,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 38486,
-      "sha256": "d3d700645d7b07d48d01b53cb978dd307fa2c5dd2b4da622b71a03427a367689"
+      "bytes": 38389,
+      "sha256": "73d9a5a41a77015aef58a79e672a7f45b322e2ff7cae8cf43e51af0019d01c35"
     },
     {
       "path": "src/action-feedback.mjs",
@@ -10180,8 +10180,8 @@
     },
     {
       "path": "src/handheld-web-storage.js",
-      "bytes": 2024,
-      "sha256": "b60f2accaadc90d179f0204fd541215ef0dc50542fc2f200471ef5ab6a697d60"
+      "bytes": 2034,
+      "sha256": "81b66be5653fd1112f4369189afd8873cffa1f97f706d1a0a400022e1c82718c"
     },
     {
       "path": "src/handheld.css",
@@ -13280,8 +13280,8 @@
     },
     {
       "path": "src/railway-stream-worker.mjs",
-      "bytes": 8136,
-      "sha256": "6fe6380c04c27c4a81ed6f4ec50924180dbe88d1b0ebcd26991b8a1ce42bc6d6"
+      "bytes": 27888302,
+      "sha256": "1c439f32437595927b1ead1c54bcdd49dcf494369f5918a53784d68b2a161f45"
     },
     {
       "path": "src/railway-stream.mjs",
@@ -18115,8 +18115,8 @@
     },
     {
       "path": "src/wildbound-chess-worker.mjs",
-      "bytes": 192,
-      "sha256": "2fe96edfc740c84e16ff9c3e9e152adf903f4d44e8c312a2bcb322636926476d"
+      "bytes": 4413,
+      "sha256": "d27f16cff76e33f8cfc23c4331cd23908f69214d7ac8fe8e41008a0266f69e39"
     },
     {
       "path": "src/wildbound-chess.css",
@@ -18260,13 +18260,13 @@
     },
     {
       "path": "src/wildbound-world-worker.mjs",
-      "bytes": 233,
-      "sha256": "cc52c2296fdf6f1e4362a4bfbe29d64a45b274098c1ea71524633be5509c166d"
+      "bytes": 27238054,
+      "sha256": "ca8ac54ee4e76956e84c55849bbd0231b167f3a0bfeba6d1edc698eb32d93b3b"
     },
     {
       "path": "src/wildbound.css",
-      "bytes": 986977,
-      "sha256": "d764d2dc992c022c949e1f32f6cf492547c7d04f108ffc85611ae29850c08306"
+      "bytes": 1049016,
+      "sha256": "984218dff318b258a2a30157abb774fef090028446204a50ada2b8718b40fe3e"
     },
     {
       "path": "src/wing-flight.mjs",

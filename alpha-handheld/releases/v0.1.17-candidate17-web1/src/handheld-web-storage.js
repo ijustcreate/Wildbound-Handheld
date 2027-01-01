@@ -3,7 +3,7 @@
 (()=>{
  const prefix='wildbound-handheld-alpha:';
  const host=String(location.hostname||'').toLowerCase(),path=String(location.pathname||'');
- const exactPath=/^\/Wildbound-Handheld\/alpha-handheld\/(?:index\.html|releases\/v[0-9]+\.[0-9]+\.[0-9]+-candidate[0-9]+\/(?:index\.html)?)?$/.test(path);
+ const exactPath=/^\/Wildbound-Handheld\/alpha-handheld\/(?:index\.html|releases\/v[0-9]+\.[0-9]+\.[0-9]+-candidate[0-9]+(?:-web1)?\/(?:index\.html)?)?$/.test(path);
  const publicPath=location.protocol==='https:'&&host==='ijustcreate.github.io'&&exactPath;
  const loopback=location.protocol==='http:'&&(host==='localhost'||host==='127.0.0.1')&&exactPath&&new URLSearchParams(location.search).get('handheldQA')==='1';
  const allowed=publicPath||loopback;
