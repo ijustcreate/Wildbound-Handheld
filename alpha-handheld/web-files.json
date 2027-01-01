@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": "v0.1.17-candidate17-web1",
-  "bytes": 450950572,
+  "version": "v0.1.18-candidate18",
+  "bytes": 458447891,
   "files": [
     {
       "path": "HANDHELD-WEB-BUILD.json",
-      "bytes": 12333,
-      "sha256": "2db159fa2cc1e99a8758a78431861c466fee35b99ef15a4621bfef5033e20c6e"
+      "bytes": 13084,
+      "sha256": "4d11135b904c6b12bee44911624fe162966819d28522b9abe34806efac48414f"
     },
     {
       "path": "app.mjs",
-      "bytes": 31952857,
-      "sha256": "5a57b338d394766f84da78e3a2c938a327f6f01b9a9f8067f6f26fbe378395d8"
+      "bytes": 33824848,
+      "sha256": "deda4fe9cc3992ab6496e1e5ee6969f0ab9ac9e825f0b1fd7b894df267f0c1b0"
     },
     {
       "path": "assets/ART_PIPELINE.md",
@@ -6155,8 +6155,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 38389,
-      "sha256": "73d9a5a41a77015aef58a79e672a7f45b322e2ff7cae8cf43e51af0019d01c35"
+      "bytes": 38384,
+      "sha256": "f0837c9472fb957a6ac62ae4ab7ae15978507280b00948a7ad9e8fb5b89682e3"
     },
     {
       "path": "src/action-feedback.mjs",
@@ -9415,8 +9415,8 @@
     },
     {
       "path": "src/felix-arcade-wilds-duel-competitive-render.mjs",
-      "bytes": 6718,
-      "sha256": "44c76a53a0ef896c260dcc8ca128fb97f926fb7b3cfb06f3d61035db537a0056"
+      "bytes": 8286,
+      "sha256": "0daaba22568baabe7de39e8979d5edb97411e233c986b04771fb6624c72aed7b"
     },
     {
       "path": "src/felix-arcade-wilds-duel-controls.mjs",
@@ -9434,14 +9434,19 @@
       "sha256": "2a9437e42b8f0c0755c92e496a679e26a123da1591cd3cbad5541caa6fef6a0b"
     },
     {
+      "path": "src/felix-arcade-wilds-duel-locomotion-data.mjs",
+      "bytes": 1879111,
+      "sha256": "4bae3753044a49ad29d792b1ce93698630ea21c706ac06173beef838b0fdf272"
+    },
+    {
       "path": "src/felix-arcade-wilds-duel-profiles.mjs",
       "bytes": 1262,
       "sha256": "b9be1b4b7398523232d729013ed2c38dc1b13dc14f3858c772f2668ef82ccccb"
     },
     {
       "path": "src/felix-arcade-wilds-duel.mjs",
-      "bytes": 49578,
-      "sha256": "5eff76fa8f59b7a1dcd7f5796cec26787495a18862626c1b219ec01a2bae23cf"
+      "bytes": 49573,
+      "sha256": "9a05c37c4509fc71e0e7f5309263dd3f452e2b7df69387769c6418347a47b8b3"
     },
     {
       "path": "src/fern-art.mjs",
@@ -10180,8 +10185,8 @@
     },
     {
       "path": "src/handheld-web-storage.js",
-      "bytes": 2034,
-      "sha256": "81b66be5653fd1112f4369189afd8873cffa1f97f706d1a0a400022e1c82718c"
+      "bytes": 2024,
+      "sha256": "b60f2accaadc90d179f0204fd541215ef0dc50542fc2f200471ef5ab6a697d60"
     },
     {
       "path": "src/handheld.css",
@@ -13280,8 +13285,8 @@
     },
     {
       "path": "src/railway-stream-worker.mjs",
-      "bytes": 27888302,
-      "sha256": "1c439f32437595927b1ead1c54bcdd49dcf494369f5918a53784d68b2a161f45"
+      "bytes": 29760259,
+      "sha256": "c144cd5e99546e6ac30de7b58990714d31aa059d1cfb5dae8e5ccafdd49578dd"
     },
     {
       "path": "src/railway-stream.mjs",
@@ -18260,8 +18265,8 @@
     },
     {
       "path": "src/wildbound-world-worker.mjs",
-      "bytes": 27238054,
-      "sha256": "ca8ac54ee4e76956e84c55849bbd0231b167f3a0bfeba6d1edc698eb32d93b3b"
+      "bytes": 29110015,
+      "sha256": "bcac5dc7f342a505ed81aeb08bb7db5a75de0dab4e6fe2a2eb0015ba6002cbea"
     },
     {
       "path": "src/wildbound.css",
