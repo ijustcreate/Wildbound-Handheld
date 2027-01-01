@@ -1,6 +1,6 @@
 {
   "edition": "handheld-web-alpha",
-  "version": "v0.1.21-candidate21",
+  "version": "v0.1.22-candidate22",
   "status": "integrated-source-qa-verified",
   "storageNamespace": "wildbound-handheld-alpha:",
   "browserStandardInput": true,
@@ -10,14 +10,14 @@
     720,
     480
   ],
-  "path": "alpha-handheld/releases/v0.1.21-candidate21/",
+  "path": "alpha-handheld/releases/v0.1.22-candidate22/",
   "stablePath": "alpha-handheld/",
-  "sourceTreeSha256": "ef5558eabca45ff23077e2b94b241f85cc292cc55899d5314be59c6baf5fd895",
-  "buildInput": "Exact Candidate21 native source locked to Alpha331, creature and boss quality, habitat and exploration, normal/stressed railway streaming; hosted adapters retain the same browser storage namespace and game save behavior. Hosted delivery bundles the exact game source to reduce browser module requests; no game/save changes.",
-  "previousPublishedCommit": "dafdfbe77e034b1384ed5e8342315c0df5f4e88f",
+  "sourceTreeSha256": "ecfaf25849b9cfd413d91882108c68efc1aa45f1344e4cc08c1c3aeeca4c8e46",
+  "buildInput": "Exact Candidate22 native source locked to Alpha332; cumulative environment, graphics, performance, cave/hive/guild and boss work. Hosted adapters retain browser storage and game save behavior.",
+  "previousPublishedCommit": "cbb2ee4db160e991eb910807918290e63cf725c5",
   "sourceTreeDigestMethod": "SHA-256 of sorted lines sha256<two spaces>path<LF> for every runtime file excluding HANDHELD-WEB-BUILD.json itself",
-  "nativeTargetManifestSha256": "b856cb7b2bedae8b744cedafae92e476642056edf19b6d8a0e8c2a7ea1167e35",
-  "nativeTargetFiles": 3782,
+  "nativeTargetManifestSha256": "476afd36426578a7dbcdb381d45a0816dc69831d21f2e54e55f07a2be4988ffe",
+  "nativeTargetFiles": 3852,
   "nativeDownloads": [
     {
       "variant": "Candidate20-to-Candidate21-Final",
@@ -291,12 +291,8 @@
       "588739035bf5db1ccadd00693e3e87a1abee6654",
       "8f38fb6914c7a8032fa4b906df227aa25632c7b7",
       "18ed27289301abc52988937a8ae465b43df9f6c5"
-    ],
-    "unbundledDeliveryCommit": "13c4a65eccaf489c8c3392703873b9df76536f40",
-    "unbundledDeliveryPath": "exact Git source snapshot only"
+    ]
   },
   "publicVersion": "Alpha 331 Handheld",
-  "gameVersion": "alphav0.331",
-  "delivery": "esbuild 0.28.2, Safari 16.4 ESM; verified game source remains exact at previous commit",
-  "unbundledSourceCommit": "13c4a65eccaf489c8c3392703873b9df76536f40"
+  "gameVersion": "alphav0.331"
 }

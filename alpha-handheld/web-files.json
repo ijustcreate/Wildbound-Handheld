@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": "v0.1.21-candidate21",
-  "bytes": 460047642,
+  "version": "v0.1.22-candidate22",
+  "bytes": 373552460,
   "files": [
     {
       "path": "HANDHELD-WEB-BUILD.json",
-      "bytes": 15363,
-      "sha256": "fd94d211588b3541660439f6f29e7e8dbd575f3107111f71c42a14f721482486"
+      "bytes": 14919,
+      "sha256": "a0eb8b41d6a23dfe6f518aa95f7ddd8c082eb82e91183c17b0e458e924e369a7"
     },
     {
       "path": "app.mjs",
-      "bytes": 34027700,
-      "sha256": "57b5cd074c1b65ce964d76c2c0fa33812048d96d7587e4786104751d7577cdf7"
+      "bytes": 203980,
+      "sha256": "346a9db19b1732a5ff881cd06ef9098abc4b3b76d7365c34ddffa189fd96dcad"
     },
     {
       "path": "assets/ART_PIPELINE.md",
@@ -754,6 +754,126 @@
       "sha256": "6cfb773f76b4f75fbcc53b4c3bc61ebefc1668ab63226e9598d39ea3cc2eee98"
     },
     {
+      "path": "assets/felix-arcade/marquees/approved/air-hockey.png",
+      "bytes": 131985,
+      "sha256": "a23fd8645204cf34a7e8170538a1a29b6adb23191cc2d8abb5118b68684fcd8e"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/arcade-chess.png",
+      "bytes": 105619,
+      "sha256": "eaafea5b1c308773a19abcdeb4d38e79ec10562f727b5cdd45ada121c0fe4958"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/broomstick-rally.png",
+      "bytes": 143760,
+      "sha256": "3ccd7b12bf95312731493b2e7a11eb7581d75d6973c0ef7a389eb49de32af92f"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/bubble-burrow.png",
+      "bytes": 144606,
+      "sha256": "bf507eceed1496ce91ce9f5e3436c0ef3b97971eb53189a5c6b9b9bbe8329063"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/burrow-blitz.png",
+      "bytes": 122389,
+      "sha256": "6e61f27668b0a6984a1ba05af1680ee3391628fb5814d19e711e9b7bd7f6d421"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/crystal-stack.png",
+      "bytes": 142887,
+      "sha256": "618f7ad4972e38bae2ab39b1d17a3a29ca0d81bd13e30aec0bbcb1bfc462d060"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/dragon-riders.png",
+      "bytes": 133306,
+      "sha256": "0eb858fabaf92f56a3cdf61cdc31ccefd4528fbcd489cb140b135a763e14b012"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/ember-vanguard.png",
+      "bytes": 134605,
+      "sha256": "09cf524b99c06692ab364d870c1bc2ed27ea32f4a9231539fb5edcae45876e0c"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/felix-arcade.png",
+      "bytes": 123355,
+      "sha256": "f1b3c6a8ceba863857263e4521c04a1932419cdf4cb6f12fd1c65e612730f037"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/frog-crossing.png",
+      "bytes": 133710,
+      "sha256": "2ba80ae0d2727c5fe282b552a36fd73f809275cc1e72e504775c16857025692c"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/ghost-maze.png",
+      "bytes": 104168,
+      "sha256": "e81285fd881dc104323b560c681841f7b42379645e639e7ee81193e6c7b3c6d0"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/ironwood-siege.png",
+      "bytes": 141575,
+      "sha256": "c6fce6ba36c611141f14707ac526479c46c372d563d6b291c27768830a2aaba0"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/jungle-temple-pinball.png",
+      "bytes": 151095,
+      "sha256": "16b15ee6d20010a17e1bd8e2196730924db9ef59869063b6e9e40e5c56b473eb"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/legendary-frontier.png",
+      "bytes": 139285,
+      "sha256": "88843551e6cd3e1ec8f520a462ecd7bf9c94fd7a1bae57134aeb8c12f00faeee"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/midnight-hunt.png",
+      "bytes": 129481,
+      "sha256": "59c08e452b5465dacf874f4198be7912d4fa557171293768e5325efd56414ea7"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/prize-claw.png",
+      "bytes": 118686,
+      "sha256": "ab45d8e65cd0baebca7742d35b64d4bd8db87c57a8466bff23c419d72712ffdf"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/skee-ball.png",
+      "bytes": 134656,
+      "sha256": "9dcfc99634788e80d0fbda9b30e060513a253a055c302674fc47e1f9818f1e1e"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/sky-squadron.png",
+      "bytes": 130166,
+      "sha256": "a14008828aa607633ddc7784535d93cb644d506d69a47e7bae70123717ea5adc"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/star-runner.png",
+      "bytes": 124731,
+      "sha256": "5e81a90ccfdcf486f03a997222678b5f516a5699dde89aa399c84b1c3dee5eb8"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/underhold.png",
+      "bytes": 147747,
+      "sha256": "ee8614e2a0a9bdd07701c30f466f0d1ffbd68d89a8bef7c2d30608c73866716c"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/wildbound-arcade.png",
+      "bytes": 141775,
+      "sha256": "3b87066c4e6f16df8f9615cefb32f960e0e2db9129388cdc913c95ba6515d7d6"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/wildbound-rally.png",
+      "bytes": 132993,
+      "sha256": "fbefffa6a2a8e30266b43f40568c7be9ba32e33702121e057aa877845c9a1387"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/wilds-duel.png",
+      "bytes": 128043,
+      "sha256": "d9b374e54b94bfab82103ad4b09cd5a4204ddad5b2cd762a028ea97851fc2682"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/approved/wildwest-pinball.png",
+      "bytes": 122060,
+      "sha256": "438da0570ef53d2e43d7d43acbb8a134c839193b5ea9ad4995f81b5547b8d64f"
+    },
+    {
       "path": "assets/felix-arcade/marquees/arcade-chess.png",
       "bytes": 7839,
       "sha256": "0643ef35b96af8caf571680e704fb5399cab959ea7ddb604630a13cd458cbe65"
@@ -837,111 +957,6 @@
       "path": "assets/felix-arcade/marquees/underhold.png",
       "bytes": 8787,
       "sha256": "75c2d98da537ba1b7b0840e7eae151073902e0cf3a5a2b34d06dee7562369b1e"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/air-hockey.png",
-      "bytes": 15219,
-      "sha256": "d4d1c0b6f84b246d131d738fc4e8559667702bb91096333b7c415ec94ce44759"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/arcade-chess.png",
-      "bytes": 20082,
-      "sha256": "c0a12a82c62b025dc5dc47d5637d28d0054167969fbc2fa7c88d05b9858daf7c"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/broomstick-rally.png",
-      "bytes": 27889,
-      "sha256": "f73fde3383ca91d73199fa462aa270a35fe81ef6dd40580aea49cc27078ea9b9"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/bubble-burrow.png",
-      "bytes": 27108,
-      "sha256": "6acd8b69b992f3885b4ee05ce9439363f80c18eb386fcbeffd2cd8608e981203"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/burrow-blitz.png",
-      "bytes": 23491,
-      "sha256": "0384ab407a8d27c848ac6e8e3d3de54feec5ca5ae4190440fc1ee1813bb14ce5"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/crystal-stack.png",
-      "bytes": 21522,
-      "sha256": "8920090d225f3ddda371cc909e7f863f294044b0db84ecd37e0cbee7fa67c1f3"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/dragon-riders.png",
-      "bytes": 25793,
-      "sha256": "236ff7bd0efcb28a9ab0504aae30975a8b29bab734893a6290ec174b29ca9bb7"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/ember-vanguard.png",
-      "bytes": 21294,
-      "sha256": "601bf862600f844a063f878cd3f8c3a45437a2bfe22b97930d2c17865ac8546a"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/frog-crossing.png",
-      "bytes": 22074,
-      "sha256": "9945de6ee234e4ad00ac28f5277233a71500d33fbaf95004aab5d45b4cace988"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/ghost-maze.png",
-      "bytes": 21554,
-      "sha256": "5c056e73b4545c89375b77da8cee6dfbfee599daf34329c918fe94cfe0ee499f"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/ironwood-siege.png",
-      "bytes": 20841,
-      "sha256": "8e9b2d55410dc4ccb34196d882316084a008b9a4a14b410dd608e69d03c3848e"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/jungle-temple-pinball.png",
-      "bytes": 28179,
-      "sha256": "5702df6fffd23a60460c95484266d90ae92782c4eedb44c654081d3288be89ac"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/legendary-frontier.png",
-      "bytes": 22357,
-      "sha256": "7b89b1c863476cdd721ee4c8c2a22a7a892e0f32495ae89887b0313dd3e21e75"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/midnight-hunt.png",
-      "bytes": 20443,
-      "sha256": "a6fe716611372e16e26662c4693058553b7c4cf460508bbf920909370552a463"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/prize-claw.png",
-      "bytes": 17659,
-      "sha256": "fc3b9e0b9d103c139ed20773e704ac99fac2225fc5ba0b4047e280d0ebbf00a0"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/sky-squadron.png",
-      "bytes": 26166,
-      "sha256": "ea94ffb617ebbfda47e47e309f33a4ed8b354d1021cf922fa531646be6df2cf1"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/star-runner.png",
-      "bytes": 22583,
-      "sha256": "618f772db4d7b54ac5c71aefb660bceb8c8d0b33fdd265c6e3372321d9d5e23b"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/underhold.png",
-      "bytes": 23170,
-      "sha256": "27b757cea3d9e98ef0a370fc6acdeb2b5ae71d9c6f7e7dfedbcf92d649cf9e26"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/wildbound-rally.png",
-      "bytes": 24184,
-      "sha256": "06d895ceabd348a89f2f2c49c44c5d75f99c5d444209d04e0f198a2eb71d0164"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/wilds-duel.png",
-      "bytes": 28862,
-      "sha256": "5c154640caabf5a8852a2388db16747cc509d690058533488358552fae6cfadd"
-    },
-    {
-      "path": "assets/felix-arcade/marquees/wide-compact/wildwest-pinball.png",
-      "bytes": 22269,
-      "sha256": "01c9c89ba5d2f0d6bc8569051c48653e77cb8101edf10e7203858a0bed342701"
     },
     {
       "path": "assets/felix-arcade/marquees/wide/air-hockey.png",
@@ -1047,6 +1062,111 @@
       "path": "assets/felix-arcade/marquees/wide/wildwest-pinball.png",
       "bytes": 13628,
       "sha256": "a4b5ce96d3a2e49cbc0d79f957f87e041a5d836311cb8ae2db035b8d83fdac53"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/air-hockey.png",
+      "bytes": 15219,
+      "sha256": "d4d1c0b6f84b246d131d738fc4e8559667702bb91096333b7c415ec94ce44759"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/arcade-chess.png",
+      "bytes": 20082,
+      "sha256": "c0a12a82c62b025dc5dc47d5637d28d0054167969fbc2fa7c88d05b9858daf7c"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/broomstick-rally.png",
+      "bytes": 27889,
+      "sha256": "f73fde3383ca91d73199fa462aa270a35fe81ef6dd40580aea49cc27078ea9b9"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/bubble-burrow.png",
+      "bytes": 27108,
+      "sha256": "6acd8b69b992f3885b4ee05ce9439363f80c18eb386fcbeffd2cd8608e981203"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/burrow-blitz.png",
+      "bytes": 23491,
+      "sha256": "0384ab407a8d27c848ac6e8e3d3de54feec5ca5ae4190440fc1ee1813bb14ce5"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/crystal-stack.png",
+      "bytes": 21522,
+      "sha256": "8920090d225f3ddda371cc909e7f863f294044b0db84ecd37e0cbee7fa67c1f3"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/dragon-riders.png",
+      "bytes": 25793,
+      "sha256": "236ff7bd0efcb28a9ab0504aae30975a8b29bab734893a6290ec174b29ca9bb7"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/ember-vanguard.png",
+      "bytes": 21294,
+      "sha256": "601bf862600f844a063f878cd3f8c3a45437a2bfe22b97930d2c17865ac8546a"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/frog-crossing.png",
+      "bytes": 22074,
+      "sha256": "9945de6ee234e4ad00ac28f5277233a71500d33fbaf95004aab5d45b4cace988"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/ghost-maze.png",
+      "bytes": 21554,
+      "sha256": "5c056e73b4545c89375b77da8cee6dfbfee599daf34329c918fe94cfe0ee499f"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/ironwood-siege.png",
+      "bytes": 20841,
+      "sha256": "8e9b2d55410dc4ccb34196d882316084a008b9a4a14b410dd608e69d03c3848e"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/jungle-temple-pinball.png",
+      "bytes": 28179,
+      "sha256": "5702df6fffd23a60460c95484266d90ae92782c4eedb44c654081d3288be89ac"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/legendary-frontier.png",
+      "bytes": 22357,
+      "sha256": "7b89b1c863476cdd721ee4c8c2a22a7a892e0f32495ae89887b0313dd3e21e75"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/midnight-hunt.png",
+      "bytes": 20443,
+      "sha256": "a6fe716611372e16e26662c4693058553b7c4cf460508bbf920909370552a463"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/prize-claw.png",
+      "bytes": 17659,
+      "sha256": "fc3b9e0b9d103c139ed20773e704ac99fac2225fc5ba0b4047e280d0ebbf00a0"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/sky-squadron.png",
+      "bytes": 26166,
+      "sha256": "ea94ffb617ebbfda47e47e309f33a4ed8b354d1021cf922fa531646be6df2cf1"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/star-runner.png",
+      "bytes": 22583,
+      "sha256": "618f772db4d7b54ac5c71aefb660bceb8c8d0b33fdd265c6e3372321d9d5e23b"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/underhold.png",
+      "bytes": 23170,
+      "sha256": "27b757cea3d9e98ef0a370fc6acdeb2b5ae71d9c6f7e7dfedbcf92d649cf9e26"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/wildbound-rally.png",
+      "bytes": 24184,
+      "sha256": "06d895ceabd348a89f2f2c49c44c5d75f99c5d444209d04e0f198a2eb71d0164"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/wilds-duel.png",
+      "bytes": 28862,
+      "sha256": "5c154640caabf5a8852a2388db16747cc509d690058533488358552fae6cfadd"
+    },
+    {
+      "path": "assets/felix-arcade/marquees/wide-compact/wildwest-pinball.png",
+      "bytes": 22269,
+      "sha256": "01c9c89ba5d2f0d6bc8569051c48653e77cb8101edf10e7203858a0bed342701"
     },
     {
       "path": "assets/felix-arcade/marquees/wildbound-rally.png",
@@ -1254,6 +1374,11 @@
       "sha256": "f2fec22f3f9f6ba4249303b1e30570efb3b5091eb8346e59d2d8552d7ce21221"
     },
     {
+      "path": "assets/greyhaven/drawbridge-slices.png",
+      "bytes": 21496,
+      "sha256": "2bfac20386fd163d6feee8e6e9710c9ffa7091daab51a57fae015aef62d89e57"
+    },
+    {
       "path": "assets/greyhaven-stacks/barrel.png",
       "bytes": 3448,
       "sha256": "8c8522b9c98192bab38930ce26e28bfda3ce10eceb697d071cbe983097398a45"
@@ -1262,11 +1387,6 @@
       "path": "assets/greyhaven-stacks/crate.png",
       "bytes": 3625,
       "sha256": "c7a5af52ef987f3113569996dbf1f41756e90249ebe3e20243b12a18bfb2e07a"
-    },
-    {
-      "path": "assets/greyhaven/drawbridge-slices.png",
-      "bytes": 21496,
-      "sha256": "2bfac20386fd163d6feee8e6e9710c9ffa7091daab51a57fae015aef62d89e57"
     },
     {
       "path": "assets/humanoid-hd/README.md",
@@ -5819,6 +5939,86 @@
       "sha256": "699c4c3f6d82eb821e61349e4b584b366801f63cbbb99a6cd848def98c4ae7a8"
     },
     {
+      "path": "assets/ui/canopy-chess-spring-frame.png",
+      "bytes": 906,
+      "sha256": "11c955f2ca763e6d1d48381ae42efcd02107df29711484141649ec344d2011ab"
+    },
+    {
+      "path": "assets/ui/character-stat-icons.png",
+      "bytes": 499267,
+      "sha256": "d92bbccadbec7395a1766cf4a1372289a1d51ef6f700f3835652f02050785bf0"
+    },
+    {
+      "path": "assets/ui/creation/README.md",
+      "bytes": 679,
+      "sha256": "f538f25361d3bcd5ddf1e3b3efa5d8ee70e8931f31d9c2b32117708f76ce4f7d"
+    },
+    {
+      "path": "assets/ui/creation/forest-preview-v1.png",
+      "bytes": 1223107,
+      "sha256": "cd5db0dde39b49a3f01b194ddd5e88be7aa921317d3304cdbb0d1a429f234e45"
+    },
+    {
+      "path": "assets/ui/expedition/README.md",
+      "bytes": 1708,
+      "sha256": "16f080ed6f62eabb20b8550b25f98cce5a0666224dc060ef02f968938c716c91"
+    },
+    {
+      "path": "assets/ui/expedition/accept-v1.png",
+      "bytes": 336542,
+      "sha256": "aa3efc6a56ad421f428c53e5a2c47331c436ccb9b8c932915b1f5ce27dc0c164"
+    },
+    {
+      "path": "assets/ui/expedition/choice-v1.png",
+      "bytes": 375585,
+      "sha256": "d267a17d9557ca5fbbce468ada0fd9a05ad9fb4452f381480c58e84ef8f746d9"
+    },
+    {
+      "path": "assets/ui/expedition/classic-sign-v1.png",
+      "bytes": 1054262,
+      "sha256": "d13a5e091ea1d7ef1535a3c29b24de078deb075e0f942c8b950e6334f2475a2f"
+    },
+    {
+      "path": "assets/ui/expedition/controls-atlas-v1.png",
+      "bytes": 1649004,
+      "sha256": "64259e31a922874a7eebffcc780a4dd65c69edc2a3927b9787f3ca1d9d99f6eb"
+    },
+    {
+      "path": "assets/ui/expedition/frame-rolled-v1.png",
+      "bytes": 2260966,
+      "sha256": "6b4d62ffe69adccb600f6addc4ac1782a707e55651ab1891f9ba1c3ee17acd99"
+    },
+    {
+      "path": "assets/ui/expedition/frame-rolled-v2.png",
+      "bytes": 2145409,
+      "sha256": "a91bc23c7f49bbe157861896e50061f366877b685adacbfda6bec22cf0b54e23"
+    },
+    {
+      "path": "assets/ui/expedition/frame-unrolled-v1.png",
+      "bytes": 2419839,
+      "sha256": "f78dc715ddec0210c534c87346f3018110109df1df9b91d7b38da9e523d2b306"
+    },
+    {
+      "path": "assets/ui/expedition/map-row-v1.png",
+      "bytes": 272555,
+      "sha256": "4d633dc99b751d1cc00fd3d335f85099b195914df8e8b63daa2b8f3535023390"
+    },
+    {
+      "path": "assets/ui/expedition/ribbon-v1.png",
+      "bytes": 345400,
+      "sha256": "f721114747cbec8fafabe735623a4f07b0f6a07faae95c11f433b7d572a0aafd"
+    },
+    {
+      "path": "assets/ui/player-card-frame-v2.png",
+      "bytes": 331755,
+      "sha256": "3421ce64ef08a902d5bf019d23282adce63b075fc48988ea0ab9ffd2422ee8a4"
+    },
+    {
+      "path": "assets/ui/player-card-frame.png",
+      "bytes": 1500919,
+      "sha256": "38504b415800251970a72b2902896ea5c90a4378c1439fcf973f3243c755aba9"
+    },
+    {
       "path": "assets/ui-parchment/README.md",
       "bytes": 1014,
       "sha256": "e4c88b991ab1e0e70eaba8fcc94a10c6fccca8803033e7cb22c9fe62fb177382"
@@ -5912,86 +6112,6 @@
       "path": "assets/ui-parchment/ui-atlas.png",
       "bytes": 862044,
       "sha256": "33b07cb425661cc0e0490c4ed1755231ab775ffbd54196919a1e6ae4623a106a"
-    },
-    {
-      "path": "assets/ui/canopy-chess-spring-frame.png",
-      "bytes": 906,
-      "sha256": "11c955f2ca763e6d1d48381ae42efcd02107df29711484141649ec344d2011ab"
-    },
-    {
-      "path": "assets/ui/character-stat-icons.png",
-      "bytes": 499267,
-      "sha256": "d92bbccadbec7395a1766cf4a1372289a1d51ef6f700f3835652f02050785bf0"
-    },
-    {
-      "path": "assets/ui/creation/README.md",
-      "bytes": 679,
-      "sha256": "f538f25361d3bcd5ddf1e3b3efa5d8ee70e8931f31d9c2b32117708f76ce4f7d"
-    },
-    {
-      "path": "assets/ui/creation/forest-preview-v1.png",
-      "bytes": 1223107,
-      "sha256": "cd5db0dde39b49a3f01b194ddd5e88be7aa921317d3304cdbb0d1a429f234e45"
-    },
-    {
-      "path": "assets/ui/expedition/README.md",
-      "bytes": 1708,
-      "sha256": "16f080ed6f62eabb20b8550b25f98cce5a0666224dc060ef02f968938c716c91"
-    },
-    {
-      "path": "assets/ui/expedition/accept-v1.png",
-      "bytes": 336542,
-      "sha256": "aa3efc6a56ad421f428c53e5a2c47331c436ccb9b8c932915b1f5ce27dc0c164"
-    },
-    {
-      "path": "assets/ui/expedition/choice-v1.png",
-      "bytes": 375585,
-      "sha256": "d267a17d9557ca5fbbce468ada0fd9a05ad9fb4452f381480c58e84ef8f746d9"
-    },
-    {
-      "path": "assets/ui/expedition/classic-sign-v1.png",
-      "bytes": 1054262,
-      "sha256": "d13a5e091ea1d7ef1535a3c29b24de078deb075e0f942c8b950e6334f2475a2f"
-    },
-    {
-      "path": "assets/ui/expedition/controls-atlas-v1.png",
-      "bytes": 1649004,
-      "sha256": "64259e31a922874a7eebffcc780a4dd65c69edc2a3927b9787f3ca1d9d99f6eb"
-    },
-    {
-      "path": "assets/ui/expedition/frame-rolled-v1.png",
-      "bytes": 2260966,
-      "sha256": "6b4d62ffe69adccb600f6addc4ac1782a707e55651ab1891f9ba1c3ee17acd99"
-    },
-    {
-      "path": "assets/ui/expedition/frame-rolled-v2.png",
-      "bytes": 2145409,
-      "sha256": "a91bc23c7f49bbe157861896e50061f366877b685adacbfda6bec22cf0b54e23"
-    },
-    {
-      "path": "assets/ui/expedition/frame-unrolled-v1.png",
-      "bytes": 2419839,
-      "sha256": "f78dc715ddec0210c534c87346f3018110109df1df9b91d7b38da9e523d2b306"
-    },
-    {
-      "path": "assets/ui/expedition/map-row-v1.png",
-      "bytes": 272555,
-      "sha256": "4d633dc99b751d1cc00fd3d335f85099b195914df8e8b63daa2b8f3535023390"
-    },
-    {
-      "path": "assets/ui/expedition/ribbon-v1.png",
-      "bytes": 345400,
-      "sha256": "f721114747cbec8fafabe735623a4f07b0f6a07faae95c11f433b7d572a0aafd"
-    },
-    {
-      "path": "assets/ui/player-card-frame-v2.png",
-      "bytes": 331755,
-      "sha256": "3421ce64ef08a902d5bf019d23282adce63b075fc48988ea0ab9ffd2422ee8a4"
-    },
-    {
-      "path": "assets/ui/player-card-frame.png",
-      "bytes": 1500919,
-      "sha256": "38504b415800251970a72b2902896ea5c90a4378c1439fcf973f3243c755aba9"
     },
     {
       "path": "assets/villagers/README.md",
@@ -6365,8 +6485,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 38384,
-      "sha256": "6982eba85779e018fc418d0cfae569c616f720bed0d3690f21e50a53277b1836"
+      "bytes": 39678,
+      "sha256": "ed6739eaea7b4849307e93bc5e111e813eea5836c1c2d2263b7b291a6f0aa2bc"
     },
     {
       "path": "src/action-feedback.mjs",
@@ -6409,14 +6529,19 @@
       "sha256": "578e488132d99857364256dd54ed0a133f0af269de913965d115b077168d9bb3"
     },
     {
+      "path": "src/adaptive-render-backing.mjs",
+      "bytes": 7058,
+      "sha256": "8bc742c635af0076204f09cab7b2f1194945d502a263efd65e8db4220217a60c"
+    },
+    {
       "path": "src/adventure-journal.mjs",
       "bytes": 3069,
       "sha256": "bb45e6b31431471c003136dc0203fd277614911e15ed3a3d1d9eb89221b24ec5"
     },
     {
       "path": "src/adventure.mjs",
-      "bytes": 118137,
-      "sha256": "1b5ef142d6b34dd36c9397b664e31ba36aaf8629ed83b21e91254e08ea02d1cc"
+      "bytes": 118237,
+      "sha256": "200acd82185bc7ef835f6acc0cc0d4f8c9ebae55f3ed3430076dc6217123d5d5"
     },
     {
       "path": "src/alan-ally.mjs",
@@ -6475,8 +6600,8 @@
     },
     {
       "path": "src/ambient-occlusion.mjs",
-      "bytes": 13829,
-      "sha256": "655ab95a4cc7b2c84c47735a3fcf1f9bfd46e1f072a66b8d6257823dc3707594"
+      "bytes": 14603,
+      "sha256": "288b1e90f5dd37cff5cd32475982bb0d56528e6ab86ef9891ebe1fb87baac111"
     },
     {
       "path": "src/anaconda-art.mjs",
@@ -6520,8 +6645,8 @@
     },
     {
       "path": "src/animation.mjs",
-      "bytes": 66588,
-      "sha256": "d679460dfb37a196f35038d51fa5594d1ea61546f19bae86f1380bd8dddd1ddb"
+      "bytes": 67973,
+      "sha256": "ba6819064e60aad50015dacadaacdd113806e91ccfbd1b3847127c866f680442"
     },
     {
       "path": "src/ao-lighting-view.mjs",
@@ -6545,8 +6670,8 @@
     },
     {
       "path": "src/arena-spectators.mjs",
-      "bytes": 2903,
-      "sha256": "ae487b3d6f2bddd72bd7bcb163531065ece6aa580004137ebd025f34a565a2bd"
+      "bytes": 2962,
+      "sha256": "bad968230b26b1c57fedee18464cc1b5fba5b4161cfc302ebde1ef339f701d8e"
     },
     {
       "path": "src/arrow-supplies.mjs",
@@ -6565,8 +6690,8 @@
     },
     {
       "path": "src/assets.mjs",
-      "bytes": 4788,
-      "sha256": "1f9826df12121475a673aa5c26bd6263fc5f82f76ab212ca0f93fe32a15abccf"
+      "bytes": 4874,
+      "sha256": "8f80151a3bdfecdc51e6ef0750e62407dd8dd745355721393cbd2c5a33c71c0c"
     },
     {
       "path": "src/atelier-art.mjs",
@@ -6585,8 +6710,8 @@
     },
     {
       "path": "src/audio.mjs",
-      "bytes": 42479,
-      "sha256": "1f685c0e68cfb25e5790c20d4fcb4e828c53e403861283c028e63f8e14065d58"
+      "bytes": 42594,
+      "sha256": "9c154408189b92cea57212f4d8341a4c9bfcd46bd0cb41f6939f59bfa003765d"
     },
     {
       "path": "src/axolotl.mjs",
@@ -6965,8 +7090,8 @@
     },
     {
       "path": "src/brinebell-art.mjs",
-      "bytes": 14677,
-      "sha256": "173e1f1f1049bb39bc4fbc9781728ad65efa884f6bbc4787c0252fd8ced0843d"
+      "bytes": 15065,
+      "sha256": "abeb5464f1f7b379d97d63d1ea2f65a8ac454f511a882211068ea3c34a1f74eb"
     },
     {
       "path": "src/brinebell-bed-routines.mjs",
@@ -6980,8 +7105,8 @@
     },
     {
       "path": "src/brinebell-boats.mjs",
-      "bytes": 9081,
-      "sha256": "8b8903fa2cd28a2cb891103443938f13b377530362dc01c0cf605dfa3f308c1b"
+      "bytes": 10467,
+      "sha256": "26d32f6000c44895a6e034e297f02727bbe4b4c9ef20b75d5edb8d300f766a9d"
     },
     {
       "path": "src/brinebell-buildings-art.mjs",
@@ -7035,8 +7160,8 @@
     },
     {
       "path": "src/brinebell-ground-art.mjs",
-      "bytes": 9390,
-      "sha256": "a6b87e67b5b931511261e4aae5b3641c9aeb5270f7a11b07cafb480f22274683"
+      "bytes": 10772,
+      "sha256": "34a08e13d1e4d0544c4796195a94ebe3b54d3c91bd6115b16c78230b08f6b71f"
     },
     {
       "path": "src/brinebell-hairstyles.mjs",
@@ -7050,8 +7175,8 @@
     },
     {
       "path": "src/brinebell-layout.mjs",
-      "bytes": 29915,
-      "sha256": "fc8cec73f9f6b468e25eb90f6a1ca48fbf2e8f8cc822f30207b2e209b1e3629e"
+      "bytes": 41076,
+      "sha256": "56fe9cb193c7169e8142c799ba1aa0a68cf75f46a8893b7493b7f08901d23322"
     },
     {
       "path": "src/brinebell-lighting.mjs",
@@ -7104,9 +7229,14 @@
       "sha256": "16e0b54001216743420eb5f85cc2ad09dc115b5cb75d25f0847da61150ab58ed"
     },
     {
+      "path": "src/brinebell-stone-arch.mjs",
+      "bytes": 5248,
+      "sha256": "5066b5efb2ab8aaa2251c05f4c3d21cef8530573a29c03e83159ef614e135564"
+    },
+    {
       "path": "src/brinebell-survey.mjs",
-      "bytes": 8839,
-      "sha256": "0fa12ad4de954b2600e6d6adc6556cfb866a01b5126c1deded31499c404e1fc9"
+      "bytes": 8784,
+      "sha256": "269568d03b9de246c610a4ff5cfa89f6278e95417ce0c6894034758481a3b4da"
     },
     {
       "path": "src/brinebell-trade-motion.mjs",
@@ -7115,8 +7245,8 @@
     },
     {
       "path": "src/brinebell.mjs",
-      "bytes": 28526,
-      "sha256": "1511afbebe1c419dfb76dc0a87845b8bbbb12a7144be91ad6b87119b39e11266"
+      "bytes": 28571,
+      "sha256": "f35b5249a7b21a118107bc434e006e0c12b2ec68b6f1250c89915b105986a8f4"
     },
     {
       "path": "src/broom-art.mjs",
@@ -7435,8 +7565,8 @@
     },
     {
       "path": "src/cemetery-fog.mjs",
-      "bytes": 14281,
-      "sha256": "726803c4a1408bf41ce9475fcfa2e3c9045bc353d15b6305bf17cc0d9ce5b808"
+      "bytes": 14856,
+      "sha256": "9af0ec64c4a2429e02abd10423588d56773ffaf2f72dd395b34b02a0df4e2783"
     },
     {
       "path": "src/cemetery-lighting.mjs",
@@ -7460,8 +7590,8 @@
     },
     {
       "path": "src/cemetery-shadow.mjs",
-      "bytes": 2147,
-      "sha256": "0ddfeb8ee595db99048e697bb11470a1cd6b6a0ca49c8802c9b2b465804e1b2c"
+      "bytes": 3907,
+      "sha256": "3415ff717fa40d7b10d19e0a83a14836def8937064ffed41f2d0235039697805"
     },
     {
       "path": "src/cemetery-spirit-motion.mjs",
@@ -7484,6 +7614,11 @@
       "sha256": "c1f24929a9b84232b22cf649b2a38b444246226a5f5be071f41684687b371c21"
     },
     {
+      "path": "src/cemetery-world-layout.mjs",
+      "bytes": 7721,
+      "sha256": "89132de142f83d9cb193fb03e69a1b3bb8a823d9b0e0a224647ad73cf6d5f8b7"
+    },
+    {
       "path": "src/character-creator.css",
       "bytes": 15225,
       "sha256": "7927f0939016b214cfa35bec27438503cfb00d0f4978243c4e98b310d307b452"
@@ -7495,8 +7630,8 @@
     },
     {
       "path": "src/character-lighting.mjs",
-      "bytes": 4591,
-      "sha256": "e993ac4bc3ced628b3fdefc01e9044c1aeefb623985688c9d1ea49a24e9e7bbb"
+      "bytes": 5230,
+      "sha256": "a63460ddeaacec48b3704954cab7b3250363b8d05be3afc0c2631b88ada4b2c3"
     },
     {
       "path": "src/charon-ferry.mjs",
@@ -7585,8 +7720,8 @@
     },
     {
       "path": "src/cinematic-depth-blur.mjs",
-      "bytes": 10638,
-      "sha256": "8e5184edab08fbbf156e7255e093542d14ff8ee81a3cf9ba43c9e2345050855e"
+      "bytes": 12283,
+      "sha256": "cafbe252d639b96407c4f7a940b9ab4af761cd0d82c012d8f5fabe2dfbf4cd61"
     },
     {
       "path": "src/classic-discovery.mjs",
@@ -7715,8 +7850,8 @@
     },
     {
       "path": "src/core.mjs",
-      "bytes": 149823,
-      "sha256": "7544f0a3fc78e94d69f440a2fe37f62538b9c50391ef5165b7faaefc581277bf"
+      "bytes": 150651,
+      "sha256": "639c4c43855569f9e68ea7e97a609524cff5592e4c1963a356112ca0e7b4506d"
     },
     {
       "path": "src/corpse-pose.mjs",
@@ -7815,18 +7950,18 @@
     },
     {
       "path": "src/crowd-grid.mjs",
-      "bytes": 2311,
-      "sha256": "8054b61032de0b720bd98d46bd2c1c64765b914393659810842cc7b4559b88ae"
+      "bytes": 3700,
+      "sha256": "ade89b1900b3155e9aba50a95eed2b0493e6862f1fa36d307c3f908e2ac612ba"
     },
     {
       "path": "src/crt-filter.css",
-      "bytes": 4184,
-      "sha256": "da2b55bf0baecdc63df8314a09d716d9bbc50765651600d30018053259e5d659"
+      "bytes": 4552,
+      "sha256": "b7ebe2c2a1664b637604ead341a5a8c946c69fe1fe1434e290b0ad7db15612c7"
     },
     {
       "path": "src/crt-filter.mjs",
-      "bytes": 2773,
-      "sha256": "58783e64da841c54638a1d752e431d157e4dd085b38470209054d4bb1047ec7e"
+      "bytes": 3497,
+      "sha256": "4068ef24d7dbcef023b7271bc82e5ea61daa9dde388af2d28e73c02bd3382fc6"
     },
     {
       "path": "src/crypt-gear.mjs",
@@ -7920,8 +8055,8 @@
     },
     {
       "path": "src/definitions.mjs",
-      "bytes": 49771,
-      "sha256": "ebdb42db3920982725d5dd995216b846100729105b5d1500ffc33db15fb37bd2"
+      "bytes": 49779,
+      "sha256": "3a728fb68d9bdfb9bb93212f5ae9aa60fdb3f832ad6730f8c70ea35fa2799036"
     },
     {
       "path": "src/desert-art.mjs",
@@ -7985,8 +8120,8 @@
     },
     {
       "path": "src/diagon-arena-art.mjs",
-      "bytes": 20404,
-      "sha256": "890afb529c8dfb08f35141e3eeecede42518355e7cab6d7ab5e7f376fa6141a9"
+      "bytes": 27125,
+      "sha256": "15c7a32c360c361f0b1058c0f6ae5b9717aaa47956ae321ac165d658116e38b3"
     },
     {
       "path": "src/diagon-arena-guests.mjs",
@@ -7995,8 +8130,28 @@
     },
     {
       "path": "src/diagon-arena-layout.mjs",
-      "bytes": 4005,
-      "sha256": "6f713bca80a0f1c3edffb508dccc133e54f3cbc43875ab65bcb6c6648ccb8056"
+      "bytes": 7042,
+      "sha256": "03f34aac668bfaae942c771f798d90aafd7ea9f00404d33b147698a10f086a18"
+    },
+    {
+      "path": "src/diagon-arena-league-data.mjs",
+      "bytes": 2782,
+      "sha256": "b3e5caf93d8c3817ce39e8e7c0ca894781f9edba5fa51896e139b39bc45f11e9"
+    },
+    {
+      "path": "src/diagon-arena-league-nav.mjs",
+      "bytes": 3565,
+      "sha256": "0aac82f3ba4c6d9a7c5d20e13d0ee898c1191b417a113cce96f41e9f92fea392"
+    },
+    {
+      "path": "src/diagon-arena-league.mjs",
+      "bytes": 25076,
+      "sha256": "189725fdf28d744fa2ae5a6831e1372894a168c03a4676df9d9a8a7f01edbd81"
+    },
+    {
+      "path": "src/diagon-arena-practice.mjs",
+      "bytes": 5185,
+      "sha256": "99f6a67072688691fd4364977659ec0c3c4173cbf06478cfd392f90a7d14f05d"
     },
     {
       "path": "src/diagon-arena-wardrobe.mjs",
@@ -8005,8 +8160,8 @@
     },
     {
       "path": "src/diagon-arena.mjs",
-      "bytes": 13539,
-      "sha256": "298a9acdad64bef1ed105ef162432036a080955601e293bb8e455522fb8315da"
+      "bytes": 16432,
+      "sha256": "42684e7e05199252ee6965bcdf2ff78fbd2f3340a2f2123354a9447c9d79e222"
     },
     {
       "path": "src/diagon-carol-comedy.mjs",
@@ -8145,8 +8300,8 @@
     },
     {
       "path": "src/diagon-roof-lighting.mjs",
-      "bytes": 12913,
-      "sha256": "34b6b92e10d0ab1776703c2104ae6b33a35edb37d553ac4a760a980cf0320e72"
+      "bytes": 13180,
+      "sha256": "17b948510efce1895b8a1751ba79fa891a5cf8405f846fbcf1c151b9ac9a891e"
     },
     {
       "path": "src/diagon-roof-pixel-art.mjs",
@@ -8385,8 +8540,8 @@
     },
     {
       "path": "src/dreamember-lens-flare.mjs",
-      "bytes": 2797,
-      "sha256": "4148264404b1c85cb24de24848110420f4d6fedaf1d5f43f9f5bc18e9326edfd"
+      "bytes": 3312,
+      "sha256": "1665ea8ff7fb87a11431fe179522a02872405c41904b0122734ae972386a5b8f"
     },
     {
       "path": "src/dreamember-render.mjs",
@@ -8417,6 +8572,26 @@
       "path": "src/dungeon-decor.mjs",
       "bytes": 1990,
       "sha256": "16ead23cde39537b05682d457aa89461672b3203741903564a96771709361144"
+    },
+    {
+      "path": "src/early-bird-art.mjs",
+      "bytes": 6216,
+      "sha256": "598d95896f38b816b117083283ba25d89d0d6285a38a0b6b81f106843da62dd5"
+    },
+    {
+      "path": "src/early-bird-facade-raster.mjs",
+      "bytes": 216479,
+      "sha256": "cfdb67ee94536ed6b1bf5d2833ae84e8aff770a0370b1387b87864d290432c48"
+    },
+    {
+      "path": "src/early-bird-layout.mjs",
+      "bytes": 4552,
+      "sha256": "5fee1f0b873e92bd804a1425faf9bbd92b652bdf3abef9f6c66605d80bfe8d51"
+    },
+    {
+      "path": "src/early-bird-service.mjs",
+      "bytes": 2904,
+      "sha256": "fb5fa7ccb6b526359fd6377cb113f9fbb9bfcea902a7bd1b9487e80e870a5707"
     },
     {
       "path": "src/east-yellow-butterflies.mjs",
@@ -8472,6 +8647,16 @@
       "path": "src/easter-wilds-prop-art.mjs",
       "bytes": 13002,
       "sha256": "7a0fe662d71965d4c140f4442be489dccb3d025f30ac9dd45af0f57feef13463"
+    },
+    {
+      "path": "src/eastwood-lookout-art.mjs",
+      "bytes": 10268,
+      "sha256": "58d36d29d2978f95096b8693bb89c76cecf4a69311448edd349c36b825a4fdf3"
+    },
+    {
+      "path": "src/eastwood-lookout-layout.mjs",
+      "bytes": 8495,
+      "sha256": "6608f48ab79560391a95b29c9d2be9bf6d2bce80358934ebd6088472f87821a0"
     },
     {
       "path": "src/editor-render-visibility.mjs",
@@ -8575,8 +8760,8 @@
     },
     {
       "path": "src/enemy-damage.mjs",
-      "bytes": 8048,
-      "sha256": "6b792c2d021cee28a62b9e2abf49c689b25e64d1348f2227ba405ca8017df7f0"
+      "bytes": 8187,
+      "sha256": "31266ff8c9304f19e9d119849d3635e1b35f7b211447cde0a46301b41d280bc2"
     },
     {
       "path": "src/enemy-flight-combat.mjs",
@@ -8595,8 +8780,8 @@
     },
     {
       "path": "src/enemy-health.mjs",
-      "bytes": 1228,
-      "sha256": "76339484372d97e2acd16cd354d8d00f2fa7142fa143e6379684bba4b0f9bf43"
+      "bytes": 1223,
+      "sha256": "3aff54b3107907cad2741ded96c033d94f562b8beb927979b7b2ff777ccbff75"
     },
     {
       "path": "src/enemy-ice-water.mjs",
@@ -8610,8 +8795,8 @@
     },
     {
       "path": "src/enemy-separation.mjs",
-      "bytes": 9827,
-      "sha256": "1ecbc70357fdd9b7afe8a9adcfb33f86089eb6ca9b77284f77da23556e45338b"
+      "bytes": 10145,
+      "sha256": "888ebb58f20f2fc73f5207d5e8c43e3a46b9fd5bb1a707d0d6c31dede0228dbe"
     },
     {
       "path": "src/enemy-sight.mjs",
@@ -8620,13 +8805,13 @@
     },
     {
       "path": "src/enemy-species-combat.mjs",
-      "bytes": 24198,
-      "sha256": "a0386dca84c5b0cb5f2dacd0fad0b8572da405b6cc09fd99e1205ea2603869a5"
+      "bytes": 24212,
+      "sha256": "648f40829873c4c11ab7a9acee72b92796a6808e480f723bf5c114eb38c5a761"
     },
     {
       "path": "src/enemy-systems.mjs",
-      "bytes": 7150,
-      "sha256": "14be720a3d7fc90a0623198a0c62453edba73175ee76b9e87c33129e0afb4b70"
+      "bytes": 7580,
+      "sha256": "69cd1d07fe31b2431cd505096f88cea86bb27a5b1b7aec7a4ec262cb0463fdb7"
     },
     {
       "path": "src/enemy-telegraphs.mjs",
@@ -8660,13 +8845,13 @@
     },
     {
       "path": "src/environmental-story-landmarks.mjs",
-      "bytes": 8600,
-      "sha256": "5dbd2b9c5eedd6b8e417c11807c6e5e81eb293f38d50cf519e6d48a1d0769151"
+      "bytes": 7658,
+      "sha256": "9ce87f981ed012951cdae39bbff9f0e13fcf84eba583e7aadd2ba4a34b3121f9"
     },
     {
       "path": "src/environmental-story-moments.mjs",
-      "bytes": 6476,
-      "sha256": "f5a5f01b2676b4adad2754c1fe90c8a9ee0157dd6157c91f6edcfd70e0bef66a"
+      "bytes": 6053,
+      "sha256": "ebecb2aa634a6b6e696ee2bcb55e40df9bff4171b4ab3d032dd574f02e83734b"
     },
     {
       "path": "src/equipment-actions.mjs",
@@ -8725,8 +8910,8 @@
     },
     {
       "path": "src/expansion.mjs",
-      "bytes": 22347,
-      "sha256": "478c354606a76e34ba7519854879bfc792ff14758d9995cf95d445cd1860812b"
+      "bytes": 22388,
+      "sha256": "f7ec56636cfc7fec623d89a776bc079d02858ca87fbcac1dc15c7b0f35d5368a"
     },
     {
       "path": "src/expedition-companion-art.mjs",
@@ -8860,23 +9045,28 @@
     },
     {
       "path": "src/felix-arcade-air-hockey.css",
-      "bytes": 18869,
-      "sha256": "30536324eaa0b954be413481ed35042c079cc9ea7fd81827818259b19d9374ef"
+      "bytes": 20667,
+      "sha256": "b9b3b1bee689d495676828b22c23718bad8fcea4697885e3d3fe3c7d4b069bc2"
     },
     {
       "path": "src/felix-arcade-air-hockey.mjs",
-      "bytes": 71631,
-      "sha256": "e5cac0bef17c06a2b3a11a78e795153560efc022283e72244796c9452b55303f"
+      "bytes": 71784,
+      "sha256": "449da4f59695ad21a18866f3671e4621458904efa3fce621723bec509ea0173a"
     },
     {
       "path": "src/felix-arcade-annex-art.mjs",
-      "bytes": 21194,
-      "sha256": "e8dd78837e1cb3e43a78396c65020cdc623ba73bfb445964b8ee3254ce52d5a7"
+      "bytes": 21260,
+      "sha256": "5dff3bac81e8942e23a006cd1abc52d47a2164f73d2dd51778f952369a688c14"
+    },
+    {
+      "path": "src/felix-arcade-approved-signs.mjs",
+      "bytes": 28837,
+      "sha256": "426451bb705897ebf45a1866fac02de8f9af6b1e980feaeeac317de81f706644"
     },
     {
       "path": "src/felix-arcade-attract-art.mjs",
-      "bytes": 10477,
-      "sha256": "43b374028e7ac6d918f6d9d41500b93c281e8c43ab9f2a320c1a8b68f36839b4"
+      "bytes": 10396,
+      "sha256": "0f3b2d2caf0104731f73b1ae2ebbc31426c82731329cf1e75efc2496e053fc6b"
     },
     {
       "path": "src/felix-arcade-audio.mjs",
@@ -8955,18 +9145,18 @@
     },
     {
       "path": "src/felix-arcade-cabinet-pixels.mjs",
-      "bytes": 488632,
-      "sha256": "ee9e4c295c02a4cf58f294cc5a8dc8259eaa784c4579f9f8b014c874ceff06dc"
+      "bytes": 585393,
+      "sha256": "e2452bda451670fd25dccf542691cbbd86c03028660993bcc86b18fc8b9ecbba"
     },
     {
       "path": "src/felix-arcade-cabinet.css",
-      "bytes": 110019,
-      "sha256": "dad860c3180ee7b01cdfe887e90d6c68898b3d358eb35352f9c262df8a9dd7c8"
+      "bytes": 112010,
+      "sha256": "0518d4c4de400e857f28680e118af902fb0bbb5c4a6bc2a7d96f6fe0c8565ed5"
     },
     {
       "path": "src/felix-arcade-cabinet.mjs",
-      "bytes": 77252,
-      "sha256": "e15527e10f039c69267fb0dfc5f30fbd0dbb8c5bb20683877da53ceb748b02ee"
+      "bytes": 77355,
+      "sha256": "ebaba6b73cc295ceb90f352cc60c237f8a321dee2ebf6ba44f9cb11c2efa9daf"
     },
     {
       "path": "src/felix-arcade-chess.mjs",
@@ -9230,8 +9420,8 @@
     },
     {
       "path": "src/felix-arcade-optics.mjs",
-      "bytes": 8614,
-      "sha256": "b50ee9ecfa14d8c2f8d03be8bed640327f0de77c66ad95ff46b62b2d5eddb17f"
+      "bytes": 11544,
+      "sha256": "4760523c96981af4757451aebeaa6e2504cc029d49f5e9d66166d8a7ce26c604"
     },
     {
       "path": "src/felix-arcade-party.mjs",
@@ -9355,8 +9545,8 @@
     },
     {
       "path": "src/felix-arcade-room-art.mjs",
-      "bytes": 32188,
-      "sha256": "23d2ec384ae22bd7058d1a005412814b9ccd9593da9b1bcd1ff35c121443d37b"
+      "bytes": 32378,
+      "sha256": "6decad21ccf1cf3dd8d73233f7b6e40c1a4f8d68648e6cb3681f706e81008090"
     },
     {
       "path": "src/felix-arcade-room-scene.mjs",
@@ -9754,6 +9944,11 @@
       "sha256": "c8c193dcf4e45e27a05925f2e2a3f385d85a1ec895c76047ac8c4dbca19b2a89"
     },
     {
+      "path": "src/first-person-projection.mjs",
+      "bytes": 4342,
+      "sha256": "ef4e1fbaac90d06e5e36dd6648efb7f194c59eff2f6392a2fa7234be56e36950"
+    },
+    {
       "path": "src/fishing-item-art.mjs",
       "bytes": 1758,
       "sha256": "2c99dfd136435b4f8bc6ab2ec81861f03970b2e8dcb1211043f3a39c439c2fc8"
@@ -9805,8 +10000,8 @@
     },
     {
       "path": "src/floo-garden-spawns.mjs",
-      "bytes": 1112,
-      "sha256": "ca64e376f0b52817d67d34f000e96e60c3a079414288598f48395581deb57991"
+      "bytes": 1832,
+      "sha256": "557000e8e6defd3d8bb4b66656eb60ea5989bcd3270a2d4b9639a784fa567b52"
     },
     {
       "path": "src/floo-garden-zones.mjs",
@@ -9820,8 +10015,8 @@
     },
     {
       "path": "src/floo-travel.mjs",
-      "bytes": 23554,
-      "sha256": "c4b5f1a747fe9176fab51a67611719cb5b98fb9d44848325091a889151baffe5"
+      "bytes": 23711,
+      "sha256": "b3c6866fac386e6123b1e8699876824b281265ce248a60a17d8a82016fa53e87"
     },
     {
       "path": "src/follower-attacks.mjs",
@@ -9840,8 +10035,8 @@
     },
     {
       "path": "src/forest-art.mjs",
-      "bytes": 13443,
-      "sha256": "75677b3332470dbe30f17e340cdc60f58192232c89fe86fe6ae743097bbea775"
+      "bytes": 13556,
+      "sha256": "eaec503b92651301d6022ed2377d85bf215ed77b61914b76f730d24f5125e569"
     },
     {
       "path": "src/forest-bridges.mjs",
@@ -9850,8 +10045,8 @@
     },
     {
       "path": "src/forest-canopy-art.mjs",
-      "bytes": 3577,
-      "sha256": "981740d76bbbdb352b59630f546f7527a4bfbb259c277988f808ef98dee570cc"
+      "bytes": 4894,
+      "sha256": "4aa2331f530efbb4d7274c48bd9c47229ec9622160597844cb458b70c2bd7fe2"
     },
     {
       "path": "src/forest-editor.mjs",
@@ -9890,8 +10085,8 @@
     },
     {
       "path": "src/forest-maple-art.mjs",
-      "bytes": 755,
-      "sha256": "f4443a29f67c00ec6a0581707ffbeb130a6efaeeb944119bb90989ce047d1f7a"
+      "bytes": 6647,
+      "sha256": "2004de8682a1a4a0255a73e781c33b2422a8c569961162de14303e58dee06b92"
     },
     {
       "path": "src/forest-palm-art.mjs",
@@ -9900,8 +10095,8 @@
     },
     {
       "path": "src/forest-pine-art.mjs",
-      "bytes": 4340,
-      "sha256": "71f826529a275f35449743f41492f4308c774cfc47e21ceedad3bc842b995769"
+      "bytes": 4542,
+      "sha256": "4f6c8fae30f518950a51d1188f9c8d849f2bacddbf19e3e75bebf45428919771"
     },
     {
       "path": "src/forest-props.mjs",
@@ -9924,19 +10119,34 @@
       "sha256": "d85771c4e420a1ea60d6c0ec79e1209c413c79e3b6a34d73523ccc94b6a01d63"
     },
     {
+      "path": "src/forest-spider-boss-art.mjs",
+      "bytes": 5885,
+      "sha256": "898b0a2f8eb346435359851c666094bda07f35c3877cdfac4f7974569c5e21e3"
+    },
+    {
+      "path": "src/forest-spider-boss-migration.mjs",
+      "bytes": 1683,
+      "sha256": "5e5b2dcad64099fcfb629004f1ce8dba9d83e6afefac5f9f5912ce7b68c6468a"
+    },
+    {
+      "path": "src/forest-spider-remains.mjs",
+      "bytes": 4785,
+      "sha256": "45de6485f8e48d71e1f6e7b7dddb9a1090fd586d895c7e0decbb4c98728d2f95"
+    },
+    {
       "path": "src/forest-sunlight.mjs",
       "bytes": 1539,
       "sha256": "a265926bc6737af8dfce0e5a61e00eab16c142ae1199e08b9c7912d5636032f7"
     },
     {
       "path": "src/forest-tree-art.mjs",
-      "bytes": 30597,
-      "sha256": "a933aa8efc1a7d1c742e2a9058f5f4add62cf2de1a60bf174a6cf06fe3adefb7"
+      "bytes": 32456,
+      "sha256": "1a0acb06415f0741a5a98df7274392654e51725663f36be68fb56177423bb530"
     },
     {
       "path": "src/forest-tree-form.mjs",
       "bytes": 4834,
-      "sha256": "07990763e0be94b158ac52eaa6b57e93da81fa05a2f6d85aece5154c871d7878"
+      "sha256": "9114a44dfc9458cf6459e4a64da9affa4ce54d0e039e2b82c94b872aac9114a6"
     },
     {
       "path": "src/forest-water-cache.mjs",
@@ -10139,19 +10349,24 @@
       "sha256": "1a58d77663febb907d77b3b8d1d031676e3d35dc89bdc475cfa65e3388588ed6"
     },
     {
+      "path": "src/gpu-performance.mjs",
+      "bytes": 4462,
+      "sha256": "39e86db3e160373e39a7ef1edb6a5c53e90b128c09f3373668c0261279f610d6"
+    },
+    {
       "path": "src/graphics-camera-zoom.mjs",
-      "bytes": 1034,
-      "sha256": "3acdb6c258b2d3671d42a68740b0427f28c0236c90cb36022cd1d301f773b6f2"
+      "bytes": 2905,
+      "sha256": "b53d5f3ac6a56d345431bd186109fcdbbb356d6ffbe61683656a48c08e2d3814"
     },
     {
       "path": "src/grass-field.mjs",
-      "bytes": 29274,
-      "sha256": "89563052ed10b09d3e5338b684cbe9efc6e57e16a0006080a8639b418cc0dfa3"
+      "bytes": 31363,
+      "sha256": "f12751245a8190d0bab58d865c34bb543818651d2a817ff6abfd253f76aa8060"
     },
     {
       "path": "src/grass-raster-layout.mjs",
-      "bytes": 469,
-      "sha256": "03c5298a73244f0c7492bfe7c7ab3e0c3add3f19325ed0e20e4831e9c86001c2"
+      "bytes": 1287,
+      "sha256": "95ad0da42373fe2219e682da5acb95ed02dc85163a796792d12fcf97e18f7824"
     },
     {
       "path": "src/grass-scorch-shape.mjs",
@@ -10265,13 +10480,23 @@
     },
     {
       "path": "src/gringotts-lockbox-art.mjs",
-      "bytes": 8380,
-      "sha256": "f332fdb46b8cf8a0c2968d4abe10d1a297cf80a06e778acfb869503719f69ec5"
+      "bytes": 6999,
+      "sha256": "5964a0c5951a40b70d4b64dcb74c8139efa30380bbcdef20893d1219090bd4e3"
+    },
+    {
+      "path": "src/gringotts-lockbox-cavern-art.mjs",
+      "bytes": 10251,
+      "sha256": "af2df27d0d9704f9b2b22c724294dfa806443d5a73d8513065db84be37d168ab"
+    },
+    {
+      "path": "src/gringotts-lockbox-layout.mjs",
+      "bytes": 2881,
+      "sha256": "1358e362dddfe0323bcb55fa80c6852b0251714b72478e4d5d38ef60b7432603"
     },
     {
       "path": "src/gringotts-lockbox.mjs",
-      "bytes": 10807,
-      "sha256": "bed78c9a8901328d72f0e8e35781c40024111ac5fddf26e4fa9359a302869f66"
+      "bytes": 10763,
+      "sha256": "7d5d9e73173ba40207f9c409926049f29b8a82994baa3ed38c428af3742f5641"
     },
     {
       "path": "src/gringotts-vault-art.mjs",
@@ -10312,6 +10537,21 @@
       "path": "src/guardian-raven.mjs",
       "bytes": 1513,
       "sha256": "b94e9c5a84aae05dabee9d2ad3fccb92d22200a4dee1e5170e5af81f25321165"
+    },
+    {
+      "path": "src/guild-challenge-art.mjs",
+      "bytes": 15458,
+      "sha256": "1b88dc1ad1d9171d242f02920747f024566ecdb9702c2aceb21ded059f2cef7b"
+    },
+    {
+      "path": "src/guild-challenge-layout.mjs",
+      "bytes": 2704,
+      "sha256": "f23d513d154da86c0e621b222125a92ba624a4d670231b97ec3ffa569d2c5671"
+    },
+    {
+      "path": "src/guild-challenge-runtime.mjs",
+      "bytes": 11290,
+      "sha256": "18230a673e22f38736f5ac25bb2ff9b97b145d5919435006a5689d46adf0b0e0"
     },
     {
       "path": "src/hair-design.mjs",
@@ -10435,8 +10675,8 @@
     },
     {
       "path": "src/headwear-art.mjs",
-      "bytes": 1588,
-      "sha256": "8866a5b91189077364f83d888f1debc3866358e81a7bafc0f4c7ba56925f1a20"
+      "bytes": 1505,
+      "sha256": "bd29ecd342fa6d7146566705370bd1ebee48ac5e4a98ca04a4f02c7e7f6ff836"
     },
     {
       "path": "src/headwear-cloth-art.mjs",
@@ -10525,13 +10765,18 @@
     },
     {
       "path": "src/hive-creep-surfaces.mjs",
-      "bytes": 8482,
-      "sha256": "2524159a84ed398e36baf00c468c47ae51b695a8d40afba775080906837b86f4"
+      "bytes": 9956,
+      "sha256": "cfff3b7b22fff24b0ebf1f66587996b73a1f5e4c143156de479a254d81318422"
     },
     {
       "path": "src/hive-creep.mjs",
-      "bytes": 15303,
-      "sha256": "febf795e7a5a7706383ca85b7a0a96b2c6eee72549895452f7142f829f61690d"
+      "bytes": 15725,
+      "sha256": "7be199c37a77409e059cc483fb12bc84ecf5d4b426b5b80b99c5dc82f834859c"
+    },
+    {
+      "path": "src/hive-remains-art.mjs",
+      "bytes": 1502,
+      "sha256": "386587f0aff1bdf2ef8287fea15900259573da1e4a30672786b0110bca0dbeae"
     },
     {
       "path": "src/hockey-gear-art.mjs",
@@ -10555,8 +10800,8 @@
     },
     {
       "path": "src/hogsmeade-art.mjs",
-      "bytes": 18036,
-      "sha256": "e440db76fd1aaf2fddf7c4007870c9eeff0b1b47b19a4d88724296710036766d"
+      "bytes": 23719,
+      "sha256": "fea44b342d619c66201d3ef1c68a5c1dd56db8d1663266fce07debbfb9e4b31e"
     },
     {
       "path": "src/hogsmeade-boggart-art.mjs",
@@ -10565,8 +10810,8 @@
     },
     {
       "path": "src/hogsmeade-boggart.mjs",
-      "bytes": 6076,
-      "sha256": "3d28ac58d8b201d3ed52d34945fa369fbee8f865f98f0a001a361a752475464f"
+      "bytes": 6363,
+      "sha256": "0194b69338de380efc1f72a9a41b95128865b56120a700111ce7aa9d90e00050"
     },
     {
       "path": "src/hogsmeade-door-damage.mjs",
@@ -10710,18 +10955,18 @@
     },
     {
       "path": "src/hogwarts-forest-art.mjs",
-      "bytes": 17431,
-      "sha256": "a26cb02d1f731fec7754ae814fe89b0f56f53789ab54faf4f31f2962d7a1ab29"
+      "bytes": 18644,
+      "sha256": "61ce696acb4528c0f558947f27d1941a4ae67035b30fae5aedb4f67f966c92dc"
     },
     {
       "path": "src/hogwarts-forest-events.mjs",
-      "bytes": 6145,
-      "sha256": "e9cd230ac80aa72d5a894765471870c527de9e59d9964151f120fec05a7612e9"
+      "bytes": 6587,
+      "sha256": "d140dbf858120fcdc8b4b15c8dab3818f74f14f959c37d52d3ee48d022f67e8a"
     },
     {
       "path": "src/hogwarts-forest-layout.mjs",
-      "bytes": 14639,
-      "sha256": "5cce4d9929411a78c64c388a06245a6251bae665153059ec403a8a6dbed9ee01"
+      "bytes": 22939,
+      "sha256": "b26b43ee31f7e9e16cecac6c0313a2c55d3c997cd710af89bdb9b250a1f7a8d9"
     },
     {
       "path": "src/hogwarts-greenhouse-art.mjs",
@@ -10739,6 +10984,11 @@
       "sha256": "86f67ba3ef2301da2a0fb3c94e9ebd433e02e7cc23cc1875a1cde7bd043915ad"
     },
     {
+      "path": "src/hogwarts-lagoon-root-art.mjs",
+      "bytes": 5745,
+      "sha256": "6394ad77aa02cf6bcac3c56440f4180c57bf3fcdf85cd34fe1f11bffec096b7c"
+    },
+    {
       "path": "src/hogwarts-layout.mjs",
       "bytes": 3331,
       "sha256": "043245dfb1b02179e9bb17d5c3fd3c2e3529277f3df676eab5e98639a224e88b"
@@ -10750,13 +11000,13 @@
     },
     {
       "path": "src/hogwarts-library-life.mjs",
-      "bytes": 14676,
-      "sha256": "da8418ca9c1cf519547807ec298846f6710b2422d32321dc3f74b079761967e1"
+      "bytes": 14674,
+      "sha256": "f02a0fb38b026b41bc6d7cc7d9a51a6edd46ef40f78d56bde23e6b7ed9796a21"
     },
     {
       "path": "src/hogwarts-library.mjs",
-      "bytes": 14711,
-      "sha256": "6967540a0c3f9b07ce4cd00579501a92f8d82eb5e3546cbd8ac3d577ed2223e0"
+      "bytes": 15408,
+      "sha256": "17a1aafc17ee4090bd1ebafb9fd677bc931d332c8bdd9b02e8855b29b96d3f9e"
     },
     {
       "path": "src/hogwarts-light.mjs",
@@ -10815,8 +11065,8 @@
     },
     {
       "path": "src/hogwarts-scene.mjs",
-      "bytes": 15690,
-      "sha256": "d1f6061ff5a71c8d9c5c76399cf94f082dc919af848e26c689551970e2b2e95b"
+      "bytes": 15833,
+      "sha256": "2bc23565012f29c6fc8088ed42c115aef42ac2396e6b1db1cf9b4b899953dce6"
     },
     {
       "path": "src/hogwarts-service-fixtures-art.mjs",
@@ -10855,13 +11105,13 @@
     },
     {
       "path": "src/hogwarts-tunnel-art.mjs",
-      "bytes": 33140,
-      "sha256": "0556feceb79f8fb1f8e349c74abf6359651fa4f3170d77e4955d7a25e013cde7"
+      "bytes": 32985,
+      "sha256": "c5c623bab481bbdd39a33be60a7f89bebed849c319e750ed53efa2e19ee848e9"
     },
     {
       "path": "src/hogwarts-tunnel.mjs",
-      "bytes": 7394,
-      "sha256": "b54f07465e9e42052fa655d74691af3ddd69bb521857db91b526b8a7c6f3b2f3"
+      "bytes": 7749,
+      "sha256": "07071fa88d98f7008ddeada52a3144687fd93ac507f55e722564fd7e24f1fd91"
     },
     {
       "path": "src/hogwarts-wayfinding.mjs",
@@ -11175,8 +11425,8 @@
     },
     {
       "path": "src/house-lights.mjs",
-      "bytes": 4327,
-      "sha256": "3344e4479e42654971c446243026fc4daee00cf677879c63815dd1b2d5ccd509"
+      "bytes": 4328,
+      "sha256": "9a8711e57620ebc0e08b04756a5373d1ef22c2e22be84f907197f5ec75ab27a9"
     },
     {
       "path": "src/house-living.mjs",
@@ -11295,8 +11545,8 @@
     },
     {
       "path": "src/hunter-pets.mjs",
-      "bytes": 23049,
-      "sha256": "f064a734febbdc2aaa9600b0824d34e2f2b2aa8713fce55c25671692fc58078c"
+      "bytes": 23087,
+      "sha256": "fd03fdb0e6fd878e9a465183057a1cc7bb2f8319a53ce0e6981b9e4a9d6fa47a"
     },
     {
       "path": "src/ice-chest-art.mjs",
@@ -11360,8 +11610,8 @@
     },
     {
       "path": "src/interior-materials.mjs",
-      "bytes": 6470,
-      "sha256": "ff491b9fdefd269c9f6682211d19ac28faa55e77785c1db0e62773ac1982347e"
+      "bytes": 7480,
+      "sha256": "809d0aa2dffa3c358bbd63f40429caa885d856e4d9e95b64734c658011a3ac65"
     },
     {
       "path": "src/inventory-carry.mjs",
@@ -11485,8 +11735,8 @@
     },
     {
       "path": "src/jumping.mjs",
-      "bytes": 7975,
-      "sha256": "4dcf6e99cf70577edddc7106984f2bbc03b5c5f64e1664cf467ba1e62f050948"
+      "bytes": 8143,
+      "sha256": "86613f01f49706d6ea89b3e1e91c6032a0a8a28dc3952d63e6989f5b0ec36702"
     },
     {
       "path": "src/jungle-jump-art.mjs",
@@ -11845,8 +12095,8 @@
     },
     {
       "path": "src/lobby-landing.mjs",
-      "bytes": 3509,
-      "sha256": "aa30968bf56836157c3eb0b1a57b69480192e9eb10195fa933e8297772f5c5be"
+      "bytes": 3731,
+      "sha256": "fb56c37ae48265b3dac6d8b4cea16b15b6552e69ffa5b59060a022dae3c4798c"
     },
     {
       "path": "src/lobby-lighting.mjs",
@@ -11965,8 +12215,8 @@
     },
     {
       "path": "src/maple-court-art.mjs",
-      "bytes": 19137,
-      "sha256": "fc51c0ed61af4e85b1875f24e07377d1ddccc475ba3bfd741a627b4d8ca50b6a"
+      "bytes": 18965,
+      "sha256": "c0272b8c87693c7c93bafc87d98e3b5c08f1e2980143402a40ee1c61fa67697c"
     },
     {
       "path": "src/maple-court-bathroom.mjs",
@@ -11980,18 +12230,18 @@
     },
     {
       "path": "src/maple-court-creek.mjs",
-      "bytes": 4708,
-      "sha256": "4d8dc50c6c82bfb8f321f14387d715b78f5b37a7a135fbeb7fa992e50dc40e4f"
+      "bytes": 9050,
+      "sha256": "f7d3e56ee4d1f0d8782720f43d03bd0f4b61e2003e538786654b3ffba1a36f9b"
     },
     {
       "path": "src/maple-court-details.mjs",
-      "bytes": 2963,
-      "sha256": "8d3bbb2b75594994d0dddd89fb6fbb50b576b73230e3c5aca1aa56272698d9c2"
+      "bytes": 3181,
+      "sha256": "2c1c79f8ef14c174c6ad24d3c6c7f38b32b41c0350558015a65cc3ecb1a35ffd"
     },
     {
       "path": "src/maple-court-gardens.mjs",
-      "bytes": 9899,
-      "sha256": "9b80f4e68d5045c2fc3fdde569ecfbaf47baceceb966286677fc4665a571e74b"
+      "bytes": 10248,
+      "sha256": "862c41020b4122068ebae273da2e740c23ee5d3ee85816dc8890edf79109cd97"
     },
     {
       "path": "src/maple-court-home-art.mjs",
@@ -12005,23 +12255,23 @@
     },
     {
       "path": "src/maple-court-life.mjs",
-      "bytes": 9929,
-      "sha256": "5de671e64c3df9c5d18b0143e2a01910e2dae8812e245b27988ef688e665bc10"
+      "bytes": 13990,
+      "sha256": "51c51cceb84f164b3cd3224938d257eb630bcdf85b9165e98c6c42c1baecfcb7"
     },
     {
       "path": "src/maple-court-lots.mjs",
-      "bytes": 2459,
-      "sha256": "dd2863ba207ecef610548ac3f87ba6e218aeb6d0b2bcb2a2519101a185810994"
+      "bytes": 3358,
+      "sha256": "8750f9158605fbc8cd43bc319c366004e3306f78e008bff4c19499712f48da1a"
     },
     {
       "path": "src/maple-court-market.mjs",
-      "bytes": 4207,
-      "sha256": "92929f617cf8986dc83f18e6b597749eda14403549695a0cfcf30b30635744cc"
+      "bytes": 5255,
+      "sha256": "af50cdf8de99235a928c557596e4ba4bdb05c402dfe9e4ec6be796332612df4b"
     },
     {
       "path": "src/maple-court-people.mjs",
-      "bytes": 13853,
-      "sha256": "24e3c9f5d911c04805485a8934a3cca97b23e7ccb3927e8d922b95d2caf27555"
+      "bytes": 14213,
+      "sha256": "52be93b2c59486edd2a21aa9d7e1d25d8c14b7719b23c82cc8422ff0e5746ea1"
     },
     {
       "path": "src/maple-court-props.mjs",
@@ -12030,8 +12280,8 @@
     },
     {
       "path": "src/maple-court-shadows.mjs",
-      "bytes": 5551,
-      "sha256": "157fc8a5aa1f415c2ec6e58dd841ea3512839caeaebd1a9f3686291507368197"
+      "bytes": 6763,
+      "sha256": "e56adc9aa4be23d08e103b332516c7fb1c8909c483e0f5f3fafda6877fb3be18"
     },
     {
       "path": "src/maple-court-square.mjs",
@@ -12050,8 +12300,28 @@
     },
     {
       "path": "src/maple-court.mjs",
-      "bytes": 9657,
-      "sha256": "ad54d788da45f791e3fe20dc19f2892ce52160f57faceed60c3f799710aeade6"
+      "bytes": 10623,
+      "sha256": "3573a1242174294abb9ed4c4199a2f6d209ae0c237f619a4e5420d932a60a1b6"
+    },
+    {
+      "path": "src/maple-creek-bridge-art.mjs",
+      "bytes": 2888,
+      "sha256": "5fd560a2ed4e0c35e87a23882bdadcd07e904025aaf3896694fb4c45d477d6df"
+    },
+    {
+      "path": "src/maple-creek-features.mjs",
+      "bytes": 4138,
+      "sha256": "b2630a07a918de9252320f18c097437cd7c898771f2844c108b5372a76800057"
+    },
+    {
+      "path": "src/maple-creek-rock-art.mjs",
+      "bytes": 3330,
+      "sha256": "5298ea32be659c32e639c739e31239463295a34f261ed2e3a1f6ead351bc4083"
+    },
+    {
+      "path": "src/maple-creek-trace-data.mjs",
+      "bytes": 18204,
+      "sha256": "47f25c570f40777bdf390c65ec923422b8a92a0460f6c915056a8084e8a630e8"
     },
     {
       "path": "src/maple-frontier.mjs",
@@ -12060,8 +12330,8 @@
     },
     {
       "path": "src/maple-ground.mjs",
-      "bytes": 4672,
-      "sha256": "b9841ce5387692db7efd2b7dee78d51bf8766b9a257e1e97e3e994dce121fd65"
+      "bytes": 4972,
+      "sha256": "7cc1816146959b443d6719097ded4c571ef1975be5766e3f55c88e1ea148bfa0"
     },
     {
       "path": "src/maple-heritage.mjs",
@@ -12080,8 +12350,13 @@
     },
     {
       "path": "src/maple-north-river.mjs",
-      "bytes": 1471,
-      "sha256": "9f04da4cab85f64b47be0ab605bc647d260a872c9aaa0d8fce5f8bc877fa94d6"
+      "bytes": 896,
+      "sha256": "a15eb23d21673360f08ac3d79639f52bb1844d01d8fd81538dc66dc9342c9a60"
+    },
+    {
+      "path": "src/maple-park-layout.mjs",
+      "bytes": 1189,
+      "sha256": "c5a458a4184c29a20c1843c584dc362c62d403b506ab5c5d06b5c69d465e3ef6"
     },
     {
       "path": "src/maple-pioneer-gear.mjs",
@@ -12130,8 +12405,8 @@
     },
     {
       "path": "src/maple-visits.mjs",
-      "bytes": 7810,
-      "sha256": "e524a29a6acf2d591ca43a89a6a868d8a06a37cd5f3445874d1187526ffa69f9"
+      "bytes": 7873,
+      "sha256": "2e7cfd363dca8463c8efae4870e00fa28ce17b0bf5a59d5c02cbc5aa11fb4c6d"
     },
     {
       "path": "src/maple-wagon.mjs",
@@ -12155,8 +12430,8 @@
     },
     {
       "path": "src/maple-yard-layout.mjs",
-      "bytes": 2187,
-      "sha256": "770dc2722d60879c15436202ca7a9d84fad529aee57d8b05a53779f47fcd8c2e"
+      "bytes": 2281,
+      "sha256": "1432cebce7f436024b80167354996d684d28f6730271a1a263d1e1343bcf4661"
     },
     {
       "path": "src/maple-yard-life.mjs",
@@ -12180,8 +12455,8 @@
     },
     {
       "path": "src/mausoleum-crypt.mjs",
-      "bytes": 34984,
-      "sha256": "b3f6c1e2f7a211fba46d4e24e11f9377e37d1c98a825a97e79180b122ee05a29"
+      "bytes": 34988,
+      "sha256": "101d9e09669ade315e08dd71f4a9afe3eb897a350f989fd26c8657d3652261bc"
     },
     {
       "path": "src/mausoleum-layout.mjs",
@@ -12195,8 +12470,8 @@
     },
     {
       "path": "src/meadow-art.mjs",
-      "bytes": 1726,
-      "sha256": "9ca7495718eefb32bb15d8024f4ec1b8ea68610217452a7a3980ec0b5e98a516"
+      "bytes": 4028,
+      "sha256": "4fcb803852ee29d89f0aabc12d02838c18100ecfed9bad64355785545b5bb664"
     },
     {
       "path": "src/melee-geometry.mjs",
@@ -12264,29 +12539,49 @@
       "sha256": "d1bc1e2b151b453bf397c60f69add24ef7d958824db36ffc0a758cbd7c94a590"
     },
     {
+      "path": "src/moonblossom-expansion-art.mjs",
+      "bytes": 4378,
+      "sha256": "0bf92b3841a1a90f5fd64212156aabed03bfd738c05273f6ff98b52b7fa073e9"
+    },
+    {
       "path": "src/moonblossom-hive-ai.mjs",
-      "bytes": 14146,
-      "sha256": "3a59373f71a6eb95679c61d07a0f7a3cc6d591840b90dd1904f326f936d6668f"
+      "bytes": 14988,
+      "sha256": "d57ee7f30ec603caf8d592137d7e4d8d45e41027614e64462c89e08d251df5d9"
     },
     {
       "path": "src/moonblossom-hive-brood.mjs",
-      "bytes": 9417,
-      "sha256": "466ad16910dc996ebeb71ee968f9d1ac04d9f5efc5a8a762d122dd16ec97f151"
+      "bytes": 9620,
+      "sha256": "cdd3b1ea46dbb51dfc6eed79b861469fb6a827315c7b4904940bd245df47c2de"
+    },
+    {
+      "path": "src/moonblossom-hive-expansion-layout.mjs",
+      "bytes": 2389,
+      "sha256": "88462d80e052c49d91072e4208aa3ae59b2d48f957331e501356ae8c3d717d14"
+    },
+    {
+      "path": "src/moonblossom-hive-expansion.mjs",
+      "bytes": 4854,
+      "sha256": "b8fe20f599b2b84dbf2d03ca58deeadd515d8282c37dbb3b58235fdb42144a1d"
+    },
+    {
+      "path": "src/moonblossom-justice-statue.mjs",
+      "bytes": 2039,
+      "sha256": "9e2a2bd39468d472c471560f61d6f2a4a1a0c883ef6aaaf426e3762ca5975bf5"
     },
     {
       "path": "src/moonblossom-sanctum-art.mjs",
-      "bytes": 22194,
-      "sha256": "13d767ffb54616b1c595d6e8d8233840ae681c749ebbff94ca03efc9ca3e2392"
+      "bytes": 21208,
+      "sha256": "b43dd611ff59a3c20e5857208df55816765b93916e09b5e04051269289b96796"
     },
     {
       "path": "src/moonblossom-sanctum-layout.mjs",
-      "bytes": 3603,
-      "sha256": "29c16a40630fd1353cc49e34334b10c2b4a73e0a77778f33d710f1ae23cbcc0e"
+      "bytes": 3777,
+      "sha256": "652e9796f6f2a26fbcc72b4a7d59b64fac5ed7ed1540a03fcc515e300c369044"
     },
     {
       "path": "src/moonblossom-sanctum-scene.mjs",
-      "bytes": 4985,
-      "sha256": "270f5eca068812b9b2fa6c42c2e71610a104670852e3502919234cf2ce2db1f6"
+      "bytes": 5164,
+      "sha256": "8bb6f9e93b1072fc7bd81d2c1123f9cdd3f8058d33547ed8c579ab71731c3fb6"
     },
     {
       "path": "src/moonblossom-stalker-art.mjs",
@@ -12300,8 +12595,8 @@
     },
     {
       "path": "src/moonblossom-wall-stalker.mjs",
-      "bytes": 14660,
-      "sha256": "02bf05db6318e6ca035a9075cfd8083eb8caa7bf470f8bcc620510c7afc15ceb"
+      "bytes": 14517,
+      "sha256": "faeaab46fb62586aed833eb5c4c24e54ac408004c5537a42f740326777a80509"
     },
     {
       "path": "src/mountable-units.mjs",
@@ -12464,6 +12759,11 @@
       "sha256": "37c4c7a1a4d390cee2e387d5711d5456213b7228c6287c272d41cb5967201e03"
     },
     {
+      "path": "src/native-raster-key.mjs",
+      "bytes": 2614,
+      "sha256": "aadc70020c605f2b5e63482fdbc454b258f1df28e44341a74c32fdf5d29c9b70"
+    },
+    {
       "path": "src/native-skeleton-art.mjs",
       "bytes": 5154,
       "sha256": "8531d60ddea6b835ebfdfae42d4458cb4e233118521ab5e1bb30ce0a8028b41b"
@@ -12555,8 +12855,13 @@
     },
     {
       "path": "src/northern-beacon-art.mjs",
-      "bytes": 6020,
-      "sha256": "b87737a84c66b8a3227919f5212279a888075843cd6b5cf673e8167cdbac0040"
+      "bytes": 6284,
+      "sha256": "c2f6d82e35e3c98a0d05d1eb27634c04842ea81e583b8105aa5114c6b12f885c"
+    },
+    {
+      "path": "src/northern-beacon-profile.mjs",
+      "bytes": 896,
+      "sha256": "9e264c4b1af054c8879c4486da0ff2e0b014ac1b77f16a580e624b090793e5ac"
     },
     {
       "path": "src/northern-rail-art.mjs",
@@ -12805,13 +13110,13 @@
     },
     {
       "path": "src/olthoi-classic-rig.mjs",
-      "bytes": 11918,
-      "sha256": "d28679bde1036ff73fde8ced8de764ddf72baefa1a2604d00a7514221b6e1ce9"
+      "bytes": 11928,
+      "sha256": "df12386cecd112ff12ddecdc4fc1f22c3f12c7f6e0f7699ef5a064fcbdca0f62"
     },
     {
       "path": "src/olthoi-forge-art.mjs",
-      "bytes": 6380,
-      "sha256": "2e985ebd8dd724c5fc8b35035b09ff7877cd18a675e84dd49ab5e83266f9124c"
+      "bytes": 10865,
+      "sha256": "4f8131575c3999fdf52abf5a966be90c3798dd4b1513536d136e15ec1ce5e9be"
     },
     {
       "path": "src/olthoi-forge-items.mjs",
@@ -12820,8 +13125,13 @@
     },
     {
       "path": "src/olthoi-hive-art.mjs",
-      "bytes": 26320,
-      "sha256": "80cdcdb3fab01b341bfc4253b95a22e454e597f4573df2763025352436391db3"
+      "bytes": 26265,
+      "sha256": "b3d8c64675643914ac123065dbb97a599e676badf80506948fd8b2a6da35a254"
+    },
+    {
+      "path": "src/olthoi-hive-contour.mjs",
+      "bytes": 302297,
+      "sha256": "074b18b97f35438586f0a4d9c8595c4d22c91a10684d93a87c9106696ebad06a"
     },
     {
       "path": "src/olthoi-hive-ecology-art.mjs",
@@ -12830,28 +13140,33 @@
     },
     {
       "path": "src/olthoi-hive-ecology.mjs",
-      "bytes": 8381,
-      "sha256": "c5d681df68d59658b019c41beb2d1686b84abf50a9b6f27f56e5aa7c8c4001fb"
+      "bytes": 7900,
+      "sha256": "5eb07a24281535e7e1c65fd47798aedd89ba7493583aaf3117b82b8ca31e438a"
     },
     {
       "path": "src/olthoi-hive-ground-raster.mjs",
-      "bytes": 702436,
-      "sha256": "d0e308a1e23786ba0dda69bab23685a18e1cd58960e3397f843329074d842a4c"
+      "bytes": 3083090,
+      "sha256": "675cd32c33f01dbc83f58c2f3d42b993d28b3cfdcf2e83e62d49309155a5d74d"
     },
     {
       "path": "src/olthoi-hive-layout.mjs",
-      "bytes": 14387,
-      "sha256": "842aad2c446390608d80bea136a2a510e9abcf863a1996da35490e2e48d6e3ba"
+      "bytes": 16994,
+      "sha256": "fdd0648915fdda5afe5f7fae442f9da7f9ff4ea325051cc6e1d7d7e1eab43aa1"
     },
     {
       "path": "src/olthoi-hive-lighting.mjs",
       "bytes": 17212,
-      "sha256": "793f14df38a240b7218abd99a86500cd23a6145e00f111ab0888e5427dbd6d2e"
+      "sha256": "b4ed704fce09517e0d65a92b3b06250e227662598fee33dea9019fbdc5ba6456"
+    },
+    {
+      "path": "src/olthoi-hive-migration.mjs",
+      "bytes": 5350,
+      "sha256": "ff2b44eeec1e1e09b1a016820647b4086cf950c4eec3cd093148e15727b1f4b4"
     },
     {
       "path": "src/olthoi-hive-runtime.mjs",
-      "bytes": 8325,
-      "sha256": "9cb6375c1c7e069db7d6d8bd0db2133ff8fbe164095c60388f047e4da9dee596"
+      "bytes": 8507,
+      "sha256": "f59a18cd40fa12e885a92e322ea00b7fe7ca258d07cabd8380534260577ac4a6"
     },
     {
       "path": "src/olthoi-hive-scene.mjs",
@@ -12860,13 +13175,13 @@
     },
     {
       "path": "src/olthoi-island-layout.mjs",
-      "bytes": 9868,
-      "sha256": "dec98e1c54c210877422f19191de1332ef7b0557fddc713cc781e80ff2da9fd0"
+      "bytes": 9878,
+      "sha256": "7a0b2a75411a5ef196213b2ceb5c5b6d76455f4d39c36dea63639db8d9451af0"
     },
     {
       "path": "src/olthoi-save-migration.mjs",
-      "bytes": 2526,
-      "sha256": "33f5b147d4cce9fc343e0c6d1c8d2e0c382a86ea1f8721c7914cfdc0b75cd619"
+      "bytes": 3650,
+      "sha256": "422e9cc0d567b6c50a3ab6bb1b7fa75062e17e69e81c29d3973f089e63fbb3c2"
     },
     {
       "path": "src/opening-board.mjs",
@@ -12900,8 +13215,8 @@
     },
     {
       "path": "src/outdoor-lighting.mjs",
-      "bytes": 9981,
-      "sha256": "c69d9484bab38621299ef21e8c958a63e176438f93e19688b5fa83877209a504"
+      "bytes": 13753,
+      "sha256": "a2599486c61028863a254ce564a6dda0c94e1c2c3d087249b4b686997de904b5"
     },
     {
       "path": "src/outfit-keeper-art.mjs",
@@ -12940,13 +13255,13 @@
     },
     {
       "path": "src/overlook-maze-art.mjs",
-      "bytes": 12673,
-      "sha256": "f73d305fc36e01e6bb45ac2c5e3f5633b314601981de29f64a439ec5b59cd6bd"
+      "bytes": 12789,
+      "sha256": "11d3873f3b37f62f1b11dbf6fcc8ca487c2ec34912d23e6deee6b111d62332db"
     },
     {
       "path": "src/overlook-maze-layout.mjs",
-      "bytes": 10598,
-      "sha256": "7981a10d559b490839abd1f3256a94b0f47535cb4bbb532d3867fbb4f24f19c1"
+      "bytes": 12410,
+      "sha256": "3cb23383ca7b6ed30774052939065203a4cbe06fb888965be1a6147c0fb7a037"
     },
     {
       "path": "src/overlook-maze-trace.mjs",
@@ -12960,8 +13275,8 @@
     },
     {
       "path": "src/overlook-thaw-art.mjs",
-      "bytes": 4704,
-      "sha256": "5141be709778852f6e2064092c6ac5eb51208d38371091506b5358034a99ff34"
+      "bytes": 4771,
+      "sha256": "eecffc008e53acede7cfce4e55982de9e23c3d1c60d6cb030eefb50e0a1f7cdd"
     },
     {
       "path": "src/owl-companions.mjs",
@@ -12995,8 +13310,8 @@
     },
     {
       "path": "src/particles.mjs",
-      "bytes": 17223,
-      "sha256": "5079b83813d62a1fadb783b8a34a6e7bc80e3fec5238f198b7e3232c82265936"
+      "bytes": 17776,
+      "sha256": "47d12ce3fc4f2e583efeb6d4fa12f322f3d1d738df6f3c15dadbce280ad3a179"
     },
     {
       "path": "src/party-tether.mjs",
@@ -13045,13 +13360,13 @@
     },
     {
       "path": "src/performance-overlay.mjs",
-      "bytes": 11430,
-      "sha256": "b9627c902940add52842a5286b398bf211ba4008a35ad41befd3d9d893295fcf"
+      "bytes": 11928,
+      "sha256": "fe5dcdad43db9b8d1e27d1abf08ee902bf561e6b7119dd819818f650c962301f"
     },
     {
       "path": "src/performance.mjs",
-      "bytes": 4576,
-      "sha256": "5bdfb96d9ec93fcdae25134004b0c1db2aee04a852e918350273572a4025098a"
+      "bytes": 4837,
+      "sha256": "6c43d53e0689f2a1a1fdf5273985ab42bd45db636e3d29ef5fb3faebe8d81bf3"
     },
     {
       "path": "src/pet-care.css",
@@ -13120,8 +13435,8 @@
     },
     {
       "path": "src/pirate-flag-art.mjs",
-      "bytes": 2118,
-      "sha256": "fa917b5e3c3f605db7d7ac89b7d206952bf9c0c05ba20dbd59ea238ba1bd938f"
+      "bytes": 3035,
+      "sha256": "b014ebe3918f70453907a6377d8e71ad06ee5cb06a04095ecd85a34de308219a"
     },
     {
       "path": "src/pirate-parrot-art.mjs",
@@ -13184,14 +13499,19 @@
       "sha256": "1654a3348694df1696cb0d9b53fc25c504dbb1596522e50d4a9a3d78906990e2"
     },
     {
+      "path": "src/pixel-light-transport.mjs",
+      "bytes": 12953,
+      "sha256": "7dea7672714193a5f0820ca42e57520ccc646803c332ce2d945d48621068f4df"
+    },
+    {
       "path": "src/pixel-material-atlas.mjs",
-      "bytes": 10022,
-      "sha256": "98804949aff1fea08bcc0f354cf983500206d52209c707585591a7a24053cbcb"
+      "bytes": 13590,
+      "sha256": "0536736da5b23b333f8927ead2969b654d709133f6a1d91b5c37338423a8cc37"
     },
     {
       "path": "src/pixel-meadow.mjs",
-      "bytes": 9921,
-      "sha256": "3c15c8964353024906573f28b6fa2a49a17539765bbb5f356d1bbbc5788935b0"
+      "bytes": 11571,
+      "sha256": "ee2c0be35ba72a6aa0c3bbe67f569f167628c7953d5017c080dfb57eb664d92f"
     },
     {
       "path": "src/pixel-recipe-canvas.mjs",
@@ -13275,8 +13595,8 @@
     },
     {
       "path": "src/playable-lobby.mjs",
-      "bytes": 117423,
-      "sha256": "011e00d5d486837da792981c0c5347e923ebd7a3c7b156f51a061c44db409db8"
+      "bytes": 117631,
+      "sha256": "32fc1d761a3a55c0411a7db40cae86b58c373d3e4a8d01bcd9ba1812f9c9318b"
     },
     {
       "path": "src/player-head-pixels.mjs",
@@ -13290,8 +13610,8 @@
     },
     {
       "path": "src/player-motion.mjs",
-      "bytes": 194054,
-      "sha256": "4294bda5f41040f8f7895b4e2c44babebfd2d2d8c72c88cb2f4fa37e4c0afa0d"
+      "bytes": 194451,
+      "sha256": "f544062dd520858973f38afff65d54904582e224c88f00a89f16496071cbdc4c"
     },
     {
       "path": "src/player-panel-layout.mjs",
@@ -13425,8 +13745,8 @@
     },
     {
       "path": "src/quidditch-dialogue.mjs",
-      "bytes": 6826,
-      "sha256": "ea00ca7275cbaf92270726668e7b0f88ab830c6825d0de403fb563d161d55b23"
+      "bytes": 6889,
+      "sha256": "34e3425d91490a9fe1fcba5712ea474b971589199a1a8b653971f96cb73e16f4"
     },
     {
       "path": "src/quidditch-gazette.mjs",
@@ -13435,18 +13755,18 @@
     },
     {
       "path": "src/quidditch-layout.mjs",
-      "bytes": 5555,
-      "sha256": "3a5f89c7b3375be4f95fa084c8552eef693cff8bcd543c5dd80107eb6adb3b6c"
+      "bytes": 6946,
+      "sha256": "6764c49a7b930f8822ad0edf7c6df618fb12510e75377d35147f93faf22f179f"
     },
     {
       "path": "src/quidditch-match.mjs",
-      "bytes": 22433,
-      "sha256": "0bedea73a67f768d366733b024fec5905c278d1d2266e307dc97a7851ddb2a0f"
+      "bytes": 25793,
+      "sha256": "be7d206ed0c97f8d2d81e28c4251e1f51238ff45b07955bd97c65aff459013af"
     },
     {
       "path": "src/quidditch-pitch-art.mjs",
-      "bytes": 30862,
-      "sha256": "fc983f1462d28a77e7f037ad24e2a474cc9eba48de9f2de6b1ed9ad6eacb2bae"
+      "bytes": 32904,
+      "sha256": "4bb48d571f24520cf5cd2130c9b9ad3ed0814312269293746e6184967a291f28"
     },
     {
       "path": "src/quidditch-records.mjs",
@@ -13455,13 +13775,13 @@
     },
     {
       "path": "src/quidditch-scene-art.mjs",
-      "bytes": 6918,
-      "sha256": "aa1d7d3db67d9c975b71a8466a5c0639fdfadca3509ed1bedf3036f09816d58c"
+      "bytes": 6943,
+      "sha256": "f276fd09cac97d087d6b3aecd2d47736602961c815eec405930b87ee2c8dac4d"
     },
     {
       "path": "src/quidditch-scene.mjs",
-      "bytes": 11597,
-      "sha256": "15727e1eced57008e5a73f73b510aa7ff7d2b278591a0decdc1b2e874510c421"
+      "bytes": 11747,
+      "sha256": "b18790106a82172b88f7dd469b2de557d5254391e47b778cdf7293ef80689113"
     },
     {
       "path": "src/quidditch-spectators.mjs",
@@ -13490,8 +13810,8 @@
     },
     {
       "path": "src/radar-minimap.mjs",
-      "bytes": 21069,
-      "sha256": "9791a7a240fa6064f52c80156481725c8c0b0b97f2565d6a98667354a1018453"
+      "bytes": 22175,
+      "sha256": "db234b0ab2e1fc1cec2d9620fabd0758c5a9f5ef01fb4c93fdb9413e70eecbb3"
     },
     {
       "path": "src/rail-reflections.mjs",
@@ -13534,6 +13854,11 @@
       "sha256": "da97e670c15a1365c3b229527fa0430c009cee14f66b372a73b046e160def748"
     },
     {
+      "path": "src/railway-ready-cache.mjs",
+      "bytes": 3279,
+      "sha256": "382e0f51005b7c6f45ba57df98b9d1f215e3ddfc017a90296232ee3bc2be98c5"
+    },
+    {
       "path": "src/railway-render-diagnostic.mjs",
       "bytes": 2605,
       "sha256": "b16aaaf0be26e84b73f2e9c5e76076c19df97ae75784c9d4e939a5aad04dbbfb"
@@ -13560,13 +13885,13 @@
     },
     {
       "path": "src/railway-stream-worker.mjs",
-      "bytes": 29943601,
-      "sha256": "76ad0bf649a8a5de4de8d8b5e1e22ad4c11113c3eceeb66c70a1d9b7726af45b"
+      "bytes": 8357,
+      "sha256": "13aeefd0cdd43d67e7052a370ec22e2ac5902630d8784865a6b08662f0035eb8"
     },
     {
       "path": "src/railway-stream.mjs",
-      "bytes": 20524,
-      "sha256": "f5d23224ed931219df684d64eba7287e2fd8abc3dcd71a4a8df89fd872ed3d6e"
+      "bytes": 20093,
+      "sha256": "fa7274ebf55646f1074aa52d02cbbd22d2152cac0fce6eca37bbb717777d94f7"
     },
     {
       "path": "src/railway-tree-clearance.mjs",
@@ -13685,8 +14010,8 @@
     },
     {
       "path": "src/realtime-shadows.mjs",
-      "bytes": 25125,
-      "sha256": "93bbd84b7d7e0812ffaf5443c55d761fd4ff79d57fd54b8217eba988ab37678e"
+      "bytes": 25446,
+      "sha256": "da5e2285886e84afba1975110f35b4088adc7bc7d07738d91c441adc33adf1e1"
     },
     {
       "path": "src/reaper-ai.mjs",
@@ -13720,8 +14045,8 @@
     },
     {
       "path": "src/redwood-art.mjs",
-      "bytes": 27644,
-      "sha256": "c35ec7425730a263a8de6e9def5a06c9ff2ab0256ba4be034aee46d7d7665ccc"
+      "bytes": 28571,
+      "sha256": "af5ef5f9fd3e7971d56094e26dd684172e1e9c64d06d91680ab2ebef86b1723f"
     },
     {
       "path": "src/redwood-bear-motion.mjs",
@@ -13760,8 +14085,8 @@
     },
     {
       "path": "src/redwood-layout.mjs",
-      "bytes": 10046,
-      "sha256": "8cea99d5b25e6befb9c0a6ffa99c53cdec385601e4e6ae7e23372f40ea95ce1f"
+      "bytes": 11762,
+      "sha256": "7a559d9c4e610cf7e3d8a6beadd3914485ac9337c05dc36512b01569ffd03535"
     },
     {
       "path": "src/redwood-lighting.mjs",
@@ -13780,18 +14105,18 @@
     },
     {
       "path": "src/redwood-traversal.mjs",
-      "bytes": 7457,
-      "sha256": "7dee8adf290e60612abe0f8a33c3199795cc422aa3146a87d65f403dd8846388"
+      "bytes": 7842,
+      "sha256": "62a8f4f204844f56c9ef4e2f1414516993480c85c4d8628fcfbc74d133f5898a"
     },
     {
       "path": "src/redwood-tree-art.mjs",
-      "bytes": 16761,
-      "sha256": "39206fe8dd028717115f4a41bcd8a2956266253e14f9ccfc4aa4feefc013a3f6"
+      "bytes": 24530,
+      "sha256": "35d82b03f538dfb4ff08dc2b97e8e4fc8f75dd41eba0bd0dc943978621827150"
     },
     {
       "path": "src/redwood-village-art.mjs",
-      "bytes": 20828,
-      "sha256": "edd796c867ce353c99fef727a8223ec35febe960fada5cd3216cecdad3630c7c"
+      "bytes": 23142,
+      "sha256": "2a3bba39d10c8d08181211de8ef9c3ddb7648f385dfe3e7b2cacb78955d4db7a"
     },
     {
       "path": "src/redwood-wayfinding-art.mjs",
@@ -13985,8 +14310,8 @@
     },
     {
       "path": "src/render.mjs",
-      "bytes": 134144,
-      "sha256": "da383d70722895a1c057a5bb62d515204d901965745743562bbbdd604efa1217"
+      "bytes": 134759,
+      "sha256": "28db25cf5f2c52ec669114a5315d79538f945130cc64a6aab0b87985af92e6d6"
     },
     {
       "path": "src/rendering/characters/explorer-bald-head.mjs",
@@ -14015,13 +14340,18 @@
     },
     {
       "path": "src/rendering/grass/batches.mjs",
-      "bytes": 2105,
-      "sha256": "d2d83bf8f183724e36b656365e29af0805c10d7118d16170578ffb111bb48efd"
+      "bytes": 2115,
+      "sha256": "8b658dd1fa9f3fcf5d9bb9e8618a37caa8a87aff2520715c9679ca3daddef389"
     },
     {
       "path": "src/rendering/grass/crop-actors.mjs",
       "bytes": 1336,
       "sha256": "5a61914f872eac69a28641cd75abc378dacb4cc228104b287d1b6e78c09ef2af"
+    },
+    {
+      "path": "src/rendering/grass/culling.mjs",
+      "bytes": 2752,
+      "sha256": "f2f9b42dfd1917dc911a7502c3ff0803fccd7f8d6b49dd6699e3eb3088852574"
     },
     {
       "path": "src/rendering/railway/bank-geometry.mjs",
@@ -14245,8 +14575,8 @@
     },
     {
       "path": "src/scenery-batches.mjs",
-      "bytes": 4687,
-      "sha256": "530a08130649f4cfd4cf4e01a1ad6628249fda4dd2ece377828efc447ec923f4"
+      "bytes": 5853,
+      "sha256": "c7ce8192e95ff201f69e407754aec62d41f1ecabb6a43d079887932300b6372a"
     },
     {
       "path": "src/school-scarves.mjs",
@@ -14325,8 +14655,8 @@
     },
     {
       "path": "src/session.mjs",
-      "bytes": 7959,
-      "sha256": "4d306f0e963f6138607c41a8016696f74f7f1b584ad728e2df256381c8e0bb6a"
+      "bytes": 8439,
+      "sha256": "911183becba6cfacea5ce8eadf853a5cd432c649347705905c28a540a398764d"
     },
     {
       "path": "src/settings-camp.css",
@@ -14447,6 +14777,11 @@
       "path": "src/sheep-wow-motion.mjs",
       "bytes": 404,
       "sha256": "bba722b6704ccdc3d2ea8f295eecdd44188c308ba1c16e3323326583831cc661"
+    },
+    {
+      "path": "src/shellreef-forest-grass.mjs",
+      "bytes": 3489,
+      "sha256": "81e2b72c26b537f5a132deda1f17cc3753ca16cab5a00f0437187ee5e4b5775f"
     },
     {
       "path": "src/shield-art.mjs",
@@ -14575,8 +14910,8 @@
     },
     {
       "path": "src/sister-layout.mjs",
-      "bytes": 1837,
-      "sha256": "ff98f53ed7c081bf42372f3f4ffdddc34ea20f996913581274dd4dc5740fb9a5"
+      "bytes": 2215,
+      "sha256": "88fd15152a55414c7717b6caf84c4bf01fde469d5afbc97864676c8a9707b104"
     },
     {
       "path": "src/sister-temple-art.mjs",
@@ -14585,8 +14920,8 @@
     },
     {
       "path": "src/sister-trial.mjs",
-      "bytes": 11228,
-      "sha256": "35d160f68f0f32f516dd1900ddf9c8618d60d3ed938e1d29159a512572cd8ac5"
+      "bytes": 11408,
+      "sha256": "e9a78358d7240166f31447e7cf8a29ae73583d95ba032f8fe2de7d309a3dc1ac"
     },
     {
       "path": "src/skeleton-equipment.mjs",
@@ -14735,8 +15070,8 @@
     },
     {
       "path": "src/spider-motion.mjs",
-      "bytes": 10134,
-      "sha256": "909316547a573fea24727e3863d40c47e565a90070846d3f78ee39439ddefc5f"
+      "bytes": 10293,
+      "sha256": "ba91422b1a3b91eb2ae64888962d5e4d7348cddecf08c35671f4ffced85a1f67"
     },
     {
       "path": "src/spider-silk-palette.mjs",
@@ -14915,8 +15250,8 @@
     },
     {
       "path": "src/storage-art.mjs",
-      "bytes": 4366,
-      "sha256": "6dbcaebc193690e4eec0c1779535556e5cc8e03514a3168ff3856f7bb092195d"
+      "bytes": 4701,
+      "sha256": "5cb77f024ec29eb5f8d7b419bacf98444565d0ca0d7167d16333df252fc5a917"
     },
     {
       "path": "src/storage-portals.mjs",
@@ -15015,8 +15350,8 @@
     },
     {
       "path": "src/succubus-charm.mjs",
-      "bytes": 7422,
-      "sha256": "b53533d87387212bc064f12339b27a0c7bc107c80c08cae1ab429ea56f889956"
+      "bytes": 7561,
+      "sha256": "99ed9901ea713215951d7efa6400ba182ba7720924f81931aceac538876b1c78"
     },
     {
       "path": "src/succubus-motion.mjs",
@@ -15130,8 +15465,8 @@
     },
     {
       "path": "src/tarantula-variants.mjs",
-      "bytes": 796,
-      "sha256": "c536484ad6572d4ee094c0b1e9240964c73c305579626fd42d54078b8d615a29"
+      "bytes": 814,
+      "sha256": "0d161d082939d5ead984fa2f928cc8c051ff0225bd4a7112a571b4ef2a77f8d9"
     },
     {
       "path": "src/tarot-card-data.mjs",
@@ -15330,8 +15665,8 @@
     },
     {
       "path": "src/train-bridge-art.mjs",
-      "bytes": 6479,
-      "sha256": "bf13189bf1903a8ddd23688ce353b8716848e2d0aa6f69d5fe719943c7955aba"
+      "bytes": 6648,
+      "sha256": "6926ebfe2d6c8c83c2bb0e54b765416b31ac39fe0bf688b1f3dda8923363fa90"
     },
     {
       "path": "src/train-bridges.mjs",
@@ -15505,8 +15840,8 @@
     },
     {
       "path": "src/train-test.mjs",
-      "bytes": 128070,
-      "sha256": "2845d495862060cae880e7ab79f0781c0ae7f3f1bee78209ecffb4edfa4a0b44"
+      "bytes": 132476,
+      "sha256": "66ef4b1dec1bd2299f5750901a1a2caee2e10538518c83fcf3ab86466191fbb7"
     },
     {
       "path": "src/train-ticket-dialogue.mjs",
@@ -15550,8 +15885,8 @@
     },
     {
       "path": "src/train-world-art.mjs",
-      "bytes": 165440,
-      "sha256": "cd74edf4cfc1cdb3d88d7b724675da45594d0eee1d840cc233e9a43a4cfdaf5c"
+      "bytes": 168578,
+      "sha256": "c44b7d5dc081d73186f184efa8ac4b71de7bc630ebd75fa739f38f6aa3a8d603"
     },
     {
       "path": "src/training-points.mjs",
@@ -15585,8 +15920,8 @@
     },
     {
       "path": "src/tree-cast-shadow.mjs",
-      "bytes": 6235,
-      "sha256": "9a12e65489908fbc12ba65793fd52236b0fc925a7b7be998332a485b9d4ae5ef"
+      "bytes": 7790,
+      "sha256": "d745c71b0c742d7a9e4da3b5b3cea140d222ed46f9488fa8fddca191b3842518"
     },
     {
       "path": "src/tree-fall.mjs",
@@ -15609,9 +15944,19 @@
       "sha256": "82225b57cccf3ceba3f044cf0b9774fb20f0ec104372ba1085a32cd663966795"
     },
     {
+      "path": "src/tunnel-falls-art.mjs",
+      "bytes": 7115,
+      "sha256": "406810f71ecec96f26f3a88cfcba0c8e24a50c6f72053624614abac50e10db5a"
+    },
+    {
       "path": "src/tunnel-library-hearth.mjs",
-      "bytes": 1024,
-      "sha256": "6561e0daf7d15417bbde623db906bbb95f6986f58b1d6cd71ff49f2f1ffaab7b"
+      "bytes": 1215,
+      "sha256": "975a54957ae57db04a32a77f4aa62a62593e1846207c0188b505326e4a8688a1"
+    },
+    {
+      "path": "src/tunnel-library-layout.mjs",
+      "bytes": 1392,
+      "sha256": "5df931e9a65e3fe14a3fee8a2675a1546c8b0bc8703f428b23ab4787ff6762e0"
     },
     {
       "path": "src/tunnel-secrets.mjs",
@@ -15620,8 +15965,8 @@
     },
     {
       "path": "src/tunnel-trail-art.mjs",
-      "bytes": 7685,
-      "sha256": "493c7f4e2f7f356134722e3cc413b51991ad93584df3dcaccb9314b938d102aa"
+      "bytes": 7720,
+      "sha256": "b5d7f16d944928a3fa59f7515f6533f84c38854517a98db5c9e76ccba0a0e25d"
     },
     {
       "path": "src/turkey-wow-motion-data.mjs",
@@ -17610,8 +17955,8 @@
     },
     {
       "path": "src/water-interactions.mjs",
-      "bytes": 23610,
-      "sha256": "274c93d6d450ea0d435ae8002479ab1847eb27a49a71e01806361d4eeab9c52d"
+      "bytes": 25826,
+      "sha256": "e42615d87d6a87092607dac827266ba812a62e7c49d91e6d0945678d4d8d4fdb"
     },
     {
       "path": "src/water-reality-visual.mjs",
@@ -17625,8 +17970,8 @@
     },
     {
       "path": "src/water-surface.mjs",
-      "bytes": 5716,
-      "sha256": "52864a302c4a9b96353c3a469d312d2dd63b7b85a09d11795bea0db752ed1b49"
+      "bytes": 5861,
+      "sha256": "8123b62f9c27eac9e5a22894e9ae5de9cdb1d2255b3570171c373915df19fd50"
     },
     {
       "path": "src/wayfarer-cutaway.mjs",
@@ -17650,8 +17995,8 @@
     },
     {
       "path": "src/wearable-art.mjs",
-      "bytes": 12071,
-      "sha256": "333cf00b0aa44679eb88a11660273a41eafc3f8cd26f4525071fb81cbe014ba3"
+      "bytes": 12347,
+      "sha256": "1167abd3f1bed473794234885c5579ca54de023059ba5a301a490a7ced4c623a"
     },
     {
       "path": "src/weather-art.mjs",
@@ -17805,8 +18150,8 @@
     },
     {
       "path": "src/wild-biome-spawns.mjs",
-      "bytes": 58593,
-      "sha256": "6635601a7a8946d2670d4bddad4574c5a485f97e5c6f8188b8214f57c2433b8a"
+      "bytes": 58983,
+      "sha256": "838a6c6d0ecc12a3bcb456b0527a8cf3d20e5747c9192517704e8e4ffa5175ea"
     },
     {
       "path": "src/wild-board-cards.mjs",
@@ -17915,8 +18260,8 @@
     },
     {
       "path": "src/wild-cemetery-site.mjs",
-      "bytes": 7198,
-      "sha256": "c74846e099528c70047507f398d26c247e4b3c19635bf3808d8486df9f761461"
+      "bytes": 6716,
+      "sha256": "a52b18f0f569931f2d3b805b16f7a37bee99569f091cb3ccdde85965fd00a846"
     },
     {
       "path": "src/wild-chest-placement.mjs",
@@ -17979,14 +18324,19 @@
       "sha256": "f45072a9aa7b05f480af5d046a3bebf017f87d66e2fe22d1bb832ec8434fd8b7"
     },
     {
+      "path": "src/wild-four-islands-layout.mjs",
+      "bytes": 7466,
+      "sha256": "27d6f622253f1c2a0c18139b28a5aee5963f8a8bb19d834afcce80bec891071b"
+    },
+    {
       "path": "src/wild-habitat-ecology.mjs",
       "bytes": 14768,
       "sha256": "a068a6a79c602a860ab4f6fe556316a4199668299db97139fbb6e5c02a71378a"
     },
     {
       "path": "src/wild-homestead-layout.mjs",
-      "bytes": 8768,
-      "sha256": "6e4199d3a78604ba7eec176857887ee8753853c84d6b2337c3f1fc78d27fe669"
+      "bytes": 10783,
+      "sha256": "5bffd1fed78abaa237b904d656d98ea795ecbccff5217c9b623673485dd88505"
     },
     {
       "path": "src/wild-homestead-pool-art.mjs",
@@ -18035,13 +18385,13 @@
     },
     {
       "path": "src/wild-landmark-buildings.mjs",
-      "bytes": 13815,
-      "sha256": "fd9d0d307216a16471d6f32380280db66bb49b7ce3e2bf3996fdbd38af1f780c"
+      "bytes": 15695,
+      "sha256": "b48539b346a8ed266bebf298f70dcaaab57cf89cebd266e9f348ce58c9ad0dad"
     },
     {
       "path": "src/wild-lands-art.mjs",
-      "bytes": 46259,
-      "sha256": "0e4030e0993ee4f3756a9eff801f18b19b09eab14b31cee75742156e72e20dd4"
+      "bytes": 48363,
+      "sha256": "08b9dc86dc6a035106e9322b85ca48a0cf43513aed779a0627f0b19d59edee51"
     },
     {
       "path": "src/wild-lands-content.mjs",
@@ -18050,13 +18400,13 @@
     },
     {
       "path": "src/wild-lands-geography.mjs",
-      "bytes": 24070,
-      "sha256": "2057fe1635afd30c6541487259fbfeffe342dcb4e8809b60e13563ab36526a18"
+      "bytes": 25436,
+      "sha256": "a8a0100eed69414a85576308e1937815f4af72b092c8ff5d8cc1bcdfa91d056e"
     },
     {
       "path": "src/wild-lands-minimap-base.mjs",
-      "bytes": 3036,
-      "sha256": "7c7359a4df3b7ca34734c023253e00323f0c41a11a843fbd92b5cefb30740d03"
+      "bytes": 3333,
+      "sha256": "44c2b090e342d1049c9dd6cf294389a4ffbc7c33ef087f3bda717c3240ae1d6b"
     },
     {
       "path": "src/wild-lands-minimap-icons.mjs",
@@ -18065,8 +18415,8 @@
     },
     {
       "path": "src/wild-lands-minimap-preview.mjs",
-      "bytes": 1530,
-      "sha256": "7a76e79577d7d1b61dc7afa41d0d8f9b0c4808c7baabd6745077aa9f1d83bd2a"
+      "bytes": 2817,
+      "sha256": "bbef58db31cc68f465398009cd527ec557b2eabb93e5d573fbebe5aa32f819e2"
     },
     {
       "path": "src/wild-lands-realm-map.mjs",
@@ -18075,13 +18425,13 @@
     },
     {
       "path": "src/wild-lands-session.mjs",
-      "bytes": 11205,
-      "sha256": "dedf4f3732f3028a1e9ef6980ed2ce323c3a9d85f76d651369bef7768554a455"
+      "bytes": 11891,
+      "sha256": "c3bfa6841a29c7f6a0d6e24ec78fc8cd71574dae1e73bf44d3817fbdcc6d71ff"
     },
     {
       "path": "src/wild-lands-world.mjs",
-      "bytes": 18990,
-      "sha256": "9899ea1dbc68cb4663e5cb095185763c62c249f3a7cc0fc4778bbd5ea9cdbb76"
+      "bytes": 20235,
+      "sha256": "4b7fd35dd0a1a5749267567636d44286a910e5c773dcdf8d300cb320fcdc1f11"
     },
     {
       "path": "src/wild-lands.mjs",
@@ -18130,8 +18480,8 @@
     },
     {
       "path": "src/wild-native-biomes.mjs",
-      "bytes": 51966,
-      "sha256": "4d028b1899e15fef0c44d5e529c1ceb23741eadfe737fce240d1b169b4d1d7bf"
+      "bytes": 55706,
+      "sha256": "7ee134a8b2dff34039ee409604270bf19d087ab6c7a45d875935c5324cfce24e"
     },
     {
       "path": "src/wild-north-art.mjs",
@@ -18230,18 +18580,18 @@
     },
     {
       "path": "src/wild-surface-relics.mjs",
-      "bytes": 1107,
-      "sha256": "528dce048cd5878243e8988390941770577af4479942323d6ed2c9c99fe0674b"
+      "bytes": 1216,
+      "sha256": "1151f2b66ee8f2cd3224828676eaf394d39456efd08053a2e259ba668a7dc7c0"
     },
     {
       "path": "src/wild-terrain-transitions.mjs",
-      "bytes": 4119,
-      "sha256": "b5888a8649db14883f316169856d99cee0cdfaa47f1c9b291e0bfa49da3c55fa"
+      "bytes": 5415,
+      "sha256": "073cf5dbc6779cc3bba04e9fb43a62bee1b832fb030b17372f1d3b89163495ca"
     },
     {
       "path": "src/wild-water-art.mjs",
-      "bytes": 26533,
-      "sha256": "2ebb09ac172c5d12a48b7167741bf37570598f16544fa6bfc1458da8b3b67d13"
+      "bytes": 26823,
+      "sha256": "24eb8935b852ce96a6f009e14c0b1ace20eeb6a695eda6951ea38ca351a9f713"
     },
     {
       "path": "src/wild-weather-art.mjs",
@@ -18255,8 +18605,8 @@
     },
     {
       "path": "src/wild-wheat-fields.mjs",
-      "bytes": 6910,
-      "sha256": "28d5653a96f02c5146fb7d0c94a2e938369e2ab38a2e06ba845f028cb1d0a4bb"
+      "bytes": 11789,
+      "sha256": "a2ac6602a86b99fcf0d61a3c4b87d6e72fd4805f907a991dbd6f2a778e13b9b6"
     },
     {
       "path": "src/wildbound-chess-armies.mjs",
@@ -18405,8 +18755,8 @@
     },
     {
       "path": "src/wildbound-chess-worker.mjs",
-      "bytes": 4413,
-      "sha256": "d27f16cff76e33f8cfc23c4331cd23908f69214d7ac8fe8e41008a0266f69e39"
+      "bytes": 192,
+      "sha256": "2fe96edfc740c84e16ff9c3e9e152adf903f4d44e8c312a2bcb322636926476d"
     },
     {
       "path": "src/wildbound-chess.css",
@@ -18490,8 +18840,8 @@
     },
     {
       "path": "src/wildbound-north-desert-art.mjs",
-      "bytes": 9041,
-      "sha256": "1f67940c568ef45d5d4c38b703678d59767419f71ddd51bb7ef3c10e2b732583"
+      "bytes": 11950,
+      "sha256": "8460ef58ae304a66fb2e775b328b7127ed3918d229e12d404be3b803c2e45bb6"
     },
     {
       "path": "src/wildbound-north-desert.mjs",
@@ -18525,13 +18875,13 @@
     },
     {
       "path": "src/wildbound-twilight-lighthouse-art.mjs",
-      "bytes": 15435,
-      "sha256": "ff696a2af137226252c0a1abb09a31025afbfda51cddc193a896b1113f20f379"
+      "bytes": 15568,
+      "sha256": "6a9307d0fd5e74c8b6ba8b1750f97e4bef94301035b647686ec1531e244fd5d5"
     },
     {
       "path": "src/wildbound-twilight-lighthouse.mjs",
-      "bytes": 12313,
-      "sha256": "9a9db0d7c6c1bd368594d9a40c49e4da812261c11338e0557719c8fc6b8715e6"
+      "bytes": 12524,
+      "sha256": "4f9b8f90985b5d9e2bd6768ddce8199bfd7317eb19739899ae79763407efc324"
     },
     {
       "path": "src/wildbound-twilight-pool-shader.mjs",
@@ -18550,13 +18900,13 @@
     },
     {
       "path": "src/wildbound-world-worker.mjs",
-      "bytes": 29289660,
-      "sha256": "a3e3947b6cce799c0d55aaa7c6099125e1a60d983b86ef2bf3a162f0fbff7b9a"
+      "bytes": 233,
+      "sha256": "cc52c2296fdf6f1e4362a4bfbe29d64a45b274098c1ea71524633be5509c166d"
     },
     {
       "path": "src/wildbound.css",
-      "bytes": 1050233,
-      "sha256": "c77ad4510d3860144c70d45d9df87da4683f56c9e1890109aa0af93d39ecd8f7"
+      "bytes": 990628,
+      "sha256": "3848b12a1c7e301b947a641ffda24f7033e4542524af3e96c933ecd90d27c9e0"
     },
     {
       "path": "src/wing-flight.mjs",
@@ -18710,8 +19060,8 @@
     },
     {
       "path": "src/world.mjs",
-      "bytes": 16068,
-      "sha256": "fe1850c65e5f0c254de67ac20a13ee429ed40f5a307aea4137acf9d85223ad72"
+      "bytes": 16215,
+      "sha256": "f102f20e750a007f042a86dc89068d7ec5e1010fe49a54290cab5a1e17df9128"
     },
     {
       "path": "src/worlds-ui.mjs",
