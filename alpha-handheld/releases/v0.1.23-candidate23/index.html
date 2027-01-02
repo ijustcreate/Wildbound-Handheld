@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script src="src/handheld-web-storage.js"></script>
     <script src="src/handheld-preflight.js"></script>
-    <meta name="wildbound-handheld-build" content="H700-Alpha1">
+    <meta name="wildbound-handheld-build" content="v0.1.23-candidate23">
     <link rel="icon" href="assets/wildbound-icon.png">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -10,9 +11,8 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'"
     />
-    <title>Wildbound Handheld · H700 Alpha 1</title>
+    <title>Wildbound · Alpha 333 Handheld</title>
     <link rel="stylesheet" href="src/wildbound.css">
-    <link rel="stylesheet" href="src/crt-filter.css">
     
     
     
@@ -63,8 +63,10 @@
     
     
     
-    <link rel="stylesheet" href="src/handheld.css">
-    <link rel="stylesheet" href="src/loading-progress.css">
+    
+    
+    
+      <link rel="manifest" href="../../wildbound-handheld.webmanifest">
   </head>
   <body>
     <div id="loading">
@@ -79,7 +81,7 @@
     </div>
     <script src="src/loading-trail.js"></script>
     <script src="src/loading-progress.js"></script>
-    <script src="src/boot.js"></script>
+    <script src="src/handheld-web-boot.js"></script>
     <header id="site-header">
       <a class="brand" href="#" id="home-link"
         ><span class="brand-mark">✦</span> WILDBOUND

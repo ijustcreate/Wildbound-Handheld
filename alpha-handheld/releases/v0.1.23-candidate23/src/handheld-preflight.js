@@ -1,11 +1,14 @@
 // Before the game's modules read saved preferences. This is present only
 // in the separate RG34XXSP build. Do not overwrite an existing player choice.
 (()=>{
- const profile=Object.freeze({enabled:true,edition:'handheld-h700-rocknix-a1',faceInputOrder:'printed-abxy-primary',rasterScale:1,targetFps:30,panelWidth:720,panelHeight:480});
+ const allowed=globalThis.wildboundHandheldStorageReady===true;
+ Object.defineProperty(globalThis,'wildboundHandheldWebBlocked',{value:!allowed,writable:false,configurable:false});
+ if(!allowed)return;
+ const profile=Object.freeze({enabled:true,edition:'handheld-h700-web-a1-pages',browserStandardInput:true,faceInputOrder:'standard-positional',hostedGifLoading:true,rasterScale:1,targetFps:30,panelWidth:720,panelHeight:480});
  Object.defineProperty(globalThis,'wildboundHandheld',{value:profile,writable:false,configurable:false});
  document.documentElement.dataset.wildboundHandheld='rg34xxsp';
- // RetSurf runs on a dedicated data folder + stable wildbound-handheld.localhost
- // origin. Never load desktop or regular web profiles.
+ // Namespaced browser Storage was installed before this preflight.
+ // Do not force any native controller labels.
  try{
   const defaults={
    'wildbound-shadow-style':'simple',

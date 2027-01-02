@@ -1,6 +1,6 @@
 {
   "edition": "handheld-web-alpha",
-  "version": "v0.1.22-candidate22",
+  "version": "v0.1.23-candidate23",
   "status": "integrated-source-qa-verified",
   "storageNamespace": "wildbound-handheld-alpha:",
   "browserStandardInput": true,
@@ -10,14 +10,14 @@
     720,
     480
   ],
-  "path": "alpha-handheld/releases/v0.1.22-candidate22/",
+  "path": "alpha-handheld/releases/v0.1.23-candidate23/",
   "stablePath": "alpha-handheld/",
-  "sourceTreeSha256": "6579b9102b6ab1bc13df0fe70a785ee709434704ae40d2df58ec54b93fd00174",
-  "buildInput": "Exact Candidate22 native source locked to Alpha332; cumulative environment, graphics, performance, cave/hive/guild and boss work. Hosted adapters retain browser storage and game save behavior. Hosted delivery bundles the exact game source to reduce browser module requests; no game/save changes.",
-  "previousPublishedCommit": "cbb2ee4db160e991eb910807918290e63cf725c5",
+  "sourceTreeSha256": "7a37bc3a678ecf46d517dbca5dc17c23af8e9b5ef8bb2516fd7acaec6105bc39",
+  "buildInput": "Exact Alpha333 native source checkpoint; compiled hosted delivery retains separate browser saves and standard controller mapping.",
+  "previousPublishedCommit": "92f05c7146826b7167255b4c4ec3f98cd81c0941",
   "sourceTreeDigestMethod": "SHA-256 of sorted lines sha256<two spaces>path<LF> for every runtime file excluding HANDHELD-WEB-BUILD.json itself",
-  "nativeTargetManifestSha256": "476afd36426578a7dbcdb381d45a0816dc69831d21f2e54e55f07a2be4988ffe",
-  "nativeTargetFiles": 3852,
+  "nativeTargetManifestSha256": "b6009722323d730c122194df6ceb1c6a399a5509ec42c6fd7591a8d80653245c",
+  "nativeTargetFiles": 4566,
   "nativeDownloads": [
     {
       "variant": "Candidate20-to-Candidate21-Final",
@@ -298,5 +298,10 @@
   "publicVersion": "Alpha 331 Handheld",
   "gameVersion": "alphav0.331",
   "delivery": "esbuild 0.28.2, Safari 16.4 ESM; verified game source remains exact at previous commit",
-  "unbundledSourceCommit": "3e39b56bb48e1f70714a975874261243d8f04d17"
+  "unbundledSourceCommit": "3e39b56bb48e1f70714a975874261243d8f04d17",
+  "sourceCommit": "602a3f147742f66f2e7ce953ff0e817a917a268f",
+  "releaseOnlyOmissions": [
+    "assets/concepts/ (non-runtime reference art; complete source retained in immutable native checkpoint)",
+    "assets/sfx/dragon2/ reference recordings"
+  ]
 }
