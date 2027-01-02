@@ -6,7 +6,7 @@
 
 [Main Wildbound repository](https://github.com/ijustcreate/Wildbound) · [Regular Wildbound Web Alpha](https://ijustcreate.github.io/Wildbound/alpha/) · [Project presentation](https://wildbound-worlds-pitch.felix13.chatgpt.site/) · [Share a bug or idea](https://ijustcreate.github.io/Wildbound/feedback/)
 
-## Current Alpha · 332 Handheld
+## Current Alpha · 334 Handheld
 
 **[Play Alpha 334 Handheld](https://ijustcreate.github.io/Wildbound-Handheld/alpha-handheld/)** · [Regular Web Alpha 334](https://ijustcreate.github.io/Wildbound/alpha/) · [Main Wildbound repository](https://github.com/ijustcreate/Wildbound)
 
