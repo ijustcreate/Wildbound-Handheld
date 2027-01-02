@@ -1,6 +1,6 @@
 {
   "edition": "handheld-web-alpha",
-  "version": "v0.1.23-candidate23",
+  "version": "v0.1.24-candidate24",
   "status": "integrated-source-qa-verified",
   "storageNamespace": "wildbound-handheld-alpha:",
   "browserStandardInput": true,
@@ -10,14 +10,14 @@
     720,
     480
   ],
-  "path": "alpha-handheld/releases/v0.1.23-candidate23/",
+  "path": "alpha-handheld/releases/v0.1.24-candidate24/",
   "stablePath": "alpha-handheld/",
-  "sourceTreeSha256": "7a37bc3a678ecf46d517dbca5dc17c23af8e9b5ef8bb2516fd7acaec6105bc39",
-  "buildInput": "Exact Alpha333 native source checkpoint; compiled hosted delivery retains separate browser saves and standard controller mapping.",
+  "sourceTreeSha256": "9f5230113e0ce6503c6f4ac3acac45d9076b8e38a8de2d2c6b5316da0ec78bef",
+  "buildInput": "Exact Alpha334 native source checkpoint; compiled hosted delivery retains separate browser saves and standard controller mapping.",
   "previousPublishedCommit": "92f05c7146826b7167255b4c4ec3f98cd81c0941",
   "sourceTreeDigestMethod": "SHA-256 of sorted lines sha256<two spaces>path<LF> for every runtime file excluding HANDHELD-WEB-BUILD.json itself",
-  "nativeTargetManifestSha256": "b6009722323d730c122194df6ceb1c6a399a5509ec42c6fd7591a8d80653245c",
-  "nativeTargetFiles": 4566,
+  "nativeTargetManifestSha256": "a50c8582b4fcf88557a22a76c183f9494b0e2582b220455b82a5655da5c931b0",
+  "nativeTargetFiles": 4569,
   "nativeDownloads": [
     {
       "variant": "Candidate20-to-Candidate21-Final",
@@ -299,7 +299,7 @@
   "gameVersion": "alphav0.331",
   "delivery": "esbuild 0.28.2, Safari 16.4 ESM; verified game source remains exact at previous commit",
   "unbundledSourceCommit": "3e39b56bb48e1f70714a975874261243d8f04d17",
-  "sourceCommit": "602a3f147742f66f2e7ce953ff0e817a917a268f",
+  "sourceCommit": "20fc299b54304c620c54e9d1ddb443e8a43d82b3",
   "releaseOnlyOmissions": [
     "assets/concepts/ (non-runtime reference art; complete source retained in immutable native checkpoint)",
     "assets/sfx/dragon2/ reference recordings"

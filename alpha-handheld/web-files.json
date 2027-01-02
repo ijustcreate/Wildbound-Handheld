@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "v0.1.23-candidate23",
-  "bytes": 477002291,
+  "version": "v0.1.24-candidate24",
+  "bytes": 477149593,
   "files": [
     {
       "path": ".nojekyll",
@@ -11,12 +11,12 @@
     {
       "path": "HANDHELD-WEB-BUILD.json",
       "bytes": 15727,
-      "sha256": "a9e1e648e4267d9181dde0831c25e04632dd0b35e69d1ea2dfcf50baf8bc129c"
+      "sha256": "f0d625d0b914edc62578a179d048b59f8c22b8166c9c318c26fb5c877087312f"
     },
     {
       "path": "app.mjs",
-      "bytes": 37952307,
-      "sha256": "7c40e5d963a4a3e2ddf6e07e30a74b979072106a6ff510b0617a0008bd76fafb"
+      "bytes": 37985696,
+      "sha256": "57f459587bfa37ae45515433a1b22518cd420b50676fa64ff785c55041f7478a"
     },
     {
       "path": "assets/8way-pixel-effects/LICENSE",
@@ -9490,8 +9490,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 40015,
-      "sha256": "bd14efb7da8a2d7c172f5db23791b7dc1527152daa1b953f359e83ec21206d2a"
+      "bytes": 40013,
+      "sha256": "6ce73591d226d684e64c42e8fc6da1961b3b064f07ab9544961d62ae3fcda3d7"
     },
     {
       "path": "src/action-feedback.mjs",
@@ -9545,8 +9545,8 @@
     },
     {
       "path": "src/adventure.mjs",
-      "bytes": 120047,
-      "sha256": "a73481d2395b424a5b00bac92abb71aeb90741bec0695cb596f532db677844ba"
+      "bytes": 120220,
+      "sha256": "d9514ca9346eb65b06ef7c65a31b13be0399360aca8daff9aef1235ff8026410"
     },
     {
       "path": "src/alan-ally.mjs",
@@ -9650,8 +9650,8 @@
     },
     {
       "path": "src/animation.mjs",
-      "bytes": 72036,
-      "sha256": "1b613d3d7da446aaa8e03634964e9dbf2f21d4efc549b7f17b26c565d3290b31"
+      "bytes": 72426,
+      "sha256": "38ffd50c848e0a0b6ca05a987fe70f13b26c9e81c456a7a997c6fe300dec107b"
     },
     {
       "path": "src/ao-lighting-view.mjs",
@@ -9745,8 +9745,8 @@
     },
     {
       "path": "src/banshee-gear-art.mjs",
-      "bytes": 4464,
-      "sha256": "16327bce4b41ac61f6636cb7d18d2963fadf7c8b6d5bcb71502dcf7e1a651f0a"
+      "bytes": 6577,
+      "sha256": "2d639416a8a08bdfb3bd52a100a346b1eb398758b9e0b0a48c06b2eb45f50ff0"
     },
     {
       "path": "src/banshee-motion.mjs",
@@ -9835,8 +9835,8 @@
     },
     {
       "path": "src/beast-motion.mjs",
-      "bytes": 18984,
-      "sha256": "d847d03c59f0884fad80ed800e51211a335b3abeeeb860451bc35d4c15d887f4"
+      "bytes": 19562,
+      "sha256": "9f9bcdd02ec5e21308fe88ac837bc529692357e67cd5fd317dd1bc6af45bc5bc"
     },
     {
       "path": "src/bee-art.mjs",
@@ -9925,8 +9925,8 @@
     },
     {
       "path": "src/blinky-monarch-art.mjs",
-      "bytes": 8412,
-      "sha256": "519e4eaae538c0c84c486f5835dc4255651a1feca1121f2e80f36db02a3b0ce4"
+      "bytes": 8163,
+      "sha256": "ae8a6b73779b46ad15bc660946c9f9814539d4ffc9832669f7674fb8e9eda0d4"
     },
     {
       "path": "src/blinky-wow-motion-data.mjs",
@@ -10080,8 +10080,8 @@
     },
     {
       "path": "src/boot.js",
-      "bytes": 6091,
-      "sha256": "034c728fb7eb56798d475f5566589732a3f4308771f99afa333facd19310d2ce"
+      "bytes": 6389,
+      "sha256": "678c6e859f4662f45f3ef5a4b6522d15e13063eba228dd70f9ce01f18a4b2977"
     },
     {
       "path": "src/borgin-heart-dialogue.mjs",
@@ -10385,8 +10385,8 @@
     },
     {
       "path": "src/burrower-pixels.mjs",
-      "bytes": 7329,
-      "sha256": "1b5848fb7cfa819f9f991d23a36b2603ce30ea74b52a54fd3057e3c4905be3c1"
+      "bytes": 7466,
+      "sha256": "fa5736a96bd3b0d1464f831630a19d95fb59858e4be45e45e5f8cb901c8921c3"
     },
     {
       "path": "src/bush-fire.mjs",
@@ -10505,8 +10505,8 @@
     },
     {
       "path": "src/carnivorous-art.mjs",
-      "bytes": 7201,
-      "sha256": "611df7f469f5ccbb19e7f2a358cb93f23fd17b3a03f2417c4887b36d2784afb5"
+      "bytes": 7469,
+      "sha256": "89c5a53d2b7e61245baf2572ab65c867c82e881bc107cff17222ae7719747a9e"
     },
     {
       "path": "src/cartoon-fx-presets.mjs",
@@ -10935,8 +10935,8 @@
     },
     {
       "path": "src/core.mjs",
-      "bytes": 155004,
-      "sha256": "b637fc9073d3a0d4f1bc33b95e78960b433be203e5d99ed3121fa72ad9f479a0"
+      "bytes": 155471,
+      "sha256": "179208449443342a8c12600e56d5dcb5e8b778de92ec0b9746630cd9f914bbd4"
     },
     {
       "path": "src/corpse-pose.mjs",
@@ -10970,13 +10970,13 @@
     },
     {
       "path": "src/crawling-hand-art.mjs",
-      "bytes": 5449,
-      "sha256": "6877b3b26bc42a3af487bcaa32eed653cd22ac99a788efd56f7c57846a807f2e"
+      "bytes": 5711,
+      "sha256": "753122e573ed6e0b727d4a5a065900f6abc0e7791ab4b875f5e52206ddd36fda"
     },
     {
       "path": "src/crawling-zombie-art.mjs",
-      "bytes": 3977,
-      "sha256": "d95f9d9945764cc97b7b9419645479d16fbeedd5d8725b2468f1d09209003aa5"
+      "bytes": 5130,
+      "sha256": "8e45bcb41443e9839722dade78a5dc57607ae6e32ddecfa0a701c56cc7aa1197"
     },
     {
       "path": "src/creation-menu.mjs",
@@ -11010,13 +11010,13 @@
     },
     {
       "path": "src/creature-packs/constructs.mjs",
-      "bytes": 80901,
-      "sha256": "4b4f81d18b55cad2c6c15bce7bb1fae28a42c2d3fc7c526e0be9deaa9f68d714"
+      "bytes": 81045,
+      "sha256": "f4176e740a7eeef2965e2e61bdaf1143ce05532b3bed3f290a74df9a718fa4bc"
     },
     {
       "path": "src/creature-packs/eldritch.mjs",
-      "bytes": 71662,
-      "sha256": "1ba012a01bef6157d0625f0616509046f7203783065737923f268ae19816e8f6"
+      "bytes": 72611,
+      "sha256": "d539253ae2dcb0a5380b364198ef82962baf16b2560fd3134f585a9c291269f8"
     },
     {
       "path": "src/creature-packs/index.mjs",
@@ -11030,8 +11030,8 @@
     },
     {
       "path": "src/creature-packs/wildlife.mjs",
-      "bytes": 82071,
-      "sha256": "58fa5661602c644a227a442e1946c8ae4d27908c240c73958dfbf1f6cb25aa79"
+      "bytes": 82413,
+      "sha256": "ea29524b1f5a78f6ece827f54e52f0986dc7b71c63f8db88bb7bd8635cc5ef5a"
     },
     {
       "path": "src/creature-web-avoidance.mjs",
@@ -11051,12 +11051,12 @@
     {
       "path": "src/crt-filter.css",
       "bytes": 5546,
-      "sha256": "54e6d3fc278eb7d33a45d2a330685156aab4cf1b40fa267e40183b4eebaf468b"
+      "sha256": "6894fc44769e3ef896336e7c52fa94dd678f3b89f7df17a617c51f67dfd4a344"
     },
     {
       "path": "src/crt-filter.mjs",
-      "bytes": 7344,
-      "sha256": "1097ac3769c92c3a042cd253f216bfd550957c7892be5756ecf14a58f30b6e6f"
+      "bytes": 8157,
+      "sha256": "2adc7f6090faf3ed00103a64c09789d9060d4517b30d9c8983a921f072f3fee8"
     },
     {
       "path": "src/crypt-gear.mjs",
@@ -11075,8 +11075,8 @@
     },
     {
       "path": "src/crystal-golem-pixel-art.mjs",
-      "bytes": 8342,
-      "sha256": "284fb0b83dd9634aeec90ca19175902583041ec7e4bb43dea951fd584da8a21b"
+      "bytes": 8450,
+      "sha256": "b787defecc5bada2f6f8c2967249f65087f96a1cef55e63f64195c61cddcadcc"
     },
     {
       "path": "src/cursed-axe-art.mjs",
@@ -11160,8 +11160,8 @@
     },
     {
       "path": "src/definitions.mjs",
-      "bytes": 51303,
-      "sha256": "a82de91e29e5b93e83811786f81b5e369ff5cc4f145b71a474a6e819b422bc10"
+      "bytes": 51999,
+      "sha256": "c294852f0fb7f92cb99ff0b09e1c64df1ae3e0c7b5a271d0657cc42ecea50f10"
     },
     {
       "path": "src/desert-art.mjs",
@@ -11280,8 +11280,8 @@
     },
     {
       "path": "src/diagon-carol-spirit-art.mjs",
-      "bytes": 18959,
-      "sha256": "44f35c12556f076748ffe2466a655b70a835a0bddaf0d386422eec6930621408"
+      "bytes": 18986,
+      "sha256": "df0e19a96a18a49a3a32b9ee4e5f8df7e5b90e1ee7ffb50740f61d59e1bc3b7e"
     },
     {
       "path": "src/diagon-carol.mjs",
@@ -11614,14 +11614,24 @@
       "sha256": "da097ba4f906be79f2263a1f94110af11d2f3a02126d774e83f70a30404cda9b"
     },
     {
+      "path": "src/dragon-adult-details.mjs",
+      "bytes": 2780,
+      "sha256": "7ecad919effcf1e2bd375602b29abced2104c0e98e9a7c484775f36fccfcbcae"
+    },
+    {
+      "path": "src/dragon-adult-variants.mjs",
+      "bytes": 1436,
+      "sha256": "6a0ba3957d2ed47639ec25c5992d721565dd7d55d92cb8ba625c2f186eab5bc2"
+    },
+    {
       "path": "src/dragon-attack-profiles.mjs",
-      "bytes": 1204,
-      "sha256": "6f65eac1664b6938193c4e5aadb6ec0572f9baab8d2a190f28ac36ca60e5fff2"
+      "bytes": 1286,
+      "sha256": "0945c7212d12f186846021726198cc7605a6c3ec4d9b4191688cd65f0ad132de"
     },
     {
       "path": "src/dragon-combat.mjs",
-      "bytes": 9877,
-      "sha256": "6b83e7507b3224713cbe778365f6afd9a26d35584b40a9e51a23c51ef376cf8e"
+      "bytes": 10259,
+      "sha256": "938469fbebbb1c13642c7a50d631edddb3db1400b2e19fa7adb59737011c605a"
     },
     {
       "path": "src/dragon-donor-data.mjs",
@@ -11645,8 +11655,8 @@
     },
     {
       "path": "src/dragon-organic-raster.mjs",
-      "bytes": 13388,
-      "sha256": "c16d35c79cd7021a97473fea966e48f76b144052580884c5bb54524f03798419"
+      "bytes": 15149,
+      "sha256": "72768457999ab865989e22fd71278c574b3bfb07c8e3ff707db1b20e91a5cf05"
     },
     {
       "path": "src/dragon-pixels.mjs",
@@ -11665,13 +11675,13 @@
     },
     {
       "path": "src/dreadmane-lion-motion.mjs",
-      "bytes": 18455,
-      "sha256": "02c7d2451a407e02f9752eb051589b2eb04e39bcce25a648041c14ad61c8d19b"
+      "bytes": 18657,
+      "sha256": "b10fdd5c0add7b997bfe90b4c71d2eee29f94c89277e35d942f1d8dc1f32db5f"
     },
     {
       "path": "src/dreadmane-lion-pixels.mjs",
-      "bytes": 13739,
-      "sha256": "f8dea2c850ad27c61442337fd66d8a7a165ae9097f30fa9257ae649664b86e9d"
+      "bytes": 14398,
+      "sha256": "5f07db8e59a4f276a008ca271e8c9852235660264007929826764ce419863783"
     },
     {
       "path": "src/dreadmane-lion-test.mjs",
@@ -11735,8 +11745,8 @@
     },
     {
       "path": "src/earthen-golem-pixel-art.mjs",
-      "bytes": 12467,
-      "sha256": "f3cdf82574d46bfaad9ee94a0c100c2a73003a83d97626f7b7ac74b1e4c96cd1"
+      "bytes": 14578,
+      "sha256": "d3a66a197ccbe7fe1d4ebdfc8521136e1eff660c0410c3aa69c70770e2d1e697"
     },
     {
       "path": "src/east-yellow-butterflies.mjs",
@@ -11860,8 +11870,8 @@
     },
     {
       "path": "src/enchanted-book-art.mjs",
-      "bytes": 6887,
-      "sha256": "15384335306b358c1679f0da4c8e8e3926dfa75208b15608a722e12c49c9898b"
+      "bytes": 7328,
+      "sha256": "09c3b846a6e0f561dd426e7a855a05b2954b198773cafd2b4a94f223c7d73e7e"
     },
     {
       "path": "src/encounter-cues.mjs",
@@ -11905,8 +11915,8 @@
     },
     {
       "path": "src/enemy-combat-catalog.mjs",
-      "bytes": 11125,
-      "sha256": "dc0c648e515b398a97f63a993daf5c8b2f91332eb220774f7f88846caa6f9e3f"
+      "bytes": 11323,
+      "sha256": "c6043801f30f1ab732b017c3e43e0d37e79875f2b8bdbc436b2818f1a5db0c28"
     },
     {
       "path": "src/enemy-damage.mjs",
@@ -11955,8 +11965,8 @@
     },
     {
       "path": "src/enemy-species-combat.mjs",
-      "bytes": 24932,
-      "sha256": "020542dfcd700dcb164c716c51b96b6a8f9f09d619c6bb1539dd32bde887ffe2"
+      "bytes": 25015,
+      "sha256": "0b1b13e7faca0a81b71b41a5d2504e08489b6b2f08068c6698446c698d2363d6"
     },
     {
       "path": "src/enemy-systems.mjs",
@@ -12090,8 +12100,8 @@
     },
     {
       "path": "src/expedition-render-size.mjs",
-      "bytes": 1915,
-      "sha256": "928e8b8c8d10b891c03116a66d6013cc27498572b53b63b3ef1d807e348dca2b"
+      "bytes": 2001,
+      "sha256": "ff19749a6644c4bc2a6a35bbe926905192c47af1e32de23c9c0dfa5652d740be"
     },
     {
       "path": "src/expedition-trials.mjs",
@@ -13245,8 +13255,8 @@
     },
     {
       "path": "src/forest-fox-pixels.mjs",
-      "bytes": 12023,
-      "sha256": "a1e08a7f4c4067196a7c75f149bf263789c0da53cf20ea52d968bdbb105f6608"
+      "bytes": 14163,
+      "sha256": "718d37127a2111545d419aaeefadef00265c3d336bf458419d7c68cac99eeb2d"
     },
     {
       "path": "src/forest-fox-rig.mjs",
@@ -13305,8 +13315,8 @@
     },
     {
       "path": "src/forest-spider-boss-art.mjs",
-      "bytes": 7288,
-      "sha256": "53a5914a07a9f26480e795ed93074dbd0c7a59b29aa14a0e06f23f608befb2bb"
+      "bytes": 7378,
+      "sha256": "24924a7fcc354ef38a5ffc311581c110d30c370daca5917ab6073ece0a8bf626"
     },
     {
       "path": "src/forest-spider-boss-migration.mjs",
@@ -13490,8 +13500,8 @@
     },
     {
       "path": "src/gargoyle-stone-art.mjs",
-      "bytes": 8329,
-      "sha256": "ca20df3a0165968ab396c1689eb141c3cdf8d04c0bc11600bdb94683eaa2c0d1"
+      "bytes": 9853,
+      "sha256": "1f4339be2b817b2e3f0abe84ea803ddf3454178135acf3c3f5185b574c683885"
     },
     {
       "path": "src/gear-art.mjs",
@@ -13554,14 +13564,19 @@
       "sha256": "fba814ea50410cba0f5427a1d35043cc7a6198a01b4e8ab22662e710239a56de"
     },
     {
+      "path": "src/golem-heavy-strike-pose.mjs",
+      "bytes": 2201,
+      "sha256": "b00a077ae8b5f50eb2887e04edd48b03870c1fce879c3f70e498a13c2d2dc528"
+    },
+    {
       "path": "src/golem-weighted-pose.mjs",
-      "bytes": 4545,
-      "sha256": "e578778fa116a800814b99b651db9b24bc114c7afdbfe17bb1aa7c3367fdced7"
+      "bytes": 4825,
+      "sha256": "4d7fe160d5a62bba0ae8b4458e3c11045a151e7aa8e312c840333cd76749aff2"
     },
     {
       "path": "src/gorilla-native-art.mjs",
-      "bytes": 7958,
-      "sha256": "9e608761ca5f4176b86046eb856f7e6546d1e3b740d5fdf2617e3704d4d212be"
+      "bytes": 9522,
+      "sha256": "6e2b8f46337f7d90d1d2e2c62c81b9fc4fb5b3d930bf0918099f492c5bf4eef4"
     },
     {
       "path": "src/gpu-performance.mjs",
@@ -13810,8 +13825,8 @@
     },
     {
       "path": "src/hand-gear-ranged-art.mjs",
-      "bytes": 9790,
-      "sha256": "c42ebe5ac9606a1ba162ae7e2495c5b32f75bc71b6c190438289bea1b9c25cb7"
+      "bytes": 9673,
+      "sha256": "e25fd1328000263dc13be3135716096d23e5c9d17fbbbe53e6c305f3baf4c540"
     },
     {
       "path": "src/handheld-lobby-probe.mjs",
@@ -13965,8 +13980,8 @@
     },
     {
       "path": "src/hippogriff-parts.mjs",
-      "bytes": 2633,
-      "sha256": "31000728d09928b3cc4712c2f81802f9c971c1f33203c5d39c36753763ed38fb"
+      "bytes": 3135,
+      "sha256": "630895b5c2423662f0b4ad2d9b67da9c9a23becf36e2cd751a11fa857eeb6a88"
     },
     {
       "path": "src/hive-acid.mjs",
@@ -14920,8 +14935,8 @@
     },
     {
       "path": "src/island-fauna.mjs",
-      "bytes": 4432,
-      "sha256": "e76eba1b39fae37cf5eea3a0d0b9207dceeee6b77872ec08d55057bf93b5cf8e"
+      "bytes": 5007,
+      "sha256": "ab91c2511bf5086d4794b1aefc2b432eae779bb2b9e690f94c6fb802d4f16d05"
     },
     {
       "path": "src/item-art.mjs",
@@ -15215,8 +15230,8 @@
     },
     {
       "path": "src/llama-native-art.mjs",
-      "bytes": 8906,
-      "sha256": "8d7943e9e40531cd69588038283f99165d3816d4f2a8b7fc0b4949be051f44c9"
+      "bytes": 9185,
+      "sha256": "774c78640f0115e6b8f3a7dfc7bdfe75a0ad1356d647e13d3521632eb9f0d993"
     },
     {
       "path": "src/llama-wow-motion-data.mjs",
@@ -15835,8 +15850,8 @@
     },
     {
       "path": "src/monkey-native-art.mjs",
-      "bytes": 6968,
-      "sha256": "fbcccc2bf0c8eed68644d246c70a3ebc3af31485bfc9ac2c1c46394208be093d"
+      "bytes": 7959,
+      "sha256": "3946dd7b44bffd25e7d3101688845087ea1184e0df8d0e3d95758c9ee1ce1979"
     },
     {
       "path": "src/monster-factions.mjs",
@@ -16050,8 +16065,8 @@
     },
     {
       "path": "src/native-canine-gait.mjs",
-      "bytes": 2123,
-      "sha256": "0ae49c40f3dd3d296b2f4a9824e57ca964e1668ce7df645c94feb4f4f83ca73c"
+      "bytes": 2162,
+      "sha256": "29b096913c90cbd59c10e4c99780345c19ae2847c7bca0d404585e3609e17139"
     },
     {
       "path": "src/native-humanoid-art.mjs",
@@ -16085,13 +16100,13 @@
     },
     {
       "path": "src/native-skeleton-art.mjs",
-      "bytes": 7576,
-      "sha256": "fb3db32e552abf7616f26d9b72d5768934d7ac95727cb8688490d9083b19f873"
+      "bytes": 7794,
+      "sha256": "0169abc6218ea4a0439ca6663a984b9845c36e484fa830aeb01bb83909685588"
     },
     {
       "path": "src/navigation.mjs",
-      "bytes": 18891,
-      "sha256": "a727e7457e2f01df8e2059e7710047295a28dea0369708b7e897a9330623e1f2"
+      "bytes": 19000,
+      "sha256": "b492f681c93ddc23c208b03cc1c00a32355fd238488e0f601057baaf171aca63"
     },
     {
       "path": "src/neff-beanie-art.mjs",
@@ -16125,8 +16140,8 @@
     },
     {
       "path": "src/night-rigs.mjs",
-      "bytes": 41682,
-      "sha256": "d089655105b9ccd3494071433d1448d4caf07f73b8daeacf5a3dcc468c7eb44e"
+      "bytes": 41069,
+      "sha256": "a89cba7953f459282c3113b8db59c230187fcf140ce8a53a15a4b449001927ea"
     },
     {
       "path": "src/night-stalker-gait.mjs",
@@ -16140,8 +16155,8 @@
     },
     {
       "path": "src/night-wildlife.mjs",
-      "bytes": 1639,
-      "sha256": "77b584713b7da0efa04656da00316d55dc2c771061268bf37d0815a763ef28fd"
+      "bytes": 1668,
+      "sha256": "f7a28b08158568139c9f3fda3fdb1b9dcfe7c36c89c4e59ef1aa962a834b82e4"
     },
     {
       "path": "src/nocturne-boss-art.mjs",
@@ -16425,8 +16440,8 @@
     },
     {
       "path": "src/ogre-native-art.mjs",
-      "bytes": 9011,
-      "sha256": "bf5318e0febd78f7a2dd2f458d10e34c5b842c1255e852c0a408d19e2b8742d9"
+      "bytes": 11614,
+      "sha256": "d7d075be947af7dd830a4d8e0a16ad08a8fea439d657946cd9f34724862be822"
     },
     {
       "path": "src/old-well.mjs",
@@ -16735,8 +16750,8 @@
     },
     {
       "path": "src/pig-art.mjs",
-      "bytes": 4461,
-      "sha256": "f954c8f498a7184ea539ae3717e5e580af505ebcf6575f5308cb1a6597da4a01"
+      "bytes": 4518,
+      "sha256": "bea4933ba3b08a8e0a838b8cd4d0400269d326082fac52ae735c2a90f35ce734"
     },
     {
       "path": "src/pinto-horse-art.mjs",
@@ -16960,8 +16975,8 @@
     },
     {
       "path": "src/player-motion.mjs",
-      "bytes": 205891,
-      "sha256": "420371aa698b29605e6a232b72628d7c0ecb5f3dca841d1e3000ac630e558a23"
+      "bytes": 207744,
+      "sha256": "41d764726388ee572486f0f892e4844f4569df39ca807b96fffee3e8d7313b66"
     },
     {
       "path": "src/player-panel-layout.mjs",
@@ -17260,8 +17275,8 @@
     },
     {
       "path": "src/railway-stream-worker.mjs",
-      "bytes": 33651975,
-      "sha256": "2b257521bb17f795705e94495b2baa047591c6cf0a43f152ea94cf0d44cdc3f7"
+      "bytes": 33682325,
+      "sha256": "fff960a1b9165d5fd5ff0ca791041d796edaafc7b2bbf5720deb2a5d9c488c9f"
     },
     {
       "path": "src/railway-stream.mjs",
@@ -17430,8 +17445,8 @@
     },
     {
       "path": "src/redwood-bear-motion.mjs",
-      "bytes": 7546,
-      "sha256": "752a616dbcfc9562a7e1003a9ff74d5e2a24ca75b955c94e064501cdd20c1ee7"
+      "bytes": 7857,
+      "sha256": "45ca9d4da53a0266f318a9e88158b5a2a08a67ee2a8b764ddc8fee3a87100ce8"
     },
     {
       "path": "src/redwood-depth-art.mjs",
@@ -17520,8 +17535,8 @@
     },
     {
       "path": "src/reed-shark-field-art.mjs",
-      "bytes": 8011,
-      "sha256": "ead1f2963415ee828a9606ef558889cd58afbd31b22878399dbaeb99ba53a45a"
+      "bytes": 8006,
+      "sha256": "e9824b62459ea3729350ad9e6bffe9fd5cfaed695cd79fd7543392ab52e0d0e7"
     },
     {
       "path": "src/reed-shark-field-projection.mjs",
@@ -17685,13 +17700,13 @@
     },
     {
       "path": "src/render-settings.mjs",
-      "bytes": 3808,
-      "sha256": "526cecc05195d038f18669c5c6bae03d698a724c0f681ddcb72753eb3563f6bb"
+      "bytes": 3894,
+      "sha256": "8bde8439396abe6c6eca02814d4cf86e77cab8320290a04ad1c5e0651b5ff2eb"
     },
     {
       "path": "src/render.mjs",
-      "bytes": 136668,
-      "sha256": "2aee5f0d5790fa19b8b50016cff053090ccf4144318a58de21e5c70acbb83232"
+      "bytes": 136683,
+      "sha256": "89117e5cc03a321a195e50334e46894903e27deb4bd2360c42bde74c8454610e"
     },
     {
       "path": "src/rendering/characters/explorer-bald-head.mjs",
@@ -17830,8 +17845,8 @@
     },
     {
       "path": "src/rig-subjects.mjs",
-      "bytes": 29327,
-      "sha256": "e5d982c95e3dc0ef36ccd32b01d57954a5adc78920fda4ced7a79a61d8c4a371"
+      "bytes": 29578,
+      "sha256": "8c0cff69e398ad16ead64644b26d14ac3a17e65796f73c8ae7347322a0b21f3a"
     },
     {
       "path": "src/river-edges.mjs",
@@ -18040,8 +18055,8 @@
     },
     {
       "path": "src/scorpion-boss-pixels.mjs",
-      "bytes": 5693,
-      "sha256": "5b62a4238279d24fddecedb5010d990e7d2bdab035d709ae581665d34dc9dd76"
+      "bytes": 7986,
+      "sha256": "d4027cc75d1b450f79693607085ff3023df49817a1a78529a9778bba170a4286"
     },
     {
       "path": "src/scorpion-ground-gait.mjs",
@@ -18255,8 +18270,8 @@
     },
     {
       "path": "src/shore-goblin-motion.mjs",
-      "bytes": 23670,
-      "sha256": "d30a7f51d543139c41d628cbb05ce610ae6a5334732fb43d85f0908f1837cc32"
+      "bytes": 23972,
+      "sha256": "8f87830ea11b56f90593aa648ae1b9d4f0de00b2aa1a6a6e6285987a3c180afe"
     },
     {
       "path": "src/shore-goblin-scale.mjs",
@@ -18490,8 +18505,8 @@
     },
     {
       "path": "src/spectral-unit-art.mjs",
-      "bytes": 10395,
-      "sha256": "9b2d4ff2cb21c16133484a569b94e97f34e97e208fd226944d4e9f898e0ffc29"
+      "bytes": 11905,
+      "sha256": "07beacb63268f889fdb4622d559acdc8ad71c55d09281e3c9241b947f470c9e1"
     },
     {
       "path": "src/spider-colony-webs.mjs",
@@ -18790,8 +18805,8 @@
     },
     {
       "path": "src/succubus-attachments.mjs",
-      "bytes": 7665,
-      "sha256": "554944863fc635ee1476f01e9dcd4c83d44a11c4b52b343ad7685c37e1b3d931"
+      "bytes": 10482,
+      "sha256": "092dbceeef92abde873a6bdd4a671f93d1f15a3af726196b8e4f4aa2f2dc90fd"
     },
     {
       "path": "src/succubus-charm.mjs",
@@ -18800,8 +18815,8 @@
     },
     {
       "path": "src/succubus-humanoid-motion.mjs",
-      "bytes": 1764,
-      "sha256": "128ab6f31c179c62f2988389b01a79bbd92e13f595fe3885d270043a334a1f99"
+      "bytes": 1967,
+      "sha256": "0e8ebd5652892eb4e9b36261d211770a4ec028bcefe3f1ca0bf24d453be445a6"
     },
     {
       "path": "src/succubus-motion.mjs",
@@ -19070,8 +19085,8 @@
     },
     {
       "path": "src/tiki-crab-witch-doctor-art.mjs",
-      "bytes": 16307,
-      "sha256": "43316e791ff0821ce5b59bed05a7058c3465046245e7232d50051ffacf51feda"
+      "bytes": 16611,
+      "sha256": "a7f9249494a0755277c6cfdadef94ef91fb33e9148ba8f959eff7142648365ae"
     },
     {
       "path": "src/tiki-ritual-fx.mjs",
@@ -19435,8 +19450,8 @@
     },
     {
       "path": "src/turkey-native-art.mjs",
-      "bytes": 6440,
-      "sha256": "6dd7b14c8d89a3bb403f3f725a5ca1df6599bb8915a52c1475ff2dcad0d8f217"
+      "bytes": 6442,
+      "sha256": "fcab695077ffe18dd428a31c5004a4a36e0a859b843d7e87b8b1a57fd8232290"
     },
     {
       "path": "src/turkey-wow-motion-data.mjs",
@@ -21275,8 +21290,8 @@
     },
     {
       "path": "src/vine-pixel-art.mjs",
-      "bytes": 4567,
-      "sha256": "2c0ea19798479d1cbfb848bd9e39a664fa6bba2c787175382ce80401dc1993e0"
+      "bytes": 4569,
+      "sha256": "e2b2ac6011f4057490de83ad089282f22526c70ee148b6a066d1d72d73a5c325"
     },
     {
       "path": "src/vixen-cowl-art.mjs",
@@ -21350,8 +21365,8 @@
     },
     {
       "path": "src/voodoo-doll-native-art.mjs",
-      "bytes": 5548,
-      "sha256": "9e17ba32b9e758934fc621b69f956cc4d125c382888c1a23af6d60831cee69c7"
+      "bytes": 6618,
+      "sha256": "27f45b0a9e8a377a92a992477310df8cfa925ac1179539f96d64603da90f873b"
     },
     {
       "path": "src/wall-clock.mjs",
@@ -21425,8 +21440,8 @@
     },
     {
       "path": "src/wasp-art.mjs",
-      "bytes": 3755,
-      "sha256": "1af142f03f8d538d42b04818ec7bd82c53b152bf283ac5b24c7528d1207bc0cc"
+      "bytes": 3907,
+      "sha256": "26a73416d2d6fc9e0c85749389f9a99ea0a66d281f0d3407fe0aa96b1a7d6b60"
     },
     {
       "path": "src/watcher-native-art.mjs",
@@ -21550,8 +21565,8 @@
     },
     {
       "path": "src/werewolf-pixels.mjs",
-      "bytes": 8995,
-      "sha256": "be981956c17b4aca5f6f508477d4500583229934bceea36e4d855e60cabf507d"
+      "bytes": 10512,
+      "sha256": "cc9a042cd122cae65699236fcd6c0edac024351273054b4776b43732a47e8343"
     },
     {
       "path": "src/werewolf-tail-rig.mjs",
@@ -21580,8 +21595,8 @@
     },
     {
       "path": "src/whale-direction-art.mjs",
-      "bytes": 4179,
-      "sha256": "ba978fd0d0384a17ec7c27f0286e4bd5cedaf5530eb6978d30db077617d3792b"
+      "bytes": 7406,
+      "sha256": "8bfe2b6e63c1c4a59545ef1e798f3f3d04e69b1e55ac324838c97ae10d2a7248"
     },
     {
       "path": "src/whale-fluid.mjs",
@@ -21810,13 +21825,13 @@
     },
     {
       "path": "src/wild-fauna-art.mjs",
-      "bytes": 9542,
-      "sha256": "631d6d5aae25fdf73342b0aa87b14ea1fec12c115d0fe6683b16ffd132c53512"
+      "bytes": 10334,
+      "sha256": "5880018caf73df87787afad917b99f73072efc087d13ef19c48500a2239265a9"
     },
     {
       "path": "src/wild-fauna-data.mjs",
-      "bytes": 1287,
-      "sha256": "2ea08e58a1074841b516563534186adc13984d78a2fcc786b924e04a1e20bd2b"
+      "bytes": 1383,
+      "sha256": "3d425f90520ade166393acad69dbb749a97da50bfe008b5c1c6d67f5345430cd"
     },
     {
       "path": "src/wild-fauna.mjs",
@@ -22405,13 +22420,13 @@
     },
     {
       "path": "src/wildbound-world-worker.mjs",
-      "bytes": 32963875,
-      "sha256": "c69ea931aa8a37b9704d40d654b434477247a7dcd458778f9df4f29be5ef08a4"
+      "bytes": 32994249,
+      "sha256": "c02baba5e2d79038b0335b11ead6530861fe5481df427d500389f12154cde12a"
     },
     {
       "path": "src/wildbound.css",
       "bytes": 1074493,
-      "sha256": "2f375dd248b2e6f4d5f2036b4a107c7fe53d6ce7f85b6570ff88855f9da0d95e"
+      "sha256": "3182951dae12e9e0ec369a5f638ee5aa1965e6fdd57c8fa94c755a0d619058e6"
     },
     {
       "path": "src/wing-flight.mjs",
@@ -22490,8 +22505,8 @@
     },
     {
       "path": "src/wolf-motion.mjs",
-      "bytes": 6105,
-      "sha256": "a1a2a29f0ad4b93983ff999243c264592996b26a143ac980a98c8f9a4940cc5a"
+      "bytes": 10924,
+      "sha256": "22432818757c93c3ff9c915e54f9385fbb0fcf696e572a41c83c77740b3e82c8"
     },
     {
       "path": "src/wolf-pack.mjs",
@@ -22660,8 +22675,8 @@
     },
     {
       "path": "src/zombies.mjs",
-      "bytes": 10857,
-      "sha256": "2f858fd362cd6e74ee1c9007e26121ff2e7e4feafa40a4414d42a293af4b8413"
+      "bytes": 11070,
+      "sha256": "b021a005ab8ca91c9e8f5d38d58f99bf174ec8281e63006a1714011fb6f5387e"
     },
     {
       "path": "src/zonko-consumable-art.mjs",
